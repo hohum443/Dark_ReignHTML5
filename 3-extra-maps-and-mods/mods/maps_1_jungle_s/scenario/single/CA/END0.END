@@ -1,0 +1,68 @@
+DefineEndCondTree( Time_Limit )
+{
+  DefineCondState()
+  {
+    DefineCondition( 2 0 0 0 FileName  )
+    {
+      CritDestroyBuilding()
+      {
+        40 
+        35 
+        30 
+        25 
+        20 
+        15 
+        10 
+        5 
+        ;; Building_ID
+      }
+      ;; Criteria
+    }
+    TriggerMessage( STATEa  )
+    TriggerMessage( STATEb  )
+    TriggerMessage( STATEc  )
+    ;; State_Actions
+  }
+
+  DefineCondState()
+  {
+    DefineCondition( 3 0 0 0 FileName  )
+    {
+      CritDestroyBuilding()
+      {
+        15100 
+        15099 
+        15098 
+        15097 
+        15096 
+        74 
+        83 
+        ;; Building_ID
+      }
+      ;; Criteria
+    }
+    TriggerMessage( STATEonea  )
+    TriggerMessage( STATEoneb  )
+    TriggerMessage( STATEonec  )
+    ;; State_Actions
+  }
+
+  DefineCondState()
+  {
+    GiveSpecialForces( 12000 0 )
+    SetAlliance( 2 0 0 0 2 0 0 0 )
+    BonusCredits( 0 80000 )
+    TriggerMessage( STATEtwoa  )
+    TriggerMessage( STATEtwob  )
+    TriggerMessage( STATEtwoc  )
+    TriggerMessage( STATEtwod  )
+    DefineCondition( 0 0 0 0 FileName )
+    {
+      CritDestroyEnemyBuildings( 100 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ;; State
+}

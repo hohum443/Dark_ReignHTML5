@@ -1,0 +1,368 @@
+DefineEndCondTree( 0 )
+{
+  ; State 1 
+  DefineCondState()
+  {
+    DefineCondition( 2 0 0 0 FileName  )
+    {
+      CritTimer( 100 )
+      ;; Criteria
+    }
+    TriggerMessage( S1  )
+    ;; State_Actions
+  }
+
+  ; State 2 
+  DefineCondState()
+  {
+    DefineCondition( 4 0 0 0 FileName  )
+    {
+      CritEnemyInRegion( 12341 )
+      ;; Criteria
+    }
+    DefineCondition( 5 0 0 0 FileName  )
+    {
+      CritEnemyInRegion( 12343 )
+      ;; Criteria
+    }
+    DefineCondition( 6 0 0 0 FileName  )
+    {
+      CritEnemyInRegion( 12344 )
+      ;; Criteria
+    }
+    DefineCondition( 11 0 0 0 FileName  )
+    {
+      CritTeamInRegion( 1336 0 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 3 
+  DefineCondState()
+  {
+    DefineCondition( 2 0 0 0 FileName  )
+    {
+      CritNOT()
+      {
+        CritEnemyInRegion( 1337 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    DefineCondition( 11 0 0 0 FileName  )
+    {
+      CritTeamInRegion( 1336 0 )
+      ;; Criteria
+    }
+    TriggerMessage( S3  )
+    ;; State_Actions
+  }
+
+  ; State 4 
+  DefineCondState()
+  {
+    DefineCondition( 3 0 0 0 FileName  )
+    {
+      CritEnemyInRegion( 1337 )
+      ;; Criteria
+    }
+    DefineCondition( 2 0 0 0 FileName  )
+    {
+      CritNOT()
+      {
+        CritEnemyInRegion( 12341 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    DefineCondition( 7 0 0 0 FileName  )
+    {
+      CritEnemyInRegion( 12343 )
+      ;; Criteria
+    }
+    DefineCondition( 8 0 0 0 FileName  )
+    {
+      CritEnemyInRegion( 12344 )
+      ;; Criteria
+    }
+    DefineCondition( 11 0 0 0 FileName  )
+    {
+      CritTeamInRegion( 1336 0 )
+      ;; Criteria
+    }
+    TriggerMessage( S4  )
+    ;; State_Actions
+  }
+
+  ; State 5 
+  DefineCondState()
+  {
+    DefineCondition( 7 0 0 0 FileName  )
+    {
+      CritEnemyInRegion( 12341 )
+      ;; Criteria
+    }
+    DefineCondition( 9 0 0 0 FileName  )
+    {
+      CritEnemyInRegion( 12344 )
+      ;; Criteria
+    }
+    DefineCondition( 2 0 0 0 FileName  )
+    {
+      CritNOT()
+      {
+        CritEnemyInRegion( 12343 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    DefineCondition( 11 0 0 0 FileName  )
+    {
+      CritTeamInRegion( 1336 0 )
+      ;; Criteria
+    }
+    TriggerMessage( S5  )
+    ;; State_Actions
+  }
+
+  ; State 6 
+  DefineCondState()
+  {
+    DefineCondition( 8 0 0 0 FileName  )
+    {
+      CritEnemyInRegion( 12341 )
+      ;; Criteria
+    }
+    DefineCondition( 9 0 0 0 FileName  )
+    {
+      CritEnemyInRegion( 12343 )
+      ;; Criteria
+    }
+    DefineCondition( 12 0 0 0 FileName  )
+    {
+      CritEnemyInRegion( 12668 )
+      ;; Criteria
+    }
+    DefineCondition( 2 0 0 0 FileName  )
+    {
+      CritNOT()
+      {
+        CritEnemyInRegion( 12344 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    DefineCondition( 11 0 0 0 FileName  )
+    {
+      CritTeamInRegion( 1336 0 )
+      ;; Criteria
+    }
+    TriggerMessage( S6  )
+    ;; State_Actions
+  }
+
+  ; State 7 
+  DefineCondState()
+  {
+    DefineCondition( 3 0 0 0 FileName  )
+    {
+      CritEnemyInRegion( 1337 )
+      ;; Criteria
+    }
+    DefineCondition( 10 0 0 0 FileName  )
+    {
+      CritEnemyInRegion( 12344 )
+      ;; Criteria
+    }
+    DefineCondition( 5 0 0 0 FileName  )
+    {
+      CritNOT()
+      {
+        CritEnemyInRegion( 12341 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    DefineCondition( 4 0 0 0 FileName  )
+    {
+      CritNOT()
+      {
+        CritEnemyInRegion( 12343 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    DefineCondition( 11 0 0 0 FileName  )
+    {
+      CritTeamInRegion( 1336 0 )
+      ;; Criteria
+    }
+    TriggerMessage( S7  )
+    ;; State_Actions
+  }
+
+  ; State 8 
+  DefineCondState()
+  {
+    DefineCondition( 3 0 0 0 FileName  )
+    {
+      CritEnemyInRegion( 1337 )
+      ;; Criteria
+    }
+    DefineCondition( 4 0 0 0 FileName  )
+    {
+      CritNOT()
+      {
+        CritEnemyInRegion( 12344 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    DefineCondition( 6 0 0 0 FileName  )
+    {
+      CritNOT()
+      {
+        CritEnemyInRegion( 12341 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    DefineCondition( 12 0 0 0 FileName  )
+    {
+      CritEnemyInRegion( 12668 )
+      ;; Criteria
+    }
+    DefineCondition( 10 0 0 0 FileName  )
+    {
+      CritEnemyInRegion( 12343 )
+      ;; Criteria
+    }
+    DefineCondition( 11 0 0 0 FileName  )
+    {
+      CritTeamInRegion( 1336 0 )
+      ;; Criteria
+    }
+    TriggerMessage( S8  )
+    ;; State_Actions
+  }
+
+  ; State 9 
+  DefineCondState()
+  {
+    DefineCondition( 5 0 0 0 FileName  )
+    {
+      CritNOT()
+      {
+        CritEnemyInRegion( 12344 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    DefineCondition( 6 0 0 0 FileName  )
+    {
+      CritNOT()
+      {
+        CritEnemyInRegion( 12343 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    DefineCondition( 12 0 0 0 FileName  )
+    {
+      CritEnemyInRegion( 12668 )
+      ;; Criteria
+    }
+    DefineCondition( 10 0 0 0 FileName  )
+    {
+      CritEnemyInRegion( 12341 )
+      ;; Criteria
+    }
+    DefineCondition( 11 0 0 0 FileName  )
+    {
+      CritTeamInRegion( 1336 0 )
+      ;; Criteria
+    }
+    TriggerMessage( S9  )
+    ;; State_Actions
+  }
+
+  ; State 10 
+  DefineCondState()
+  {
+    DefineCondition( 7 0 0 0 FileName  )
+    {
+      CritNOT()
+      {
+        CritEnemyInRegion( 12344 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    DefineCondition( 8 0 0 0 FileName  )
+    {
+      CritNOT()
+      {
+        CritEnemyInRegion( 12343 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    DefineCondition( 9 0 0 0 FileName  )
+    {
+      CritNOT()
+      {
+        CritEnemyInRegion( 12341 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    DefineCondition( 11 0 0 0 FileName  )
+    {
+      CritTeamInRegion( 1336 0 )
+      ;; Criteria
+    }
+    TriggerMessage( S10  )
+    ;; State_Actions
+  }
+
+  ; State 11 
+  DefineCondState()
+  {
+    DefineCondition( 2 0 0 0 FileName  )
+    {
+      CritNOT()
+      {
+        CritMoveUnitsToRegion( 1339 1 )
+        {
+          855 
+          ;; Unit_ID
+        }
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    GiveSpecialForces( 2000 0 )
+    TriggerSpecialForces( 2000 1340 )
+    TriggerMessage( S11  )
+    ;; State_Actions
+  }
+
+  ; State 12 
+  DefineCondState()
+  {
+    DefineCondition( 2 0 0 0 FileName  )
+    {
+      CritNOT()
+      {
+        CritEnemyInRegion( 12668 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    TriggerMessage( S12  )
+    ;; State_Actions
+  }
+
+  ;; State
+}

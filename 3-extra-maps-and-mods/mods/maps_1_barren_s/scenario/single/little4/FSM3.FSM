@@ -1,0 +1,25 @@
+DefineAICondTree()
+{
+  DefineCondState()
+  {
+    AdjustRegionPri( 12669 0 0 0 )
+    AdjustRegionPri( 1339 0 0 0 )
+    SetAIPFile( Comput3.aip  )
+    DefineCondition( 2 0 0 0 FileName )
+    {
+      CritTimer( 2000 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  DefineCondState()
+  {
+    AdjustRegionPri( 1335 3000 100 200000 )
+    AdjustRegionPri( 12668 4000 100 200000 )
+    AdjustRegionPri( 1337 500 100 20000 )
+    ;; State_Actions
+  }
+
+  ;; State
+}

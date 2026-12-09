@@ -1,0 +1,54 @@
+;ÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖ
+;ç FREEDOM GUARD: Shock Wave FOR COMPUTER ONLY
+
+DefineUnitType(FGShockWave2)
+{
+  SetDescription(Shock_Wave2)
+  SetMenuImage(ufswvmn0.spr)
+  SetSelectSounds(gvswvsl1.wav gvswvsl1.wav gvswvsl2.wav gvswvsl3.wav)
+  SetResponseSounds(gvswvrl0.wav gvswvrl1.wav gvswvrl3.wav gvswvrl4.wav)
+;  ;SetEquivalentUnit(IMPRiftProjector)
+  SetSide(0)
+  SetCost(4000 120)
+  UseEffects(Wheel)
+  SetMoveMode(Ground)
+  SetStrength(166)
+  SetPhysics(100 8)
+  SetHitSize(10)
+  SetSeeingRange(9)
+  SetVulnerability(TankPlatingWet 100)
+  NoAutoTarget()
+ ;SetHealthExplosion(0 eodeblg3_explosion)
+  SetRequirements {
+  SetType(9000)
+  SetPrereqs(10006 10003 10016)
+  SetMaker(10006 10007)
+   SetTechLevel(85)
+   }
+   SetRundownInfo {
+  SetAttack(0)
+   SetDefence(100)
+   SetSquishSound("gxscmdc0.wav")
+  }
+  SetShadowImage(ufswvst0.spr)
+   AddPart {
+   SetRotationRate(10)
+ SetRotationalArc(180)
+ SetScanDelay(500)
+ SetImage(ufswvst0.spr)
+ SetMoveAnimation(0)
+   SetHealthExplosion(60 smor_explosion attached)
+  SetHealthExplosion(30 smallfired_explosion attached)
+   SetHealthExplosion(0 eobpfsm3_explosion unattached)
+  }
+  AddPart {
+   SetRotationRate(10)
+  SetRotationalArc(180)
+  SetScanDelay(500)
+   SetImage(ufswvac0.spr)
+  SetMoveAnimation(0)
+  AddWeapon(SeismicWave2 1 18)
+  }
+ }
+
+

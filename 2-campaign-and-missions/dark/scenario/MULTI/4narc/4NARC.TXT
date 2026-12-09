@@ -1,0 +1,56 @@
+================================================================
+Title                   : 4narc
+
+Filename(s)             : can't remember. I'll get around to this
+                        : bit one day...
+                        
+                        
+Author                  : David Harrison
+Email Address           : trog@auran.com
+
+Description             : Second released level,
+                        : By default includes the Gore Beast and 
+                        : Gore Hunter for both sides.
+
+Additional Credits to   : The bunch of leet people that is Auran,
+                        : Shmitz for testing, blahnana for letting
+                        : me test those drugs on him without him
+                        : knowing about it.
+                        : Dark Reign Chronicles (you guys rule)
+
+================================================================
+
+* Play Information *
+
+
+Single Player           : No
+Multiplayer             : Yes
+Number of players       : 2 -4
+Difficulty Settings     : Not implemented
+New Sounds              : No
+New Graphics            : Yes
+
+* Construction *
+
+Known Bugs              : You tell me.
+Design Time             : About 3 hours
+
+* Misc. Notes *
+
+ - This scenario was originally going to be exclusively for
+   the Gore Pack, but I got excited and tried to make it fun
+   for general normal multiplayer. Feel free to edit out the
+   Gore settings, or modify, or whatever.
+ - Note is has some new overlay effects/terrain effects! I did
+   this to make infantry, sniping, morphing, etc a little more
+   interesting. I'll let you figure out what I've done.
+ - There are a lot of trees in this level. I like trees. 
+
+* Copyright / Permissions *
+
+You MAY distribute this scenario, provided you include this file, with no
+modifications.  You may distribute this file in any electronic format
+(BBS, Diskette, CD, etc) as long as you include this file intact.
+
+All new sprites are copyright Auran, and all legal information is outlined
+in the file LEGAL.TXT. Please read that file for the legal stuff.

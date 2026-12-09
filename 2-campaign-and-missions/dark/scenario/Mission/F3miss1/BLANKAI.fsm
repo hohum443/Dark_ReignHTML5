@@ -1,0 +1,15 @@
+DefineAICondTree()
+{
+  DefineCondState()
+  {
+    DefineCondition( 1 0 0 0 FileName )
+    {
+      CritTimer( 100000 )
+      ;; Criteria
+    }
+    SetAIPFile( blank.aip )
+    ;; State_Actions
+  }
+
+  ;; State
+}

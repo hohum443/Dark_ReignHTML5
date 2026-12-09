@@ -1,0 +1,13 @@
+DefineEndCondTree( 0 )
+{
+  DefineCondState() ; #1 (Initial State)
+  {
+    DefineCondition( 0 0 0 0 "spy_killed" )
+    {
+      CritDestroyUnit()
+       {
+        1063
+       }
+    }
+  }
+}

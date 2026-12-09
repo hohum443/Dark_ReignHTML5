@@ -1,0 +1,134 @@
+DefineAICondTree()
+{
+  ; State 1 plays a message at the elders circle and waits for the player to enter the village 
+  DefineCondState()
+  {
+    DefineCondition( 2 0 0 0 FileName  )
+    {
+      CritTeamInRegion( 1429 0 )
+      ;; Criteria
+    }
+    DefineCondition( 5 0 0 0 FileName  )
+    {
+      CritONCE()
+      {
+        CritTeamInRegion( 1431 0 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    DefineCondition( 6 0 0 0 FileName  )
+    {
+      CritONCE()
+      {
+        CritTimer( 60 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 2 waits until the player has been fighting in the village for a minute 
+  DefineCondState()
+  {
+    DefineCondition( 3 0 0 0 FileName  )
+    {
+      CritTimer( 1800 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 3 switches alliances and brings the Descendant forces to the players aid 
+  DefineCondState()
+  {
+    SetAlliance( 2 0 1 2 0 0 0 0 )
+    TriggerSpecialForces( 100 1429 )
+    DefineCondition( 4 0 0 0 FileName  )
+    {
+      CritTimer( 1700 )
+      ;; Criteria
+    }
+    TriggerMessage( MSG_ALLIEDFORCES  )
+    TriggerMessage( GXCRDOC0.WAV  )
+    ;; State_Actions
+  }
+
+  ; State 4 turns forces over to the player 
+  DefineCondState()
+  {
+    GiveSpecialForces( 100 0 )
+    GiveSpecialForces( 1000 0 )
+    TriggerMessage( MSG_CONTROL  )
+    TriggerMessage( GXCRDOC0.WAV  )
+    ;; State_Actions
+  }
+
+  ; STATE 5 PLAYS THE ELDERS MESSAGE 
+  DefineCondState()
+  {
+    DefineCondition( 7 0 0 0 FileName  )
+    {
+      CritTimer( 15 )
+      ;; Criteria
+    }
+    TriggerMessage( MSG_ELDERSMESSAGE  )
+    TriggerMessage( GXCRDOC0.WAV  )
+    ;; State_Actions
+  }
+
+  ; State 6 plays the first message 
+  DefineCondState()
+  {
+    TriggerMessage( MSG_ELDERSCIRCLE  )
+    DefineCondition( 9 0 0 0 FileName  )
+    {
+      CritTimer( 25 )
+      ;; Criteria
+    }
+    TriggerMessage( GXCRDOC0.WAV  )
+    ;; State_Actions
+  }
+
+  ; State 7 is a meesage holding state 
+  DefineCondState()
+  {
+    TriggerMessage( MSG_SECONDHALF  )
+    DefineCondition( 8 0 0 0 FileName  )
+    {
+      CritTimer( 40 )
+      ;; Criteria
+    }
+    TriggerMessage( GXCRDOC0.WAV  )
+    ;; State_Actions
+  }
+
+  ; State 8 plays Lynx's response to the elders 
+  DefineCondState()
+  {
+    TriggerMessage( GXCRDOC0.WAV  )
+    TriggerMessage( MSG_LYNX  )
+    DefineCondition( 1 0 0 0 FileName  )
+    {
+      CritTimer( 20 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 9 plays the second part of the first message 
+  DefineCondState()
+  {
+    TriggerMessage( GXCRDOC0.WAV )
+    TriggerMessage( MSG_FIRST2 )
+    DefineCondition( 1 0 0 0 FileName )
+    {
+      CritTimer( 15 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ;; State
+}

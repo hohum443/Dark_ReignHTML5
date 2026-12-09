@@ -1,0 +1,14 @@
+
+Name          : Extr07
+Author        : Extract
+EMail         : extract@owl-online.de
+Größe         : 150:50
+Terrain       : Jungel
+MaxComputer   : 2
+Map-Art       : Multiplayer Map 
+Wasserquellen : 13
+TaelonQuellen : 4
+Datum         : 10.04.1998
+
+
+ 

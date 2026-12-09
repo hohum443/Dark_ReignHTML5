@@ -1,0 +1,85 @@
+DefineEndCondTree( 0 )
+{
+  ; State 1 
+  DefineCondState()
+  {
+    DefineCondition( 0 0 0 0 FileName  )
+    {
+      CritBuildBuilding( fxnest2 1000 1 )
+      ;; Criteria
+    }
+    DefineCondition( 4 0 0 0 FileName  )
+    {
+      CritAND()
+      {
+        CritTimer( 400 )
+        CritBeginBuildBuilding( fxnest2 1000 1 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    DefineCondition( 3 0 0 0 FileName  )
+    {
+      CritAND()
+      {
+        CritTimer( 400 )
+        CritBuildBuilding( fxnest1 1000 1 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    DefineCondition( 2 0 0 0 FileName  )
+    {
+      CritAND()
+      {
+        CritTimer( 400 )
+        CritBeginBuildBuilding( fxnest1 1000 1 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 2 
+  DefineCondState()
+  {
+    TriggerMessage( MSG_BIOCOMUP  )
+    DefineCondition( 1 0 0 0 FileName  )
+    {
+      CritTimer( 1 )
+      ;; Criteria
+    }
+    TriggerMessage( MSG_CRAP3 )
+    ;; State_Actions
+  }
+
+  ; State 3 
+  DefineCondState()
+  {
+    TriggerMessage( MSG_BIOCOM2  )
+    DefineCondition( 1 0 0 0 FileName  )
+    {
+      CritTimer( 1 )
+      ;; Criteria
+    }
+    TriggerMessage( MSG_CRAP3 )
+    TriggerMessage( MSG_CRAP3 )
+    ;; State_Actions
+  }
+
+  ; State 4 
+  DefineCondState()
+  {
+    TriggerMessage( MSG_CRAP  )
+    TriggerMessage( MSG_CRAP2  )
+    DefineCondition( 1 0 0 0 FileName  )
+    {
+      CritTimer( 1 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ;; State
+}

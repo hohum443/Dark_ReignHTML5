@@ -1,0 +1,75 @@
+DefineAICondTree()
+{
+  DefineCondState()
+  {
+    ; State 1 - go to state 2 if enemy enters closest gant region. 
+    DefineCondition( 2 0 0 0 FileName  )
+    {
+      CritONCE()
+      {
+        CritTeamInRegion( 1493 0 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    ; Go to state 3 if enemy enters far gant region. 
+    DefineCondition( 3 0 0 0 FileName  )
+    {
+      CritTeamInRegion( 1494 0 )
+      ;; Criteria
+    }
+    SetAIPFile( gbehave.aip  )
+    ;; State_Actions
+  }
+
+  ; State 2 
+  DefineCondState()
+  {
+    ReleaseSpecialForces( 1111 )
+    DefineCondition( 1 0 0 0 FileName  )
+    {
+      CritTimer( 1 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 3 
+  DefineCondState()
+  {
+    DefineCondition( 4 0 0 0 FileName  )
+    {
+      CritONCE()
+      {
+        CritAND()
+        {
+          CritTeamInRegion( 1494 0 )
+          CritTimer( 150 )
+          ;; Criteria
+        }
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    DefineCondition( 1 0 0 0 FileName  )
+    {
+      CritTimer( 200 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 4 
+  DefineCondState()
+  {
+    ReleaseSpecialForces( 2222 )
+    DefineCondition( 1 0 0 0 FileName  )
+    {
+      CritTimer( 1 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ;; State
+}

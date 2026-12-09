@@ -1,0 +1,282 @@
+;; Underground River
+
+DefineBuildingType(adsadsads)
+{
+  SetBuildingImages(ncwel1l0.spr tcwel1l0.spr bcwelmn0.spr)
+  SetDescription(adsadsads)
+  SetRequirements {
+    SetType(156574)
+    SetPrereqs()
+    SetMaker()
+;    SetEquivalence(1010)
+  }
+  SetEfficiencyResource{
+    (100 0)
+    (100 90)
+  }
+  SetSide(2)
+  SetBay(1 1)
+  SetRepairCost(10 0)
+  SetResource(0 10000 10000 10000)
+  SetHitpoints(500 1)
+  SetSeeingRange(0)
+  SetSeeingHeight(1)
+  SetCost(2000 300)
+;  SetShadowImage(bcwelsh0.spr)
+  SetSell(1000 30)
+  MakesCrater(10)
+  SetVulnerability(SuperArmour 100)
+  SetHealthExplosion(99 wco1_explosion)
+  SetHealthExplosion(50 wco2_explosion)
+  SetHealthExplosion(0 wco3_explosion)
+  SetRepairActionIndicator(repairgraphic)
+  SetDeathSfx(gxexpoc1.wav)
+  SetForbiddenException()
+}
+
+
+
+;; FREEDOM GUARD Laser Turret
+
+DefineBuildingType(AAA1)
+{
+  SetBuildingImages(nfgdt1l0.spr tfgdt1l0.spr bfgdtmn0.spr)
+  SetDescription(AAA1)
+  SetRequirements {
+    SetType(10013)
+    SetPrereqs(10001)
+    SetMaker(11)
+    SetTechLevel(0)
+  }
+  SetEfficiencyResource{
+    (10 0)
+    (100 90)
+  }
+  NeedResource(2 50)
+  SetSide(0)
+;  SetEquivalentBuilding(ig)
+  SetBay(1 1)
+  SetRepairCost(10 8)
+  SetHitpoints(400 1)
+  SetSeeingRange(8)
+  SetSeeingHeight(1)
+  SetCost(500 22)
+  SetSell(250 7)
+  SetShadowImage(bfgdtsh0.spr)
+  MakesCrater(0)
+  ActivePart(FGGuardTower 25 13 none 0 0 none 0 0 none 0 0)
+  SetTransportUnit(FGBaseMover 15 30)
+  SetVulnerability(BuildingArmour 100)
+  SetHealthExplosion(80 building_80_explosion)
+  SetHealthExplosion(60 building_60_explosion)
+  ;SetHealthExplosion(33 building_33_explosion)
+  SetHealthExplosion(0 building_0_explosion)
+  SetRepairActionIndicator(repairgraphic)
+  SetDeathSfx(gxexpoc1.wav)
+  SetForbiddenRange (8)
+  SetForbiddenException()
+}
+
+;; FREEDOM GUARD Laser Turret
+
+DefineBuildingType(AAA2)
+{
+  SetBuildingImages(nfgdt1l0.spr tfgdt1l0.spr bfgdtmn0.spr)
+  SetDescription(AAA2)
+  SetRequirements {
+    SetType(100111521)
+    SetPrereqs(10001)
+    SetMaker()
+    SetTechLevel(0)
+  }
+  SetEfficiencyResource{
+    (10 0)
+    (100 90)
+  }
+  NeedResource(2 50)
+  SetSide(0)
+  IsUpgradeOf(AAA1)
+  SetBay(1 1)
+  SetRepairCost(10 8)
+  SetHitpoints(800 1)
+  SetSeeingRange(8)
+  SetSeeingHeight(1)
+  SetCost(1000 18)
+  SetSell(250 7)
+  SetShadowImage(bfgdtsh0.spr)
+  MakesCrater(0)
+  ActivePart(PowerTurret1 25 13 none 0 0 none 0 0 none 0 0)
+  SetTransportUnit(FGBaseMover 15 30)
+  SetVulnerability(BuildingArmour 100)
+  SetHealthExplosion(80 building_80_explosion)
+  SetHealthExplosion(60 building_60_explosion)
+  ;SetHealthExplosion(33 building_33_explosion)
+  SetHealthExplosion(0 building_0_explosion)
+  SetRepairActionIndicator(repairgraphic)
+  SetDeathSfx(gxexpoc1.wav)
+  SetForbiddenRange (8)
+  SetForbiddenException()
+}
+
+;; FREEDOM GUARD Laser Turret
+
+DefineBuildingType(AAA3)
+{
+  SetBuildingImages(nfgdt1l0.spr tfgdt1l0.spr bfgdtmn0.spr)
+  SetDescription(AAA3)
+  SetRequirements {
+    SetType(1001431)
+    SetPrereqs(10001)
+    SetMaker()
+    SetTechLevel(0)
+  }
+  SetEfficiencyResource{
+    (10 0)
+    (100 90)
+  }
+  NeedResource(2 50)
+  SetSide(0)
+  IsUpgradeOf(AAA2)
+  SetBay(1 1)
+  SetRepairCost(10 8)
+  SetHitpoints(1200 1)
+  SetSeeingRange(8)
+  SetSeeingHeight(1)
+  SetCost(2000 32)
+  SetSell(250 7)
+  SetShadowImage(bfgdtsh0.spr)
+  MakesCrater(0)
+  ActivePart(PowerTurret 25 13 none 0 0 none 0 0 none 0 0)
+  SetTransportUnit(FGBaseMover 15 30)
+  SetVulnerability(BuildingArmour 100)
+  SetHealthExplosion(80 building_80_explosion)
+  SetHealthExplosion(60 building_60_explosion)
+  ;SetHealthExplosion(33 building_33_explosion)
+  SetHealthExplosion(0 building_0_explosion)
+  SetRepairActionIndicator(repairgraphic)
+  SetDeathSfx(gxexpoc1.wav)
+  SetForbiddenRange (8)
+  SetForbiddenException()
+}
+
+;; FREEDOM GUARD Heavy Rail Platform
+
+DefineBuildingType(fa)
+{
+  SetBuildingImages(nfagt1l0.spr tfagt1l0.spr bfagtmn0.spr)
+  SetDescription(FG_Heavy_Laser_Platform)
+  SetRequirements {
+    SetType(10014)
+    SetPrereqs(10002)
+    SetMaker(11)
+    SetTechLevel(0)
+  }
+  SetEfficiencyResource{
+    (10 0)
+    (100 90)
+  }
+  NeedResource(2 100)
+  SetSide(0)
+;  SetEquivalentBuilding(ia)
+  SetBay(1 1)
+  SetRepairCost(10 8)
+  SetHitpoints(550 1)
+  SetSeeingRange(12)
+  SetSeeingHeight(1)
+  SetCost(1700 51)
+  SetSell(850 25)
+  SetShadowImage(bfagtsh0.spr)
+  MakesCrater(1)
+  ActivePart(FGAdvancedGuardTower 23 21 FGAdvancedGuardTower 49 21 none 0 0 none 0 0)
+  SetTransportUnit(FGBaseMover 15 30)
+  SetVulnerability(BuildingArmour 100)
+  SetHealthExplosion(80 building_80_explosion)
+  SetHealthExplosion(60 building_60_explosion)
+  SetHealthExplosion(33 building_33_explosion)
+  SetHealthExplosion(0 building_0_explosion)
+  SetRepairActionIndicator(repairgraphic)
+  SetDeathSfx(gxexpoc1.wav)
+  SetForbiddenRange (12)
+  SetForbiddenException()
+
+}
+
+
+;; FREEDOM GUARD Air Defense Site
+
+DefineBuildingType(fs)
+{
+  SetBuildingImages(nfaar1l0.spr tfaar1l0.spr bfaarmn0.spr)
+  SetDescription(Air_Defense_Site)
+  SetRequirements {
+    SetType(10012)
+    SetPrereqs(10002)
+    SetMaker(11)
+    SetTechLevel(0)
+  }
+  SetEfficiencyResource{
+    (10 0)
+    (100 90)
+  }
+  NeedResource(2 50)
+  SetSide(0)
+;  SetEquivalentBuilding(is)
+  SetBay(1 1)
+  SetRepairCost(10 8)
+  SetHitpoints(600 1)
+  SetSeeingRange(12)
+  SetSeeingHeight(1)
+  SetCost(1000 30)
+  SetSell(500 15)
+  SetShadowImage(bfaarsh0.spr)
+  MakesCrater(1)
+  ActivePart(FGAntiAirSite 22 6 none 0 0 none 0 0 none 0 0)
+  SetTransportUnit(FGBaseMover 15 30)
+  SetVulnerability(BuildingArmour 100)
+  SetHealthExplosion(80 building_80_explosion)
+  SetHealthExplosion(60 building_60_explosion)
+  ;SetHealthExplosion(33 building_33_explosion)
+  SetHealthExplosion(0 building_0_explosion)
+  SetRepairActionIndicator(repairgraphic)
+  SetDeathSfx(gxexpoc1.wav)
+  SetForbiddenRange (12)
+  SetForbiddenException()
+}
+
+
+;; FREEDOM GUARD Camera Tower
+
+DefineBuildingType(fgca)
+{
+  SetBuildingImages(nccam1l0.spr tccam1l0.spr bccammn0.spr)
+  SetDescription(Camera_Tower)
+  SetRequirements {
+    SetType(10010)
+    SetPrereqs(10002)
+    SetMaker(11)
+    SetTechLevel(0)
+  }
+  NeedResource(2 50)
+  SetSide(0)
+;  SetEquivalentBuilding(impca)
+  SetRepairCost(10 8)
+  SetHitpoints(150 1)
+  SetSeeingRange(16)
+  SetSeeingHeight(3)
+  SetCost(200 6)
+  SetSell(100 3)
+  SetShadowImage(bccamsh0.spr)
+  MakesCrater(0)
+  IsNotBuilderEater()
+  IsBuiltFromEdge()
+  SetVulnerability(BuildingArmour 100)
+  ActivePart(CameraTower 14 11 none 0 0 none 0 0 none 0 0)
+  SetHealthExplosion(80 building_80_explosion)
+  SetHealthExplosion(60 building_60_explosion)
+  ;SetHealthExplosion(33 building_33_explosion)
+  SetHealthExplosion(0 building_0_explosion)
+  SetRepairActionIndicator(repairgraphic)
+  SetDeathSfx(gxexpoc2.wav)
+  SetForbiddenException()
+}
+

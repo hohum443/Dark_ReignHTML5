@@ -1,0 +1,42 @@
+;
+; AI Conditional FSM for freedom guard teams
+;
+DefineAICondTree()
+{
+  Description("Shadowhand: This AI will attack fast with Furies, Reapers & Hades")
+  ;
+  ; Conditional State #1
+  ;
+  DefineCondState()
+  {
+    DefineCondition(2 0 0 50 "youwin1.txt")
+    {      
+      CritTimer(14000)
+    }
+    SetAIPFile(Shad.aip)
+  }
+
+  ;
+  ; Conditional State #2
+  ;
+  DefineCondState()
+  {
+    DefineCondition(3 0 0 50 "youwin1.txt")
+    {
+      CritLessUnitsThanEnemy(100)
+    }
+    SetAIPFile(Shad.aip)
+  }
+
+  ;
+  ; Conditional State #3
+  ;
+  DefineCondState()
+  {
+    DefineCondition(2 0 0 50 "youwin1.txt")
+    {
+      CritMoreUnitsThanEnemy(150)
+    }
+    SetAIPFile(Shad.aip)
+  }
+}

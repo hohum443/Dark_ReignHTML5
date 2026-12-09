@@ -1,0 +1,25 @@
+DefineAICondTree()
+{
+  DefineCondState()
+  {
+    DefineCondition( 2 0 0 0 FileName )
+    {
+      CritTimer( 500 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; STATE 2 
+  DefineCondState()
+  {
+    SetAIPFile( frontAI.aip )
+    AdjustRegionPri( 3696 1000 20 200 )
+    AdjustRegionPri( 3697 1000 20 200 )
+    AdjustRegionPri( 3699 800 200 400 )
+    AdjustRegionPri( 3698 800 200 400 )
+    ;; State_Actions
+  }
+
+  ;; State
+}

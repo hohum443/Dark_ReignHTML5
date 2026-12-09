@@ -1,0 +1,56 @@
+DefineEndCondTree( Time_Limit )
+{
+  DefineCondState()
+  {
+    DefineCondition( 2 0 0 0 FileName  )
+    {
+      CritDestroyBuilding()
+      {
+        5 
+        10 
+        15 
+        20 
+        25 
+        30 
+        35 
+        40 
+        ;; Building_ID
+      }
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  DefineCondState()
+  {
+    DefineCondition( 3 0 0 0 FileName )
+    {
+      CritDestroyBuilding()
+      {
+        74 
+        83 
+        15096 
+        15097 
+        15098 
+        15099 
+        15100 
+        ;; Building_ID
+      }
+      ;; Criteria
+    }
+    TriggerSpecialForces( 11000 11001 )
+    ;; State_Actions
+  }
+
+  DefineCondState()
+  {
+    SetAlliance( 0 1 2 2 0 1 1 1 )
+    BonusCredits( 1 1000000 )
+    GiveSpecialForces( 11000 3 )
+    ReleaseSpecialForces( 11000 )
+    ReleaseSpecialForces( 13000 )
+    ;; State_Actions
+  }
+
+  ;; State
+}

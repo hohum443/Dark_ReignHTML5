@@ -1,0 +1,15 @@
+Heat Revision 3
+-----------
+
+Created by: Ryan McKegney
+E-Mail: ryanmck@cgocable.net
+Last Update: 15/11/97
+Current Revision: 2.0
+Single or Multiplayer: Multiplayer
+Number of Players: 4
+Size of Map: 120x120
+Water Springs: 6
+Taelon Deposits: 3
+Tileset: Desert
+RAM required: 16 Meg
+

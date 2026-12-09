@@ -1,0 +1,102 @@
+;
+; AI Conditional FSM for freedom guard teams
+;
+DefineAICondTree()
+{
+  Description("FG: This AI will attack fast and with all units types")
+  ;
+  ; Conditional State #1
+  ;
+  DefineCondState();;1
+  {
+    SetAlliance(0 0 0 0 2 2 2 1)
+   DefineCondition( 2 0 0 0 FileName  )
+    {
+     CritONCE()
+    {
+     CritOR()
+    {
+     CritTeamInRegion( 1474 0 )
+     CritTeamInRegion( 1474 1 )
+     CritTeamInRegion( 1474 2 )
+     CritTeamInRegion( 1474 3 )
+     }
+   }
+ }
+   DefineCondition( 3 0 0 0 FileName  )
+    {
+     CritONCE()
+    {
+     CritOR()
+    {
+     CritTeamInRegion( 1475 0 )
+     CritTeamInRegion( 1475 1 )
+     CritTeamInRegion( 1475 2 )
+     CritTeamInRegion( 1475 3 )
+     }
+   }
+ }
+   DefineCondition( 4 0 0 0 FileName  )
+    {
+     CritONCE()
+    {
+     CritOR()
+    {
+     CritTeamInRegion( 1476 0 )
+     CritTeamInRegion( 1476 1 )
+     CritTeamInRegion( 1476 2 )
+     CritTeamInRegion( 1476 3 )
+     }
+   }
+ }
+   DefineCondition( 5 0 0 0 FileName  )
+    {
+     CritONCE()
+    {
+     CritOR()
+    {
+     CritTeamInRegion( 1477 0 )
+     CritTeamInRegion( 1477 1 )
+     CritTeamInRegion( 1477 2 )
+     CritTeamInRegion( 1477 3 )
+     }
+    }
+   }
+  }
+ 
+
+  DefineCondState();;2
+  {
+    TriggerSpecialForces ( 93 1474 )
+    DefineCondition(1 0 0 0 "youwin1.txt")
+    {
+     CritTimer( 10 )
+     }
+    }
+
+  DefineCondState();;3
+  {
+    TriggerSpecialForces ( 92 1475 )
+    DefineCondition(1 0 0 0 "youwin1.txt")
+    {
+     CritTimer( 10 )
+     }
+    }
+
+  DefineCondState();;4
+  {
+    TriggerSpecialForces ( 91 1476 )
+    DefineCondition(1 0 0 0 "youwin1.txt")
+    {
+     CritTimer( 10 )
+     }
+    }
+
+  DefineCondState();;5
+  {
+    TriggerSpecialForces ( 90 1477 )
+    DefineCondition(1 0 0 0 "youwin1.txt")
+    {
+     CritTimer( 10 )
+     }
+    }

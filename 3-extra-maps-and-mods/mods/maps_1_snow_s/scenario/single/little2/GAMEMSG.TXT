@@ -1,0 +1,61 @@
+CreateMsg("S1")
+{
+  GetMLString(0)
+}
+
+CreateMsg("S2")
+{
+  GetMLString(0)
+}
+
+CreateMsg("S3a")
+{
+  GetMLString(0)
+}
+
+CreateMsg("S3b")
+{
+  GetMLString(0)
+}
+CreateMsg("S4")
+{
+  GetMLString(0)
+}
+
+CreateMsg("S5")
+{
+  SetSound("gvfg2rl1.wav")
+  QueueSound() 
+  GetMLString(1)
+}
+
+CreateMsg("S6")
+{
+  GetMLString(0)
+}
+
+CreateMsg("S8a")
+{
+  GetMLString(0)
+}
+
+CreateMsg("S8b")
+{
+  GetMLString(0)
+}
+
+CreateMsg("S9")
+{
+  SetSound("gvhosrl0.wav ") 
+  QueueSound()
+  GetMLString(1)
+}
+
+CreateMsg("S10")
+{
+  SetSound("gvhosrl2.wav ") 
+  QueueSound()
+  GetMLString(1)
+}
+
+

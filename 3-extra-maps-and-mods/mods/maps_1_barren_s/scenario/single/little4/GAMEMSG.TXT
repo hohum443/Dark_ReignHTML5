@@ -1,0 +1,55 @@
+CreateMsg("S1")
+{
+  GetMLString(0)
+}
+
+CreateMsg("S3")
+{
+  GetMLString(0)
+}
+
+CreateMsg("S4")
+{
+  GetMLString(0)
+}
+
+CreateMsg("S5")
+{
+  GetMLString(0)
+}
+
+CreateMsg("S6")
+{
+  GetMLString(0)
+}
+
+CreateMsg("S7")
+{
+  GetMLString(0)
+}
+
+CreateMsg("S8")
+{
+  GetMLString(0)
+}
+
+CreateMsg("S9")
+{
+  GetMLString(0)
+}
+
+CreateMsg("S10")
+{
+  GetMLString(0)
+}
+
+CreateMsg("S11")
+{
+  GetMLString(0)
+}
+
+CreateMsg("S12")
+{
+  GetMLString(0)
+}
+

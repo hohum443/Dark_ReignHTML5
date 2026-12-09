@@ -1,0 +1,392 @@
+DefineAICondTree()
+{
+  ; State 1 base state 
+  DefineCondState()
+  {
+    SetAIPFile( SH4attak.aip  )
+    DefineCondition( 2 0 0 0 FileName  )
+    {
+      CritONCE()
+      {
+        CritTeamInRegion( 186 0 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    DefineCondition( 5 0 0 0 FileName  )
+    {
+      CritONCE()
+      {
+        CritTeamInRegion( 770 0 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    DefineCondition( 4 0 0 0 FileName  )
+    {
+      CritONCE()
+      {
+        CritTeamInRegion( 771 0 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    DefineCondition( 6 0 0 0 FileName  )
+    {
+      CritONCE()
+      {
+        CritTeamInRegion( 772 0 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    DefineCondition( 7 0 0 0 FileName  )
+    {
+      CritONCE()
+      {
+        CritOR()
+        {
+          CritTeamInRegion( 264 0 )
+          CritTeamInRegion( 953 0 )
+          ;; Criteria
+        }
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    DefineCondition( 8 0 0 0 FileName  )
+    {
+      CritONCE()
+      {
+        CritTeamInRegion( 1402 0 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    DefineCondition( 9 0 0 0 FileName  )
+    {
+      CritTimer( 750 )
+      ;; Criteria
+    }
+    DefineCondition( 11 0 0 0 FileName  )
+    {
+      CritONCE()
+      {
+        CritTeamInRegion( 2058 0 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    DefineCondition( 15 0 0 0 FileName  )
+    {
+      CritONCE()
+      {
+        CritTimer( 85 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    ; tHIS STUFF IS FOR THE MIND CONTROL! 
+    DefineCondition( 19 0 0 0 FileName  )
+    {
+      CritONCE()
+      {
+        CritMoveUnitsToRegion( 2317 3 )
+        {
+          2320 
+          2275 
+          2285 
+          2289 
+          ;; Unit_ID
+        }
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    ; This is for the opening dialogue 
+    DefineCondition( 20 0 0 0 FileName  )
+    {
+      CritONCE()
+      {
+        CritTimer( 50 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 2 Recon Crash Site 
+  DefineCondState()
+  {
+    GiveSpecialForces( 800 0 )
+    DefineCondition( 3 0 0 0 FileName  )
+    {
+      CritTimer( 15 )
+      ;; Criteria
+    }
+    TriggerMessage( GXCRDOC0.WAV  )
+    TriggerMessage( MSG_RECONMSG  )
+    ;; State_Actions
+  }
+
+  ; Sate 3 is a transitionary phase in which the recon units are quickly given back to the computer and released 
+  DefineCondState()
+  {
+    GiveSpecialForces( 800 1 )
+    DefineCondition( 1 0 0 0 FileName  )
+    {
+      CritTimer( 15 )
+      ;; Criteria
+    }
+    TriggerSpecialForces( 800 2716 )
+    ;; State_Actions
+  }
+
+  ; State 4 releases the bion guards at the top right island and sets up for the airstrike 
+  DefineCondState()
+  {
+    ReleaseSpecialForces( 600 )
+    DefineCondition( 13 0 0 0 FileName  )
+    {
+      CritTimer( 840 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 5 releases the bion guards at the top right island 
+  DefineCondState()
+  {
+    ReleaseSpecialForces( 500 )
+    DefineCondition( 1 0 0 0 FileName  )
+    {
+      CritTimer( 0 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 6 releases certain death on the player should he land on the computers home island 
+  DefineCondState()
+  {
+    ReleaseSpecialForces( 700 )
+    DefineCondition( 1 0 0 0 FileName  )
+    {
+      CritTimer( 0 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 7 releases the gemini tanks that patrol around the camera island 
+  DefineCondState()
+  {
+    DefineCondition( 10 0 0 0 FileName  )
+    {
+      CritTimer( 150 )
+      ;; Criteria
+    }
+    TriggerSpecialForces( 400 264 )
+    ;; State_Actions
+  }
+
+  ; State 8 ambushes the player as he attempts to land near the asylum 
+  DefineCondState()
+  {
+    TriggerSpecialForces( 900 1402 )
+    DefineCondition( 1 0 0 0 FileName  )
+    {
+      CritTimer( 0 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 9 attacks the players base at the start of the game 
+  DefineCondState()
+  {
+    TriggerSpecialForces( 1000 73 )
+    DefineCondition( 1 0 0 0 FileName  )
+    {
+      CritTimer( 15 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 10 launches the second base assault 
+  DefineCondState()
+  {
+    TriggerSpecialForces( 400 73 )
+    DefineCondition( 1 0 0 0 FileName  )
+    {
+      CritTimer( 15 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 11 is the ambush in the water 
+  DefineCondState()
+  {
+    TriggerSpecialForces( 1200 2058 )
+    DefineCondition( 12 0 0 0 FileName  )
+    {
+      CritTimer( 90 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 12 finishes the ocean ambush and returns to state 1 
+  DefineCondState()
+  {
+    ReleaseSpecialForces( 1200 )
+    DefineCondition( 1 0 0 0 FileName  )
+    {
+      CritTimer( 15 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 13 sends a message that an airstrike is on the way 
+  DefineCondState()
+  {
+    TriggerMessage( MSG_AIRSTRIKE  )
+    TriggerMessage( GXCRDOC0.WAV  )
+    DefineCondition( 14 0 0 0 FileName  )
+    {
+      CritTimer( 900 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 14 launches the airstrike 
+  DefineCondState()
+  {
+    TriggerSpecialForces( 1100 1613 )
+    DefineCondition( 22 0 0 0 FileName  )
+    {
+      CritTimer( 250 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 15 plays THE SECOND LINE of the opening dialogue 
+  DefineCondState()
+  {
+    TriggerMessage( MSG_2NDBRIEF  )
+    TriggerMessage( GXCRDOC0.WAV  )
+    DefineCondition( 16 0 0 0 FileName  )
+    {
+      CritTimer( 75 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; sTATE 16 PLAYS THE THIRD LINE OF DIALOGUE 
+  DefineCondState()
+  {
+    TriggerMessage( MSG_3RDBRIEF  )
+    TriggerMessage( GXCRDOC0.WAV  )
+    DefineCondition( 17 0 0 0 FileName  )
+    {
+      CritTimer( 75 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; STATE 17 PLAYS THE CRAZY LAUGH 
+  DefineCondState()
+  {
+    TriggerMessage( CRAZYLAF.WAV  )
+    DefineCondition( 18 0 0 0 FileName  )
+    {
+      CritTimer( 75 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; sTATE 18 PLAYS THE LAST LINE OF DIALOGUE AND GIVES THE PLAYER HIS UNITS 
+  DefineCondState()
+  {
+    TriggerMessage( MSG_4THBRIEF  )
+    TriggerMessage( GXCRDOC0.WAV  )
+    GiveSpecialForces( 1300 0 )
+    GiveSpecialForces( 1400 0 )
+    GiveSpecialForces( 1500 0 )
+    DefineCondition( 1 0 0 0 FileName  )
+    {
+      CritTimer( 25 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; Comment 
+  ; sTATE 19 IS a MIND CONTROL STATE 
+  DefineCondState()
+  {
+    GiveSpecialForces( 1300 2 )
+    TriggerMessage( MSG_MINDCONTROL  )
+    TriggerMessage( GXCRDOC0.WAV  )
+    DefineCondition( 21 0 0 0 FileName  )
+    {
+      CritONCE()
+      {
+        CritTimer( 15 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; 
+ ; sTATE 20 plays the first line of dialogue 
+  DefineCondState()
+  {
+    TriggerMessage( MSG_BRIEFING  )
+    TriggerMessage( GXCRDOC0.WAV  )
+    DefineCondition( 1 0 0 0 FileName  )
+    {
+      CritTimer( 15 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 21 plays the crazy laugh! 
+  DefineCondState()
+  {
+    TriggerMessage( CRAZYLAF.WAV  )
+    DefineCondition( 1 0 0 0 FileName  )
+    {
+      CritTimer( 15 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 22 adjusts the airstrike 
+  DefineCondState()
+  {
+    ReleaseSpecialForces( 1100 )
+    AdjustRegionPri( 1613 500 1000 5000 )
+    DefineCondition( 1 0 0 0 FileName  )
+    {
+      CritTimer( 15 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ;; State
+}

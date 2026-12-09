@@ -1,0 +1,35 @@
+CreateMsg("one")
+{
+  GetMLString(0)
+}
+
+CreateMsg("two")
+{
+  GetMLString(0)
+}
+
+CreateMsg("three")
+{
+  GetMLString(0)
+}
+
+CreateMsg("four")
+{
+  GetMLString(0)
+}
+
+CreateMsg("five")
+{
+  GetMLString(0)
+}
+
+CreateMsg("six")
+{
+  GetMLString(0)
+}
+
+CreateMsg("seven")
+{
+
+  GetMLString(0)
+}

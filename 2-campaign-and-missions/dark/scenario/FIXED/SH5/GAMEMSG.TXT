@@ -1,0 +1,38 @@
+; Sh5
+
+CreateMsg("MSG_ATTACKNOPLANES")
+{
+  GetMLString(0)
+}
+CreateMsg("MSG_HADESBOMBS")
+{
+  GetMLString(0)
+}
+CreateMsg("MSG_GOFORBROKE")
+{
+  GetMLString(0)
+}
+CreateMsg("GXCRDOC0.WAV")
+{
+  SetSound("GXCRDOC0.WAV")
+  QueueSound()
+}
+CreateMsg("MSG_BOMBS#2")
+{
+  GetMLString(0)
+}
+CreateMsg("MSG_PLANES#2")
+{
+  GetMLString(0)
+}
+CreateMsg("MSG_KEEPFIGHTING")
+{
+  GetMLString(0)
+}
+CreateMsg("MSG_SURROUNDED")
+{
+  GetMLString(0)
+}
+CreateMsg("MSG_EXTRACTION")
+{
+  GetMLString(0)

@@ -1,0 +1,181 @@
+DefineAICondTree()
+{
+  DefineCondState()
+  {
+    DefineCondition( 2 0 0 0 FileName  )
+    {
+      CritDestroyBuilding()
+      {
+        15100 
+        15099 
+        15098 
+        15097 
+        15096 
+        74 
+        83 
+        ;; Building_ID
+      }
+      ;; Criteria
+    }
+  }
+  
+  ; 2 Waits 
+  DefineCondState()
+  {
+    DefineCondition( 3 0 0 0 FileName  )
+    {
+      CritTimer( 3000 )
+      ;; Criteria
+    }
+    AdjustRegionPri( 27267 0 0 0 )
+    AdjustRegionPri( 27265 1000 100 100000 )
+    SetAIPFile( Impaipde.aip )
+    ;; State_Actions
+  }
+
+  ; 3 Attack the player 
+  DefineCondState()
+  {
+    DefineCondition( 4 0 0 0 FileName  )
+    {
+      CritOR()
+      {
+        CritLessUnitsThanEnemy( 80 )
+        CritEnemyInRegion( 27265 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    DefineCondition( 5 0 0 0 FileName  )
+    {
+      CritAND()
+      {
+        CritNOT()
+        {
+          CritEnemyInRegion( 27265 )
+          ;; Criteria
+        }
+        CritEnemyInRegion( 27266 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    AdjustRegionPri( 27267 1000 100 100000 )
+    AdjustRegionPri( 27265 300 100 100000 )
+    AdjustRegionPri( 27266 100 50 100000 )
+    DefineCondition( 6 0 0 0 FileName  )
+    {
+      CritAND()
+      {
+        CritEnemyInRegion( 27265 )
+        CritEnemyInRegion( 27266 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    SetAIPFile( Impaipof.aip )
+    ;; State_Actions
+  }
+
+  ; 4 Defend itself 
+  DefineCondState()
+  {
+    DefineCondition( 3 0 0 0 FileName  )
+    {
+      CritNOT()
+      {
+        CritOR()
+        {
+          CritLessUnitsThanEnemy( 80 )
+          CritEnemyInRegion( 27265 )
+          ;; Criteria
+        }
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    DefineCondition( 5 0 0 0 FileName  )
+    {
+      CritAND()
+      {
+        CritNOT()
+        {
+          CritEnemyInRegion( 27265 )
+          ;; Criteria
+        }
+        CritEnemyInRegion( 27266 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    DefineCondition( 6 0 0 0 FileName  )
+    {
+      CritAND()
+      {
+        CritEnemyInRegion( 27265 )
+        CritEnemyInRegion( 27266 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    AdjustRegionPri( 27265 1000 100 100000 )
+    AdjustRegionPri( 27266 100 50 100000 )
+    AdjustRegionPri( 27267 300 100 100000 )
+    SetAIPFile( Impaipde.aip )
+    ;; State_Actions
+  }
+
+  ; 5 Defend the FG base 
+  DefineCondState()
+  {
+    DefineCondition( 3 0 0 0 FileName  )
+    {
+      CritNOT()
+      {
+        CritEnemyInRegion( 27266 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    DefineCondition( 4 0 0 0 FileName  )
+    {
+      CritEnemyInRegion( 27265 )
+      ;; Criteria
+    }
+    AdjustRegionPri( 27265 300 100 100000 )
+    AdjustRegionPri( 27266 800 100 100000 )
+    AdjustRegionPri( 27267 300 100 100000 )
+    SetAIPFile( Impaipof.aip )
+    ;; State_Actions
+  }
+
+  ; 6 Defend itself and the FG base 
+  DefineCondState()
+  {
+    DefineCondition( 4 0 0 0 FileName  )
+    {
+      CritNOT()
+      {
+        CritEnemyInRegion( 27266 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    DefineCondition( 5 0 0 0 FileName  )
+    {
+      CritNOT()
+      {
+        CritEnemyInRegion( 27265 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    AdjustRegionPri( 27265 1000 100 100000 )
+    AdjustRegionPri( 27266 300 100 100000 )
+    AdjustRegionPri( 27267 100 50 100000 )
+    SetAIPFile( Impaipde.aip )
+    ;; State_Actions
+  }
+
+  ;; State
+}

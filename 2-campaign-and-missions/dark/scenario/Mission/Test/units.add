@@ -1,0 +1,452 @@
+;ออออออออออออออออออออออออออออออออออออออออออออออออ
+;þ Sample Unit Type Definition
+
+;DefineUnitType(unitident)
+;{
+;  SetDescription(string)             ; description of the unit
+;
+;  SetMenuImage(sprite)               ; image which is displayed on the menu
+;  SetSelectSounds(wav wav wav wav)   ; sounds used when unit is selected
+;  SetResponseSounds(wav wav wav wav) ; sounds used when unit responds to orders
+;  SetCommandPointLoad(3)             ; number of command points this loads the system with
+;  SetSide(1)                         ; side this unit belongs to
+;  SetCost(cost time)                 ; cost to build and time to build
+;  UseEffects(Hover)                  ; effects this unit uses when moving
+;  SetMoveMode(Hover)                 ; movement mode of this unit (Ground, Hover, Fly, Fixed)
+;  SetStrength(hitpoints)             ; number of hitpoints the unit has
+;  SetPhysics(mass speed)             ; mass and maxspeed of the unit
+;  SetHitSize(radius)                 ; damage radius of the unit (pixels)
+;  SetSeeingRange(radius)             ; seeing range of the radius (tiles)
+;  SetVulnerability(type strength)    ; defense type and strength
+;  SetCarry(units mass)               ; hold units/mass
+;
+;  SetBuildingSrcAndDst {             ; building src and dst pairs for auto resource pathing
+;    (src dest)
+;    (src dest)
+;    (src dest)
+;    (src dest)
+;  }
+;  SetResourceTransport(id max)       ; can store max of id resource
+;
+;  SetRequirements {
+;    SetType(1014)                    ; prereq type of this unit
+;    SetPrereqs(11012)                ; required prereqs for this unit
+;    SetMaker(11003)                  ; possible makers of this unit
+;    SetEquivalence()                 ; defaults to no equivalence (optional)
+;    SetTechLevel()                   ; defaults to tech level 0   (optional)
+;  }
+;
+;  IsHuman()                          ; is unit human this?
+;  CanGrab(unittypesym time)          ; can this unit grab other units ? (what does it convert them to and in what time)
+;  CanMorph()                         ; can this unit morph ?
+;  CanSpy(mintime maxtime busttime)   ; can this unit spy ? (also has mintime and maxtime which are used as bounds to get a random time before unit gets busted while spying and a busttime which defines how long the unit must wait before it can reenter a building after being busted)
+;  CanSabotage()                      ; can this unit sabotage ?
+;  CanBoomerang()                     ; can this unit boomerang ?
+;  CanAlternate(unittypesym)          ; can this unit alternate ? (what does it alternate to)
+;  CanVeteran(unittypesym exp)        ; can this unit become a veteran ? (what does it become when its verteran, how much xp does it need)
+;  ChargeWeapon(unit_cycles_to_charge_for)
+
+;  SetRundownInfo {                   ; rundown information
+;    SetAttack()                      ; the rundown attack of this unit
+;    SetDefence()                     ; the rundown defence of this unit
+;    SetSquishSound()                 ; the sound made when run over
+;  }
+
+;  AddPart {
+;    SetRotationRate(10)              ; rotational rate of this part
+;    SetRotationalArc(180)            ; rotational arc of this part
+;    SetScanDelay(500)                ; delay between rescanning
+;    SetImage(tacmrow.spr)            ; image of this part
+;    SetMoveAnimation(0)              ; move animation frame
+;    ;SetHealthExplosion(0 expl attached)  ; health explosions
+;    AddWeapon(name spriteframe fireframe); weapon name, sprite frame, fireframe (delay before projectile appears)
+;  }
+;}
+
+
+
+;ออออออออออออออออออออออออออออออออออออออออออออออออ
+;þ FREEDOM GUARD : JebRadec
+
+
+DefineUnitType(JebRadec)
+{
+  SetDescription(JebRadec)
+  SetMenuImage(uorcmmn0.spr)
+  SetSelectSounds(GVMTRRL0.wav GVMTRRL1.wav)
+  SetResponseSounds(GVMTRRL2.wav GVMTRRL3.wav GVMTRRL4.wav)
+  SetSide(3)
+  SetCost(4000 21)
+  UseEffects(Foot)
+  SetMoveMode(Ground)
+  SetStrength(500)
+  SetPhysics(1 12)
+  SetHitSize(5)
+  SetSeeingRange(12)
+  SetVulnerability(ToughHumanWet 100)
+  IsHuman()
+  CanBeMorphedInto()
+  SetRequirements {
+    SetType(3116)
+    SetPrereqs(40007 40008 40006)
+    SetMaker(40007 40008)
+     SetTechLevel(85)
+  }
+  SetRundownInfo {
+    SetAttack(0)
+    SetDefence(20)
+    SetSquishSound("gxscmdc0.wav")
+  }
+  SetShadowImage(ucmensh0.spr)
+  AddPart {
+    SetRotationRate(30)
+    SetRotationalArc(180)
+    SetScanDelay(1000)
+    SetImage(uorcmst0.spr)
+    SetMoveAnimation(0)
+    AddWeapon(Radec 1 0)
+  }
+}
+
+;ออออออออออออออออออออออออออออออออออออออออออออออออ
+;þ SH Hades Bomber
+
+
+DefineUnitType(SHHades)
+{
+  SetDescription(Hades2)
+  SetMenuImage(uiarbmn0.spr)
+  SetResponseSounds(gvhadsl1.wav gvhadsl2.wav gvhadrl3.wav gvhadsl4.wav)
+  SetSelectSounds(gvhadrl1.wav gvhadrl6.wav gvhadsl3.wav gvhadrl8.wav)
+  SetSide(3)
+  NoAutoTarget()
+  SetCost(1100 18)
+  UseEffects(Flying)
+  SetMoveMode(Fly)
+  SetStrength(75)
+  SetPhysics(1 16)
+  SetHitSize(10)
+  SetSeeingRange(9)
+  SetVulnerability(FlyingArmour 100)
+  ;SetHealthExplosion(0 eodeblg3_explosion)
+  SetRequirements {
+    SetType(31018)
+    SetPrereqs(40006 40012 40003)
+    SetMaker(40011 40012)
+    SetTechLevel(70)
+  }
+  SetShadowImage(uiarbsh0.spr)
+  AddPart {
+    SetRotationRate(10)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(uiarbst0.spr)
+    SetMoveAnimation(0)
+    AddWeapon(HadesNuke 1 1)
+    SetHealthExplosion(60 smor_explosion attached)
+    SetHealthExplosion(30 smallfired_explosion attached)
+    SetHealthExplosion(0 death_with_sparks_explosion unattached)
+  }
+}
+
+;ออออออออออออออออออออออออออออออออออออออออออออออออ
+;þ IMPERIUM: Recon Drone
+
+
+DefineUnitType(SHReconSaucer)
+{
+  SetDescription(Recon_Drone2)
+  SetMenuImage(uirdrmn0.spr)
+  SetSelectSounds(gxrdrsc0.wav gxrdrsc1.wav gxrdrsc2.wav)
+  SetResponseSounds(gxrdrrc0.wav gxrdrrc1.wav gxrdrrc2.wav)
+;  SetEquivalentUnit(FGScout)
+  SetSide(3)
+  SetCost(1200 12)
+  UseEffects(Flying)
+  SetMoveMode(Fly)
+  SetStrength(66)
+  SetPhysics(10 16)
+  SetHitSize(12)
+  SetSeeingRange(9)
+  SetVulnerability(FlyingArmour 100)
+  ;SetHealthExplosion(0 eodeblg3_explosion)
+  SetRequirements {
+    SetType(31019)
+    SetPrereqs(40011 40002)
+    SetMaker(40011 40012)
+    SetTechLevel(50)
+  }
+  SetShadowImage(uirdrst0.spr)
+  AddPart {
+    SetRotationRate(10)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(uirdrst0.spr)
+    SetMoveAnimation(0)
+    ;SetHealthExplosion(60 smor_explosion attached)
+    SetHealthExplosion(30 smallfired_explosion attached)
+    SetHealthExplosion(0 death_with_sparks_explosion unattached)
+    AddWeapon(SuicideNuke 1 1)  
+  }
+}
+
+
+;ออออออออออออออออออออออออออออออออออออออออออออออออ
+;þ SH: Fury
+
+
+DefineUnitType(SHFury)
+{
+  SetDescription(Furynew)
+  SetMenuImage(uifurmn0.spr)
+  SetSelectSounds(gxfursc0.wav gxfursc1.wav gxfursc2.wav)
+  SetResponseSounds(gxfurrc0.wav)
+;  SetEquivalentUnit(IMPPlasmaTank)
+  SetSide(3)
+  SetCost(2600 60)
+  UseEffects(Foot)
+  SetMoveMode(Ground)
+  SetStrength(400)
+  SetPhysics(10 10)
+  SetHitSize(15)
+  SetSeeingRange(9)
+  SetVulnerability(TankPlatingWet 100)
+  ;SetHealthExplosion(0 eodeblg3_explosion)
+  SetRequirements {
+    SetType(31901)
+    SetPrereqs(40006 40012 40003)
+    SetMaker(40011 40012)
+    SetTechLevel(50)
+  }
+  SetRundownInfo {
+    SetAttack(0)
+    SetDefence(100)
+    SetSquishSound("gxscmdc0.wav")
+  }
+  AddPart {
+    SetRotationRate(10)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(uifurst0.spr)
+    SetMoveAnimation(0)
+    SetHealthExplosion(0 eobpfsm0_explosion unattached)
+    SetHealthExplosion(0 death_with_sparks_explosion unattached)
+  }
+  AddPart {
+    SetRotationRate(10)
+    SetRotationalArc(90)
+    SetScanDelay(500)
+    SetImage(uifurac0.spr)
+    SetMoveAnimation(0)
+    AddWeapon(Wave2 1 0)
+    SetHealthExplosion(30 eobpfsm0_explosion unattached)
+ }
+  SetShadowImage(uffurst0.SPR)
+  AddPart {
+   SetRotationRate(10)
+   SetRotationalArc(0)
+   SetScanDelay(500)
+   SetImage(uifurac1.spr)
+   SetMoveAnimation(0)
+   AddWeapon(FuryGun1 1 0)
+   SetHealthExplosion(75 eobpfsm0_explosion unattached)
+ }
+}
+
+
+
+;ออออออออออออออออออออออออออออออออออออออออออออออออ
+;þ CIVILIAN: Desiccator transport
+
+DefineUnitType(CIVHoverTransporter)
+{
+  SetDescription(Desiccator_Transport2)
+  SetMenuImage(uohtrmn0.spr)
+  SetSelectSounds()
+  SetSelectSounds(gvig1sl0.wav gvig1sl1.wav gvig1sl2.wav gvig1sl3.wav)
+  SetResponseSounds(gvig1rl0.wav gvig1rl1.wav gvig1rl2.wav gvig1rl6.wav)
+  SetSide(3)
+  SetCost(30000 300)
+  UseEffects(Hover)
+  SetMoveMode(Hover)
+  SetStrength(100)
+  SetPhysics(10 10)
+  SetHitSize(10)
+  SetSeeingRange(9)
+  SetVulnerability(PowerHuman 100)
+  ;SetHealthExplosion(0 eodeblg3_explosion)
+  SetRequirements {
+    SetType(3012)
+      SetPrereqs(40006 40012 40003)
+    SetMaker(40011 40012)
+  }
+  SetRundownInfo {
+    SetAttack(0)
+    SetDefence(100)
+    SetSquishSound("gxscmdc0.wav")
+  }
+  ;SetShadowImage(uiittst0.spr)
+  AddPart {
+    SetRotationRate(10)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(uohtrst0.spr)
+    SetMoveAnimation(0)
+    SetHealthExplosion(0 death_with_sparks_explosion unattached)
+    AddWeapon(Nuke2 1 0)
+   }
+}
+
+;ออออออออออออออออออออออออออออออออออออออออออออออออ
+;þ FREEDOM GUARD : Mercenary
+
+DefineUnitType(FGMercenary)
+{
+  SetDescription(Mercenary2)
+  SetMenuImage(ufmrcmn0.spr)
+  SetSelectSounds(gvmrcsl0.wav gvmrcsl1.wav gvmrcsl2.wav gvmrcsl3.wav)
+  SetResponseSounds(gvmrcrl0.wav gvmrcrl1.wav gvmrcrl2.wav gvmrcrl4.wav)
+;  SetEquivalentUnit(IMPFireSupportMarine)
+  SetSide(3)
+  SetCost(1300 22)
+  UseEffects(Foot)
+  SetMoveMode(Ground)
+  SetStrength(250)
+  SetPhysics(1 8)
+  SetHitSize(5)
+  SetSeeingRange(8)
+  SetVulnerability(ToughHumanWet 100)
+  IsHuman()
+  CanPhase(30 25 ft1 0)
+  CanBeMorphedInto()
+  ;SetHealthExplosion(0 eodeblg3_explosion)
+  SetRequirements {
+    SetType(10)
+    SetPrereqs(40007 40005)
+    SetMaker(40007 40008)
+    SetEquivalence(3)
+    SetTechLevel(2)
+  }
+  SetRundownInfo {
+    SetAttack(0)
+    SetDefence(20)
+    SetSquishSound("gxscmdc0.wav")
+  }
+   SetShadowImage(ucmensh0.spr)
+   AddPart {
+    SetRotationRate(30)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(ufmrcst0.spr)
+    SetMoveAnimation(0)
+    AddWeapon(LAW 1 0)
+    SetHealthExplosion(0 splatc_explosion unattached)
+  }
+  AddPart {
+    SetRotationRate(30)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(ufradst0.spr)
+    SetMoveAnimation(0)
+    AddWeapon(MP5 1 0)
+    SetStandingAnimation(3)
+    SetHealthExplosion(0 splata_explosion unattached)
+  }
+}
+
+
+;ออออออออออออออออออออออออออออออออออออออออออออออออ
+;þ TOGRAN FREEDOM GUARD : Martyr
+
+DefineUnitType(Tamamam)
+{
+  SetDescription(amamam)
+  SetMenuImage(ufmtrmn0.spr)
+  SetSelectSounds(gvmtrsl0.wav gvmtrsl1.wav gvmtrsl2.wav gvmtrsl3.wav)
+  SetResponseSounds(gvmtral0.wav gvmtral4.wav gvmtral5.wav gvmtral6.wav)
+;  SetEquivalentUnit(IMPHostageTaker)
+  SetSide(3)
+  SetCost(4500 48)
+  UseEffects(Foot)
+  SetMoveMode(Ground)
+  SetStrength(100)
+  SetPhysics(1 16)
+  SetHitSize(5)
+  SetSeeingRange(8)
+  SetVulnerability(ToughHumanWet 100)
+  CanBeMorphedInto()
+  IsHuman()
+  ;SetHealthExplosion(0 eodeblg3_explosion)
+  SetRequirements {
+    SetType(90511)
+    SetPrereqs(40006 40009)
+    SetMaker(40009 40010)
+    SetTechLevel(4)
+  }
+  SetRundownInfo {
+    SetAttack(0)
+    SetDefence(20)
+    SetSquishSound("gxscmdc0.wav")
+  }
+  SetShadowImage(ucmensh0.spr)
+  AddPart {
+    SetRotationRate(30)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(ufmtrst0.spr)
+    SetMoveAnimation(0)
+    AddWeapon(Temporal2 1 1)
+  }
+AddPart {
+    SetRotationRate(30)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(ufmtrst0.spr)
+    SetMoveAnimation(0)
+    AddWeapon(SuicideNuke 1 1)
+  }
+}
+
+;ออออออออออออออออออออออออออออออออออออออออออออออออ
+;þ TOGRAN FREEDOM GUARD: TURRET WEAPON
+
+
+DefineUnitType(Tank)
+{
+  SetDescription(Tank)
+  SetMenuImage(uftrtmn0.spr)
+  SetResponseSounds(gvtrtrl0.wav gvtrtrl1.wav gvtrtrl2.wav gvtrtrl3.wav)
+  SetSelectSounds(gvtrtsl1.wav gvtrtsl2.wav gvtrtsl3.wav gvtrtal0.wav)
+;  SetEquivalentUnit(IMPTachyonTank)
+  SetSide(3)
+  SetCost(1300 39)
+  UseEffects(Fixed)
+  SetMoveMode(Fixed)
+  SetStrength(200)
+  SetPhysics(10 12)
+  SetHitSize(15)
+  SetSeeingRange(9)
+  SetVulnerability(TankPlating 100)
+  ;SetHealthExplosion(0 eodeblg3_explosion)
+  SetRequirements {
+    SetType(940526)
+    SetPrereqs()
+    SetMaker()
+    SetTechLevel(6)
+  }
+  SetRundownInfo {
+    SetAttack(0)
+    SetDefence(100)
+    SetSquishSound("gxscmdc0.wav")
+  }
+  SetShadowImage(uftrtst0.spr)
+  AddPart {
+    SetRotationRate(10)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(uftrtac0.spr)
+    SetMoveAnimation(0)
+    AddWeapon(Triple2 1 0)
+  }
+}
+

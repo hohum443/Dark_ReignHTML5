@@ -1,0 +1,478 @@
+;;
+;;  REMOVED!!!!!!!!!!!!!!
+;;
+;; TOGRAN FG HEADQUARTERS LEVEL 1
+
+DefineBuildingType(tfh1)
+{
+  SetBuildingImages(nfhqt1l0.spr tfhqt1l0.spr bfhqtmn0.spr)
+  SetDescription(Togran_Headquarters_1)
+  SetRequirements {
+    SetType(40004)
+    SetPrereqs()
+    SetMaker(40500)
+    SetEquivalence(2001)
+    SetTechLevel(40)
+  }
+  SetEfficiencyResource {
+    (50 0)
+    (100 90)
+  }
+  SetSpyType(HQ)
+;  SetEquivalentBuilding(ih1)
+  NeedResource(2 100)
+  SetSide(1)
+  SetBay(2 3)
+  SetRepairCost(10 8)
+  SetHitpoints(1200 1)
+  SetSeeingRange(8)
+  SetSeeingHeight(1)
+  SetCost(750 22)
+  SetSell(375 11)
+  CanMake()
+  MakesCrater(4)
+  GivesMiniMap()
+  SetShadowImage(bfhqtsh0.spr)
+  SetTransportUnit(FGBaseMover 15 30)
+  SetVulnerability(BuildingArmour 100)
+  SetHealthExplosion(80 headquarter_80_explosion)
+  SetHealthExplosion(60 headquarter_60_explosion)
+  SetHealthExplosion(33 headquarter_33_explosion)
+  SetHealthExplosion(0 headquarter_0_explosion)
+  SetRepairActionIndicator(repairgraphic)
+  SetDeathSfx(gxexpoc1.wav)
+}
+
+;; TOGRAN FREEDOM GUARD HEADQUARTERS LEVEL 2
+
+DefineBuildingType(tfh2)
+{
+  SetBuildingImages(nfhqt2l0.spr tfhqt2l0.spr bfhqtmn1.spr)
+  SetDescription(Togran_Headquarters_2)
+  SetRequirements {
+    SetType(40005)
+    SetPrereqs(40009 40013)
+    SetMaker()
+    SetEquivalence(2002)
+    SetTechLevel(50)
+  }
+  SetEfficiencyResource {
+    (50 0)
+    (100 90)
+  }
+  SetSpyType(HQ)
+  NeedResource(2 200)
+  IsUpgradeOf(tfh1)
+;  SetEquivalentBuilding(ih2)
+  SetSide(1)
+  SetBay(2 3)
+  SetRepairCost(10 8)
+  SetHitpoints(2400 1)
+  SetSeeingRange(8)
+  SetSeeingHeight(1)
+  SetCost(1000 30)
+  SetSell(500 15)
+  CanMake()
+  MakesCrater(4)
+  GivesMiniMap()
+  SetShadowImage(bfhqtsh1.spr)
+  SetTransportUnit(FGBaseMover 30 60)
+  SetVulnerability(BuildingArmour 100)
+  SetHealthExplosion(80 headquarter_80_explosion)
+  SetHealthExplosion(60 headquarter_60_explosion)
+  SetHealthExplosion(33 headquarter_33_explosion)
+  SetHealthExplosion(0 headquarter_0_explosion)
+  SetRepairActionIndicator(repairgraphic)
+  SetDeathSfx(gxexpoc1.wav)
+}
+
+
+;; TOGRAN FREEDOM G HEADQUARTERS LEVEL 3
+
+DefineBuildingType(tfh3)
+{
+  SetBuildingImages(nfhqt3l0.spr tfhqt3l0.spr bfhqtmn2.spr)
+  SetDescription(Togran_Headquarters_3)
+  SetRequirements {
+    SetType(40006)
+    SetPrereqs(40010 40014)
+    SetMaker()
+    SetEquivalence(2003)
+    SetTechLevel(70)
+  }
+  SetEfficiencyResource {
+    (50 0)
+    (100 90)
+  }
+  SetSpyType(HQ)
+  IsUpgradeOf(tfh2)
+;  SetEquivalentBuilding(ih3)
+  NeedResource(2 300)
+  SetSide(1)
+  SetBay(2 3)
+  SetRepairCost(10 8)
+  SetHitpoints(3600 1)
+  SetSeeingRange(16)
+  SetSeeingHeight(1)
+  SetCost(1250 37)
+  SetSell(625 19)
+  CanMake()
+  MakesCrater(4)
+  GivesMiniMap()
+  SetShadowImage(bfhqtsh2.spr)
+  SetTransportUnit(FGBaseMover 30 60)
+  SetVulnerability(BuildingArmour 100)
+  SetHealthExplosion(80 headquarter_80_explosion)
+  SetHealthExplosion(60 headquarter_60_explosion)
+  SetHealthExplosion(33 headquarter_33_explosion)
+  SetHealthExplosion(0 headquarter_0_explosion)
+  SetRepairActionIndicator(repairgraphic)
+  SetDeathSfx(gxexpoc1.wav)
+}
+;; TOGRAN FREEDOM GUARD Water Launch Pad
+
+DefineBuildingType(tfglp)
+{
+  SetBuildingImages(nclnc1l0.spr tclnc1l0.spr bclncmn0.spr)
+  SetDescription(Water_Launch_Pad)
+  SetRequirements {
+    SetType(40037)
+    SetPrereqs()
+    SetMaker(40500)
+    SetEquivalence(1008)
+    SetTechLevel(40)
+  }
+  SetSpyType(RESOURCE)
+  SetSide(1)
+;  SetEquivalentBuilding(implp)
+  SetBay(3 2)
+  NeedResource(2 100)
+  SetRepairCost(10 8)
+  SetHitpoints(1300 1)
+  SetSeeingRange(8)
+  SetSeeingHeight(1)
+  SetShadowImage(bclncsh0.spr)
+  SetResource(0 0 3000 0)
+  SetResourceSale(0 100 500)
+  SetResourceSaleAnimation(3)
+  SetCost(2500 37)
+  SetSell(1250 18)
+  MakesCrater(1)
+  AssociatedUnit(TGroundTransporter 0)
+  SetVulnerability(BuildingArmour 100)
+  SetHealthExplosion(80 building_80_explosion)
+  SetHealthExplosion(60 building_60_explosion)
+  SetHealthExplosion(33 building_33_explosion)
+  SetHealthExplosion(0 building_0_explosion)
+  SetRepairActionIndicator(repairgraphic)
+  SetDeathSfx(gxexpoc1.wav)
+}
+
+
+
+;;Modified
+
+;; Togran IMPERIUM Headquarters 1
+
+DefineBuildingType(tih1)
+{
+  SetBuildingImages(nihqt1l0.spr tihqt1l0.spr bihqtmn0.spr)
+  SetDescription(Togran_Headquarters_1)
+  SetRequirements {
+    SetType(40001)
+    SetPrereqs()
+    ; SetMaker(1005)
+    SetMaker(40500)
+    SetEquivalence(2001)
+    SetTechLevel(40)
+  }
+  SetEfficiencyResource{
+    (50 0)
+    (100 90)
+  }
+  SetSpyType(HQ)
+  NeedResource(2 100)
+  SetSide(3)
+;  SetEquivalentBuilding(fh1)
+  SetBay(2 4)
+  SetRepairCost(10 8)
+  SetHitpoints(1200 1)
+  SetSeeingRange(8)
+  SetSeeingHeight(1)
+  SetCost(500 20)
+  SetSell(375 11)
+  SetShadowImage(bihqtsh0.spr)
+  CanMake()
+  MakesCrater(4)
+  GivesMiniMap()
+  SetVulnerability(BuildingArmour 100)
+  SetHealthExplosion(80 headquarter_80_explosion)
+  SetHealthExplosion(60 headquarter_60_explosion)
+  SetHealthExplosion(33 headquarter_33_explosion)
+  SetHealthExplosion(0 headquarter_0_explosion)
+  SetRepairActionIndicator(repairgraphic)
+  SetDeathSfx(gxexpoc1.wav)
+}
+
+
+;; Togran IMPERIUM Headquarters 2
+
+DefineBuildingType(tih2)
+{
+  SetBuildingImages(nihqt2l0.spr tihqt2l0.spr bihqtmn1.spr)
+  SetDescription(Togran_Headquarters_2)
+  SetRequirements {
+    SetType(40002)
+    SetPrereqs()
+    SetMaker()
+    SetEquivalence(2002)
+    SetTechLevel(50)
+  }
+  SetEfficiencyResource{
+    (50 0)
+    (100 90)
+  }
+  SetSpyType(HQ)
+  IsUpgradeOf(tih1)
+  NeedResource(2 200)
+  SetSide(3)
+;  SetEquivalentBuilding(fh2)
+  SetBay(2 4)
+  SetRepairCost(10 8)
+  SetHitpoints(2500 1)
+  SetSeeingRange(8)
+  SetSeeingHeight(1)
+  SetCost(1000 30)
+  SetShadowImage(bihqtsh1.spr)
+  SetSell(500 15)
+  CanMake()
+  MakesCrater(4)
+  GivesMiniMap()
+  SetVulnerability(BuildingArmour 100)
+  SetHealthExplosion(80 headquarter_80_explosion)
+  SetHealthExplosion(60 headquarter_60_explosion)
+  SetHealthExplosion(33 headquarter_33_explosion)
+  SetHealthExplosion(0 headquarter_0_explosion)
+  SetRepairActionIndicator(repairgraphic)
+  SetDeathSfx(gxexpoc1.wav)
+}
+
+;; TOGRAN IMPERIUM Headquarters 3
+
+DefineBuildingType(tih3)
+{
+  SetBuildingImages(nihqt3l0.spr tihqt3l0.spr bihqtmn2.spr)
+  SetDescription(Togran_Headquarters_3)
+  SetRequirements {
+    SetType(40003)
+    SetPrereqs()
+    SetMaker(1005)
+    SetEquivalence(2003)
+    SetTechLevel(70)
+  }
+  SetEfficiencyResource{
+    (50 0)
+    (100 90)
+  }
+  SetSpyType(HQ)
+  IsUpgradeOf(tih2)
+  NeedResource(2 300)
+  SetSide(3)
+;  SetEquivalentBuilding(fh3)
+  SetBay(2 4)
+  SetRepairCost(30 24)
+  SetHitpoints(21000 1)
+  SetSeeingRange(16)
+  SetSeeingHeight(1)
+  SetCost(5000 100)
+  SetSell(3000 70)
+  SetShadowImage(bihqtsh2.spr)
+  CanMake()
+  MakesCrater(4)
+  GivesMiniMap()
+  SetVulnerability(BuildingArmour 100)
+  SetHealthExplosion(80 headquarter_80_explosion)
+  SetHealthExplosion(60 headquarter_60_explosion)
+  SetHealthExplosion(33 headquarter_33_explosion)
+  SetHealthExplosion(0 headquarter_0_explosion)
+  SetRepairActionIndicator(repairgraphic)
+  SetDeathSfx(gxexpoc1.wav)
+}
+
+;; FREEDOM GUARD Taelon Power Generator
+
+DefineBuildingType(tfgpp)
+{
+  SetBuildingImages(ncpow1l0.spr tcpow1l0.spr bcpowmn0.spr)
+  SetDescription(Taelon_Power_Generator)
+  SetRequirements {
+    SetType(40016)
+    SetPrereqs()
+    SetMaker(40500)
+    SetEquivalence(1007)
+    SetTechLevel(40)
+  }
+  SetSpyType(RESOURCE)
+  SetResource(1 0 1000 1000)
+  SupplyResource(1 0 2 100)
+  SetSide(3)
+;  SetEquivalentBuilding(imppp)
+  SetBay(1 3)
+  SetRepairCost(10 8)
+  SetHitpoints(1450 1)
+  SetSeeingRange(8)
+  SetShadowImage(bcpowsh0.spr)
+  SetIdleAnimation(3)
+  SetSeeingHeight(1)
+  SetCost(2000 30)
+  SetSell(1000 15)
+  MakesCrater(1)
+  SetVulnerability(BuildingArmour 100)
+  SetHealthExplosion(80 building_80_explosion)
+  SetHealthExplosion(60 building_60_explosion)
+  SetHealthExplosion(33 building_33_explosion)
+  SetHealthExplosion(0 building_0_explosion)
+  SetRepairActionIndicator(repairgraphic)
+  SetDeathSfx(gxexpoc1.wav)
+}
+
+; FREEDOM GUARD nest AKA BIOCOM
+
+DefineBuildingType(fxnest1)
+{
+  SetBuildingImages(nfnes1l0.spr tfnes1l0.spr bfnesmn0.spr)
+  SetDescription(Nest)
+  SetRequirements {
+    SetType(20004)
+    SetPrereqs(40001)
+    SetMaker(1005)
+    SetEquivalence(1003)
+    SetTechLevel(40)
+  }
+  SetEfficiencyResource{
+    (10 0)
+    (100 90)
+  }
+  SetSpyType(UNITPLAN)
+  NeedResource(2 100)
+  SetSide(3)
+  SetBay(2 2)
+  SetRepairCost(10 8)
+  SetHitpoints(750 1)
+  SetSeeingRange(8)
+  SetSeeingHeight(1)
+  SetShadowImage(bfnessh0.spr)
+  SetIdleAnimation(4)
+  SetCost(1900 57)
+  SetSell(950 28)
+  CanMake()
+  MakesCrater(3)
+  SetTransportUnit(FGBaseMover 15 30)
+  SetVulnerability(BuildingArmour 100)
+  SetHealthExplosion(80 building_80_explosion)
+  SetHealthExplosion(60 building_60_explosion)
+  SetHealthExplosion(33 building_33_explosion)
+  SetHealthExplosion(0 building_0_explosion)
+  SetRepairActionIndicator(repairgraphic)
+  SetDeathSfx(gxexpoc1.wav)
+  SetForbiddenRange (9)
+  SetGroup {
+    MaskGivenA (1)               ; Gives Mask #0 (LOS)
+    RadiusGivenA (1000)          ; Tiles of influence
+    MaskGivenB (2)               ; Gives Mask #1 (Control)
+    RadiusGivenB (8)             ; Tiles of influence
+  }
+}
+
+;
+; FREEDOM GUARD nest
+
+DefineBuildingType(fxnest2)
+{
+  
+  SetBuildingImages(nfnes2l1.spr tfnes2l1.spr bfnesmn1.spr)
+  SetDescription(Nest2)
+  SetRequirements {
+    SetType(20005)
+    SetPrereqs(40002)
+    SetMaker()
+    SetEquivalence(1004)
+    SetTechLevel(50)
+  }
+  SetEfficiencyResource{
+    (10 0)
+    (100 90)
+  }
+  SetSpyType(UNITPLAN)
+  NeedResource(2 100)
+  IsUpgradeOf(fxnest1)
+;  SetEquivalentBuilding(iu1)
+  SetSide(3)
+  SetBay(2 2)
+  SetRepairCost(10 8)
+  SetHitpoints(750 1)
+  SetSeeingRange(8)
+  SetSeeingHeight(1)
+  SetShadowImage(bfnessh1.spr)
+  SetIdleAnimation(3)
+  SetCost(1500 45)
+  SetSell(750 23)
+  CanMake()
+  MakesCrater(3)
+  SetTransportUnit(FGBaseMover 15 30)
+  SetVulnerability(BuildingArmour 100)
+  SetHealthExplosion(80 building_80_explosion)
+  SetHealthExplosion(60 building_60_explosion)
+  SetHealthExplosion(33 building_33_explosion)
+  SetHealthExplosion(0 building_0_explosion)
+  SetRepairActionIndicator(repairgraphic)
+  SetDeathSfx(gxexpoc1.wav)
+  SetGroup {
+    MaskGivenA (1)               ; Gives Mask #0 (LOS)
+    RadiusGivenA (1000)          ; Tiles of influence
+    MaskGivenB (2)               ; Gives Mask #1 (Control)
+    RadiusGivenB (10)             ; Tiles of influence
+  }
+}
+
+;; IMPERIUM Control Nexus
+
+DefineBuildingType(shnx)
+{
+  SetBuildingImages(ninex1l0.spr tinex1l0.spr binexmn0.spr)
+  SetDescription(Nexux)
+  SetRequirements {
+    SetType(30088)
+    SetPrereqs(40001)
+    SetMaker(1005)
+;    SetEquivalence(1003)
+    SetTechLevel(40)
+  }
+  SetEfficiencyResource{
+    (10 0)
+    (100 90)
+  }
+  SetSpyType(UNITPLAN)
+  NeedResource(2 100)
+  SetSide(3)
+  SetRepairCost(10 8)
+  SetHitpoints(1400 1)
+  SetSeeingRange(8)
+  SetSeeingHeight(1)
+  SetCost(1000 30)
+  SetSell(500 15)
+  SetShadowImage(binexsh0.spr)
+  SetIdleAnimation(3)
+  MakesCrater(3)
+  SetVulnerability(BuildingArmour 100)
+  SetHealthExplosion(80 building_80_explosion)
+  SetHealthExplosion(60 building_60_explosion)
+  SetHealthExplosion(33 building_33_explosion)
+  SetHealthExplosion(0 building_0_explosion)
+  SetRepairActionIndicator(repairgraphic)
+  SetDeathSfx(gxexpoc1.wav)
+}
+
+
+
+

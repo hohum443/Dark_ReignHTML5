@@ -1,0 +1,21 @@
+DefineEndCondTree( 0 )
+{
+  ; state 1 - Shadowhand wins if destroy all Fg/fgx halls or kill all. 
+  DefineCondState()
+  {
+    DefineCondition( 0 0 0 0 FileName  )
+    {
+      CritDestroyBuilding()
+      {
+        56 
+        57 
+        58 
+        ;; Building_ID
+      }
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ;; State
+}

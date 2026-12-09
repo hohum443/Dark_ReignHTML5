@@ -1,0 +1,29 @@
+;
+;  Conditional FSM for team 0
+;
+DefineEndCondTree(0)
+{
+;
+; Conditional State #1
+;
+  DefineCondState()
+  {
+    DefineCondition(0 0 0 50 "c1to2.txt")
+    {
+      CritAND()
+      {
+        CritKillTeamUnits(1 0)
+        CritKillTeamUnits(5 0)
+        CritDestroyTeamBuildings(1 0)
+        CritDestroyTeamBuildings(5 0)
+        CritBuildBuilding(xewcr 0 1)
+        CritBuildBuilding(fxh1 0 1)
+        CritBuildBuilding(fgxlp 0 1)
+        CritBuildBuilding(fxnest1 0 1)
+        CritBuildBuilding(fxc1 0 1)
+        CritBuildBuilding(fxg 0 1)
+      }
+    }
+  }
+
+}

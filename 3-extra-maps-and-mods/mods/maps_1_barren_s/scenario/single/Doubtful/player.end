@@ -1,0 +1,235 @@
+DefineEndCondTree( Time_Limit )
+{
+  ; Comment 
+  DefineCondState()
+  {
+    DefineCondition( 2 0 0 0 FileName )
+    {
+      ; Transports and cargo near the observation tower 
+      CritMoveUnitsToRegion( 10007 8 )
+      {
+        10165 
+        10045 
+        10042 
+        10036 
+        10030 
+        10024 
+        10021 
+        10027 
+      }
+    }
+    TriggerSpecialForces( 10016 10004 )
+    TriggerMessage(Bbegin)
+    ;; State_Actions
+  }
+
+  ; Transports and cargos near the observation tower 
+  DefineCondState()
+  {
+    GiveSpecialForces( 10012 0 )
+    TriggerMessage(Bexchangea)
+    DefineCondition( 3 0 0 0 FileName )
+    {
+      CritOR()
+      {
+        ; Cargo in the 10002 region 
+        CritMoveUnitsToRegion( 10002 1 )
+        {
+          10165 
+          ;; Unit_ID
+        }
+        CritMoveUnitsToRegion( 15431 1 )
+        {
+          10165 
+          ;; Unit_ID
+        }
+      }
+        ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; Cargo in the 10002 region 
+  DefineCondState()
+  {
+    SetAlliance( 2 0 1 1 0 0 2 1 )
+    TriggerMessage(Btreacherya)
+    TriggerMessage(Btreacheryb)
+    ; Cargo destroyed 
+    DefineCondition( 4 0 0 0 FileName )
+    {
+      CritDestroyUnit()
+      {
+        10165 
+        ;; Unit_ID
+      }
+      ;; Criteria
+    }
+    DefineCondition( 11 0 0 0 FileName )
+    {
+      ; Cargo in the 10005 region 
+      CritMoveUnitsToRegion( 10005 1 )
+      {
+        10165 
+        ;; Unit_ID
+      }
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; Cargo destroyed 
+  DefineCondState()
+  {
+    TriggerMessage(Btrandesta)
+    TriggerMessage(Btrandestb)
+    TriggerMessage(Btrandestc)
+    TriggerMessage(Btrandestd)
+    GiveSpecialForces( 10022 0 )
+    SetAlliance( 2 0 1 1 0 0 2 2 )
+    DefineCondition( 5 0 0 0 FileName )
+    {
+      ; Space base destroyed 
+      CritDestroyBuilding()
+      {
+        174 
+        175 
+        176 
+        177 
+        178 
+      }
+    }
+  }
+
+  ; Space base destroyed 
+  DefineCondState()
+  {
+    TriggerMessage(Bsbdesta)
+    TriggerMessage(Bsbdestb)
+    GiveSpecialForces( 10011 0 )
+    ; Water transport in the F.G. base 
+    DefineCondition( 6 0 0 0 FileName )
+    {
+      ; Comment 
+      CritMoveUnitsToRegion( 10005 7 )
+      {
+        10045 
+        10042 
+        10036 
+        10030 
+        10027 
+        10024 
+        10021 
+        ;; Unit_ID
+      }
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; Water transport in the F.G. base 
+  DefineCondState()
+  {
+    TriggerMessage(Bcinbasea)
+    TriggerMessage(Bcinbaseb)
+    TriggerMessage(Bcinbasec)
+    TriggerMessage(Bcinbased)
+    GiveSpecialForces( 10023 0 )
+    ; Soldiers near the tachyon tanks 
+    DefineCondition( 7 0 0 0 FileName )
+    {
+      CritMoveUnitsToRegion( 10029 1 )
+      {
+        11983 
+        11987
+        11991
+        11993
+        11995
+        11997
+      }
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; Soldiers near the tachyon tanks 
+  DefineCondState()
+  {
+    TriggerMessage(Bout)
+    DefineCondition(8 0 0 0 FileName)
+    {
+      ; Tachyon tanks destroyed
+      CritDestroyUnit()
+      {
+        13184
+        13187
+      }
+    }
+  }
+
+  ; Tachyon tanks destroyed
+  DefineCondState()
+  {
+    TriggerMessage(Btach)
+    ; Spy near the bridge
+    DefineCondition(9 0 0 0 FileName)
+    {
+       CritMoveUnitsToRegion(10009 1)
+       {
+          11983
+       }
+    }
+  }
+ 
+   ; Spy near the bridge
+   DefineCondState()
+   {
+      TriggerMessage(Bconst)
+      ; Construction rigs near the bridge
+      DefineCondition(10 0 0 0 FileName)
+      {
+         CritMoveUnitsToRegion(10026 1)
+         {
+            12687
+            12685
+         }
+      }
+   }   
+   
+   ; Construction rigs near the bridge
+   DefineCondState()
+   {
+      BonusCredits( 0 1000)
+      GiveSpecialForces(10020 0)
+      DefineCondition(0 0 0 0 FileName)
+      {
+        CritMoveUnitsToRegion(10005 1)
+        {
+          11983
+        }
+      }  
+   }
+   
+  ; cargo saved 
+  DefineCondState()
+  {
+    TriggerMessage(S11)
+    TriggerMessage(Btrandestb)
+    TriggerMessage(Btrandestc)
+    TriggerMessage(Btrandestd)
+    GiveSpecialForces( 10022 0 )
+    SetAlliance( 2 0 1 1 0 0 2 2 )
+    DefineCondition( 5 0 0 0 FileName )
+    {
+      ; Space base destroyed 
+      CritDestroyBuilding()
+      {
+        174 
+        175 
+        176 
+        177 
+        178 
+      }
+    }
+  }
+}

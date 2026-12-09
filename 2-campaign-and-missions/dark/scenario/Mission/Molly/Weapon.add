@@ -1,0 +1,37 @@
+; This weapon is used by the Freedom Guard Triple Torpedo Tank,
+; FGTripleTorpedoTank fttt
+
+DefineWeapon(TripleTorpedoGun)
+{
+  SetMovement(Homing)
+  SetAnimation(eoorbpr0_animation)
+  SetAttributes(1 8 0 80 2000)    ; range, maxammo, firedelay, energypershot
+  SetSpeed(10.0  0.0  1000.0 2)
+  SetOffense(E1 240 30)
+  SetHitExplosion(fortress_hit_explosion)
+  SetHitSound(gxexpoc1.wav 127)
+  CanShootGround()
+  CanShootGroundUnit()
+  SetFireSound(gxskywc0.wav 80)
+  CanShootBuilding()
+  IsSmartCollateral()
+}
+
+;This weapon is used by the Imperium Torpedo Tank
+; IMPTorpedoTank itpt
+DefineWeapon(TorpedoCannon)
+{
+  SetMovement(Homing)
+  SetAnimation(eotacpr0_animation)
+  SetAttributes(1 8 0 55 2000)
+  SetSpeed(10.0 0.0 1000.0 3)
+  SetOffense(E1 200 20)
+  SetHitExplosion(electric_blue_explosion)
+  SetHitSound(gxexpoc1.wav 80)
+  CanShootGround()
+  CanShootGroundUnit()
+  SetFireSound(gxtctwc0.wav 127)
+  CanShootBuilding()
+  IsSmartCollateral()
+}
+

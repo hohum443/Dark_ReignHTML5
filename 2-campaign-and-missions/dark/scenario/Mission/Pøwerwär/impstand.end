@@ -1,0 +1,19 @@
+DefineEndCondTree( 0 )
+{
+  ; state 1 - Imp wins if destroy all Fg halls or kill all. 
+  DefineCondState()
+  {
+    DefineCondition( 0 0 0 0 FileName  )
+    {
+      CritDestroyBuilding()
+      {
+  	  637 
+        ;; Building_ID
+      }
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ;; State
+}

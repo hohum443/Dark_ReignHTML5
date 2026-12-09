@@ -1,0 +1,11 @@
+; PÙW‚'s Overleaf File
+
+; radar dish
+
+DefineOvlEffect(n0rad1l0.spr 4 5) {
+   3 0  3 0  3 0  3 0  
+   3 0  3 0  3 0  3 0  
+   3 0  3 0  2 0  3 0  
+   3 0  2 0  3 0  3 0  
+   3 0  3 0  3 0  3 0 
+}

@@ -1,0 +1,369 @@
+;; Imperium Water Research
+
+DefineBuildingType(Neuwr)
+{
+  SetBuildingImages(nowat1l0.spr towat1l0.spr bowatmn0.spr)
+  SetDescription(Imp_Water_Research)
+  SetRequirements {
+    SetType(70701)
+    SetPrereqs()
+    SetMaker()
+    SetEquivalence(3000)
+    SetTechLevel(0)
+  }
+  SetSide(2)
+  SetRepairCost(10 8)
+  SetHitpoints(1200 1)
+  SetSeeingRange(8)
+  SetSeeingHeight(1)
+  SetCost(750 22)
+  SetSell(375 11)
+  MakesCrater(2)
+  SetShadowImage(towatsh0.spr)
+;  SetTransportUnit(FGBaseMover 15 30)
+  SetVulnerability(BuildingArmour 100)
+  SetHealthExplosion(80 headquarter_80_explosion)
+  SetHealthExplosion(60 headquarter_60_explosion)
+  SetHealthExplosion(33 headquarter_33_explosion)
+  SetHealthExplosion(0 headquarter_0_explosion)
+  SetRepairActionIndicator(repairgraphic)
+  SetDeathSfx(gxexpoc1.wav)
+  SetForbiddenException()
+}
+
+;; Imperium Hover Research
+
+DefineBuildingType(Neuhr)
+{
+  SetBuildingImages(nohov1l0.spr tohov1l0.spr bohovmn0.spr)
+  SetDescription(Imp_Hover_Research)
+  SetRequirements {
+    SetType(70702)
+    SetPrereqs()
+    SetMaker()
+    SetEquivalence(3000)
+    SetTechLevel(0)
+  }
+  SetSide(2)
+  SetRepairCost(10 8)
+  SetHitpoints(1200 1)
+  SetSeeingRange(8)
+  SetSeeingHeight(1)
+  SetCost(750 22)
+  SetSell(375 11)
+  MakesCrater(2)
+  SetShadowImage(tohovsh0.spr)
+;  SetTransportUnit(FGBaseMover 15 30)
+  SetVulnerability(BuildingArmour 100)
+  SetHealthExplosion(80 headquarter_80_explosion)
+  SetHealthExplosion(60 headquarter_60_explosion)
+  SetHealthExplosion(33 headquarter_33_explosion)
+  SetHealthExplosion(0 headquarter_0_explosion)
+  SetRepairActionIndicator(repairgraphic)
+  SetDeathSfx(gxexpoc1.wav)
+  SetForbiddenException()
+}
+
+;; Imperium Desicator
+
+DefineBuildingType(Neudr)
+{
+  SetBuildingImages(nodes1l0.spr todes1l0.spr bodesmn0.spr)
+  SetDescription(Imp_Desicator_Research)
+  SetRequirements {
+    SetType(70703) 
+    SetPrereqs()
+    SetMaker()
+    SetEquivalence(3000)
+    SetTechLevel(0)
+  }
+  SetSide(2)
+  SetRepairCost(10 8)
+  SetHitpoints(1200 1)
+  SetSeeingRange(8)
+  SetSeeingHeight(1)
+  SetCost(750 22)
+  SetSell(375 11)
+  MakesCrater(2)
+  SetShadowImage(todessh0.spr)
+;  SetTransportUnit(FGBaseMover 15 30)
+  SetVulnerability(BuildingArmour 100)
+  SetHealthExplosion(80 headquarter_80_explosion)
+  SetHealthExplosion(60 headquarter_60_explosion)
+  SetHealthExplosion(33 headquarter_33_explosion)
+  SetHealthExplosion(0 headquarter_0_explosion)
+  SetRepairActionIndicator(repairgraphic)
+  SetDeathSfx(gxexpoc1.wav)
+  SetForbiddenException()
+}
+
+;; Imperium Medical research
+
+DefineBuildingType(Neumr)
+{
+  SetBuildingImages(nomdr1l0.spr tomdr1l0.spr bomdrmn0.spr)
+  SetDescription(Imp_Genetic_Research_Facility)
+  SetRequirements {
+    SetType(70704)  
+    SetPrereqs()
+    SetMaker()
+    SetEquivalence(3000)
+    SetTechLevel(0)
+  }
+  SetSide(2)
+  SetRepairCost(10 8)
+  SetHitpoints(1200 1)
+  SetSeeingRange(1)
+  SetSeeingHeight(1)
+  SetCost(750 22)
+  SetSell(375 11)
+  MakesCrater(2)
+  SetShadowImage(tomdrsh0.spr)
+;  SetTransportUnit(FGBaseMover 15 30)
+  SetVulnerability(BuildingArmour 100)
+  SetHealthExplosion(80 headquarter_80_explosion)
+  SetHealthExplosion(60 headquarter_60_explosion)
+  SetHealthExplosion(33 headquarter_33_explosion)
+  SetHealthExplosion(0 headquarter_0_explosion)
+  SetRepairActionIndicator(repairgraphic)
+  SetDeathSfx(gxexpoc1.wav)
+  SetForbiddenException()
+}
+
+;; Freedom Guard Treaty Hall
+
+DefineBuildingType(Neuth)
+{
+  SetBuildingImages(notyh1l0.spr totyh1l0.spr botyhmn0.spr)
+  SetDescription(FG_Treaty_Hall)
+  SetRequirements {
+    SetType(70705)
+    SetPrereqs()
+    SetMaker()
+    SetEquivalence(3000)
+    SetTechLevel(0)
+  }
+  SetSide(2)
+  SetRepairCost(10 8)
+  SetHitpoints(1200 1)
+  SetSeeingRange(8)
+  SetSeeingHeight(1)
+  SetCost(750 22)
+  SetSell(375 11)
+  MakesCrater(2)
+  SetShadowImage(totyhsh0.spr)
+;  SetTransportUnit(FGBaseMover 15 30)
+  SetIdleAnimation(3)
+  SetVulnerability(BuildingArmour 100)
+  SetHealthExplosion(80 headquarter_80_explosion)
+  SetHealthExplosion(60 headquarter_60_explosion)
+  SetHealthExplosion(33 headquarter_33_explosion)
+  SetHealthExplosion(0 headquarter_0_explosion)
+  SetRepairActionIndicator(repairgraphic)
+  SetDeathSfx(gxexpoc1.wav)
+  SetForbiddenException()
+}
+
+;; Togran HQ
+
+DefineBuildingType(Neuthq)
+{
+  SetBuildingImages(nothq1l0.spr tothq1l0.spr bothqmn0.spr)
+  SetDescription(Togran_Landing_Vessel)
+  SetRequirements {
+    SetType(70706)
+    SetPrereqs()
+    SetMaker()
+    SetEquivalence(3000)
+    SetTechLevel(0)
+  }
+  SetSide(2)
+  SetRepairCost(10 8)
+  SetHitpoints(1200 1)
+  SetSeeingRange(8)
+  SetSeeingHeight(1)
+  SetCost(750 22)
+  SetSell(375 11)
+  MakesCrater(2)
+  SetShadowImage(tothqsh0.spr)
+  SetIdleAnimation(3)
+;  SetTransportUnit(FGBaseMover 15 30)
+  SetVulnerability(BuildingArmour 100)
+  SetHealthExplosion(80 headquarter_80_explosion)
+  SetHealthExplosion(60 headquarter_60_explosion)
+  SetHealthExplosion(33 headquarter_33_explosion)
+  SetHealthExplosion(0 headquarter_0_explosion)
+  SetRepairActionIndicator(repairgraphic)
+  SetDeathSfx(gxexpoc1.wav)
+  SetForbiddenException()
+}
+
+;; Togran Monolith
+
+DefineBuildingType(Neutm)
+{
+  SetBuildingImages(nomlt1l0.spr tomlt1l0.spr bomltmn0.spr)
+  SetDescription(Togran_Monolith)
+  SetRequirements {
+    SetType(70707)
+    SetPrereqs()
+    SetMaker()
+    SetEquivalence(3000)
+    SetTechLevel(0)
+  }
+  SetSide(2)
+  SetRepairCost(10 8)
+  SetHitpoints(92000 1)
+  SetSeeingRange(8)
+  SetSeeingHeight(1)
+  SetCost(750 22)
+  SetSell(375 11)
+  MakesCrater(2)
+  SetShadowImage(tomltsh0.spr)
+;  SetTransportUnit(FGBaseMover 15 30)
+  SetVulnerability(BuildingArmour 100)
+  SetHealthExplosion(80 headquarter_80_explosion)
+  SetHealthExplosion(60 headquarter_60_explosion)
+  SetHealthExplosion(0 headquarter_0_explosion)
+  SetRepairActionIndicator(repairgraphic)
+  SetDeathSfx(gxexpoc1.wav)
+  SetForbiddenException()
+}
+
+;; Togran Door
+
+DefineBuildingType(Neutd)
+{
+  SetBuildingImages(notdr1l0.spr totdr1l0.spr botdrmn0.spr)
+  SetDescription(Togran_Togras_Laboratory)
+  SetRequirements {
+    SetType(70708)
+    SetPrereqs()
+    SetMaker()
+    SetEquivalence(3000)
+    SetTechLevel(0)
+  }
+  SetSide(2)
+  SetRepairCost(10 8)
+  SetHitpoints(90000 1)
+  SetSeeingRange(8)
+  SetSeeingHeight(1)
+  SetCost(750 22)
+  SetSell(375 11)
+  MakesCrater(2)
+  ;SetShadowImage(totdrsh0.spr)
+;  SetTransportUnit(FGBaseMover 15 30)
+  SetVulnerability(BuildingArmour 100)
+  SetHealthExplosion(80 headquarter_80_explosion)
+  SetHealthExplosion(60 headquarter_60_explosion)
+  SetHealthExplosion(33 headquarter_33_explosion)
+  SetHealthExplosion(0 headquarter_0_explosion)
+  SetRepairActionIndicator(repairgraphic)
+  SetDeathSfx(gxexpoc1.wav)
+  SetForbiddenException()
+}
+
+
+;; Rendezvous Point
+
+DefineBuildingType(Neurp)
+{
+  SetBuildingImages(norvp1l0.spr torvp1l0.spr borvpmn0.spr)
+  SetDescription(Rendezvous_Point)
+  SetRequirements {
+    SetType(70709)
+    SetPrereqs()
+    SetMaker()
+    SetEquivalence(3000)
+    SetTechLevel(0)
+  }
+  SetSide(2)
+  SetRepairCost(10 8)
+  SetHitpoints(1000 1)
+  SetSeeingRange(1)
+  SetSeeingHeight(1)
+  SetCost(750 22)
+  SetSell(375 11)
+  MakesCrater(2)
+  SetShadowImage(torvpsh0.spr)
+  SetIdleAnimation(3)
+;  SetTransportUnit(FGBaseMover 15 30)
+  SetVulnerability(BuildingArmour 100)
+  SetHealthExplosion(80 headquarter_80_explosion)
+  SetHealthExplosion(60 headquarter_60_explosion)
+  SetHealthExplosion(0 headquarter_0_explosion)
+  SetRepairActionIndicator(repairgraphic)
+  SetDeathSfx(gxexpoc1.wav)
+  SetForbiddenException()
+}
+
+
+;; FG Planetary Defence
+
+DefineBuildingType(Neupd)
+{
+  SetBuildingImages(nopld1l0.spr topld1l0.spr bopldmn0.spr)
+  SetDescription(FG_Orbital_Defense_Matrix)
+  SetRequirements {
+    SetType(70710)
+    SetPrereqs()
+    SetMaker()
+    SetEquivalence(3000)
+    SetTechLevel(0)
+  }
+  SetSide(2)
+  SetCPUGainPercent(25)
+  SetRepairCost(10 8)
+  SetHitpoints(2500 1)
+  SetSeeingRange(7)
+  SetSeeingHeight(1)
+  SetCost(750 22)
+  SetSell(375 11)
+  MakesCrater(2)
+  SetShadowImage(topldsh0.spr)
+;  SetTransportUnit(FGBaseMover 15 30)
+  SetIdleAnimation(3)
+  SetVulnerability(BuildingArmour 100)
+  SetHealthExplosion(80 headquarter_80_explosion)
+  SetHealthExplosion(60 headquarter_60_explosion)
+  SetHealthExplosion(33 headquarter_33_explosion)
+  SetHealthExplosion(0 headquarter_0_explosion)
+  SetRepairActionIndicator(repairgraphic)
+  SetDeathSfx(gxexpoc1.wav)
+  SetForbiddenException()
+}
+
+;; Imperium Prison
+
+DefineBuildingType(Neupri)
+{
+  SetBuildingImages(nopri1l0.spr topri1l0.spr boprimn0.spr)
+  SetDescription(Imp_Prison)
+  SetRequirements {
+    SetType(70711)
+    SetPrereqs()
+    SetMaker()
+    SetEquivalence(3000)
+    SetTechLevel(0)
+  }
+  SetSide(2)
+  SetCPUGainPercent(25)
+  SetRepairCost(10 8)
+  SetHitpoints(2500 1)
+  SetSeeingRange(7)
+  SetSeeingHeight(1)
+  SetCost(750 22)
+  SetSell(375 11)
+  MakesCrater(2)
+  SetShadowImage(toprish0.spr)
+;  SetTransportUnit(FGBaseMover 15 30)
+  SetVulnerability(BuildingArmour 100)
+  SetHealthExplosion(80 headquarter_80_explosion)
+  SetHealthExplosion(60 headquarter_60_explosion)
+  SetHealthExplosion(33 headquarter_33_explosion)
+  SetHealthExplosion(0 headquarter_0_explosion)
+  SetRepairActionIndicator(repairgraphic)
+  SetDeathSfx(gxexpoc1.wav)
+  SetForbiddenException()
+}
+

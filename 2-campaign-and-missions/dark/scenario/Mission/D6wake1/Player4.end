@@ -1,0 +1,31 @@
+DefineEndCondTree( 0 )
+{
+  DefineCondState()
+  {
+    TriggerMessage( MSG_PLAYERS  )
+    DefineCondition( 2 0 0 0 FileName  )
+    {
+      CritDestroyBuilding()
+      {
+        1820 
+        ;; Building_ID
+      }
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  DefineCondState()
+  {
+    TriggerMessage( MSG_PRISONDEAD  )
+    DefineCondition( 0 0 0 0 FileName  )
+    {
+      CritKillAll()
+      ;; Criteria
+    }
+    BonusCredits( 3 50000 )
+    ;; State_Actions
+  }
+
+  ;; State
+}

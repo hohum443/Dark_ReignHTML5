@@ -1,0 +1,68 @@
+DefineAICondTree()
+{
+  ; State 1 
+  DefineCondState()
+  {
+    SetAIPFile( SH1.AIP  )
+    DefineCondition( 2 0 0 0 FileName  )
+    {
+      CritEnemyInRegion( 2094 )
+      ;; Criteria
+    }
+    DefineCondition( 4 0 0 0 FileName )
+    {
+     CritONCE()
+      {
+      CritTimerGame( 3 )
+      ;; Criteria
+      }
+    }
+
+    ;; State_Actions
+  }
+
+  ; State 2 
+  DefineCondState()
+  {
+    TriggerSpecialForces( 20 2094 )
+    DefineCondition( 3 0 0 0 FileName  )
+    {
+      CritInRegion( 2094 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 3 
+  DefineCondState()
+  {
+    ReleaseSpecialForces( 20 )
+    ;; State_Actions
+  }
+
+  ; State 4 
+  DefineCondState()
+  {
+    ReleaseSpecialForces( 50 )
+    DefineCondition( 5 0 0 0 FileName )
+    {
+      CritTimer( 5 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 5 
+  DefineCondState()
+  {
+    HaveSpecialForces ( 50 FGXSniper 6)
+    DefineCondition( 1 0 0 0 FileName )
+    {
+      CritTimer( 5 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ;; State
+}

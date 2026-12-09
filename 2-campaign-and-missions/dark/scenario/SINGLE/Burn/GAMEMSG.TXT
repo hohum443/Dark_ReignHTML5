@@ -1,0 +1,28 @@
+CreateMsg("FOUND_SECRET")
+{
+  GetMLString(0)
+}
+CreateMsg("NEW_GOAL1")
+{
+  GetMLString(0)
+}
+CreateMsg("NEW_GOAL2")
+{
+  GetMLString(0)
+}
+CreateMsg("NEW_GOAL3")
+{
+  GetMLString(0)
+}
+CreateMsg("NEW_GOAL4")
+{
+  GetMLString(0)
+}
+CreateMsg("NEW_GOAL5")
+{
+  GetMLString(0)
+}
+CreateMsg("NEW_GOAL6")
+{
+  GetMLString(0)
+}

@@ -1,0 +1,114 @@
+DefineAICondTree()
+{
+  ;
+  ; Conditional State #1
+  ;
+  DefineCondState()
+  {
+    AdjustRegionPri(2100 1200 300 600)
+    AdjustRegionPri(2400 1000 200 600)
+    AdjustRegionPri(2500 1000 200 600)
+    AdjustRegionPri(2600 1000 200 600)
+    TriggerSpecialForces(2004 2500)
+    BonusCredits( 999 10000 )
+    DefineCondition(2 0 0 50 "youwin1.txt")
+    {      
+      CritTimer(14000)
+    }
+    SetAIPFile(redimp1.aip)
+  }
+
+  ;
+  ; Conditional State #2
+  ;
+  DefineCondState()
+  {
+    BonusCredits( 999 10000 )
+    DefineCondition(3 0 0 50 "youwin1.txt")
+    {
+      CritLessUnitsThanEnemy(50)
+    }
+    DefineCondition(4 0 0 0 "sending_Cyclones")
+    {
+      CritEnemyInRegion(2400)
+    }
+    SetAIPFile(redimp1.aip)
+  }
+
+  ;
+  ; Conditional State #3
+  ;
+  DefineCondState()
+  {
+    DefineCondition(2 0 0 50 "youwin1.txt")
+    {
+      CritMoreUnitsThanEnemy(160)
+    }
+    SetAIPFile(redimp2.aip)
+  }
+  DefineCondState() ; #4 
+  {
+    ReleaseSpecialForces(2002)
+    ReleaseSpecialForces(2004)
+    BonusCredits( 1 5000 )
+    DefineCondition(5 0 0 0 "blah")
+    {
+      CritTimer(200)
+    }
+  }
+  DefineCondState() ; #5
+  {
+    DefineCondition(6 0 0 50 "youwin1.txt")
+    {
+      CritLessUnitsThanEnemy(50)
+    }
+    DefineCondition(7 0 0 0 "sending_Forts")
+    {
+      CritEnemyInRegion(2100)
+    }
+    SetAIPFile(redimp1.aip)
+  }
+
+  ;
+  ; Conditional State #6
+  ;
+  DefineCondState()
+  {
+    DefineCondition(5 0 0 50 "youwin1.txt")
+    {
+      CritMoreUnitsThanEnemy(160)
+    }
+    SetAIPFile(redimp2.aip)
+  }
+  DefineCondState() ; #7
+  {
+    ReleaseSpecialForces(2003)
+    ReleaseSpecialForces(2005)
+    BonusCredits( 1 5000 )
+    DefineCondition(5 0 0 0 "blah")
+    {
+      CritTimer(200)
+    }
+  }
+  DefineCondState() ; #8
+  {
+    DefineCondition(6 0 0 50 "youwin1.txt")
+    {
+      CritLessUnitsThanEnemy(50)
+    }
+    SetAIPFile(redimp1.aip)
+  }
+
+  ;
+  ; Conditional State #9
+  ;
+  DefineCondState()
+  {
+    DefineCondition(5 0 0 50 "youwin1.txt")
+    {
+      CritMoreUnitsThanEnemy(160)
+    }
+    SetAIPFile(redimp2.aip)
+  }
+}
+

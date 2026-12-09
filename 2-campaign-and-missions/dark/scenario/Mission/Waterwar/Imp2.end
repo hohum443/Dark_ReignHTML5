@@ -1,0 +1,89 @@
+DefineEndCondTree( Time_Limit )
+{
+  DefineCondState()
+  {
+    DefineCondition( 2 0 0 0 FileName  )
+    {
+      CritTimer( 2500 )
+      ;; Criteria
+    }
+    BonusCredits( 5 10000 )
+    SetAlliance( 0 0 1 2 2 2 0 0 )
+    DefineCondition( 3 0 0 0 FileName  )
+    {
+      CritDestroyBuilding()
+      {
+        3361 
+        ;; Building_ID
+      }
+      ;; Criteria
+    }
+    DefineCondition( 5 0 0 0 FileName  )
+    {
+      CritKillAll()
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  DefineCondState()
+  {
+    DefineCondition( 1 0 0 0 FileName  )
+    {
+      CritTimer( 500 )
+      ;; Criteria
+    }
+    DefineCondition( 5 0 0 0 FileName  )
+    {
+      CritKillAll()
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  DefineCondState()
+  {
+    SetAlliance( 0 0 0 2 2 2 0 0 )
+    DefineCondition( 5 0 0 0 FileName  )
+    {
+      CritKillAll()
+      ;; Criteria
+    }
+    BonusCredits( 5 10000 )
+    DefineCondition( 4 0 0 0 FileName  )
+    {
+      CritTimer( 2500 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  DefineCondState()
+  {
+    DefineCondition( 3 0 0 0 FileName  )
+    {
+      CritTimer( 500 )
+      ;; Criteria
+    }
+    DefineCondition( 5 0 0 0 FileName  )
+    {
+      CritKillAll()
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  DefineCondState()
+  {
+    DefineCondition( 0 0 0 0 FileName  )
+    {
+      CritTimer( 600 )
+      ;; Criteria
+    }
+    TriggerMessage( eight  )
+    TriggerMessage( nine  )
+    ;; State_Actions
+  }
+
+  ;; State
+}

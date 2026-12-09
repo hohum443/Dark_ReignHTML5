@@ -1,0 +1,210 @@
+DefineAICondTree()
+{
+  ; State 1 - set aip, adjust region priorities, go to state 3 if enemy enters perimeter of base. 
+  DefineCondState()
+  {
+    ; Go to state 2 to trigger basic aip 
+    DefineCondition( 2 0 0 0 FileName  )
+    {
+      CritONCE()
+      {
+        CritTimer( 30 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    ; send forces to Com Link area. 
+    AdjustRegionPri( 687 20 50 200 )
+    ; Go to state 3 if player enters perimeter of base 
+    DefineCondition( 3 0 0 0 FileName  )
+    {
+      CritTeamInRegion( 10186 0 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 2 - trigger basic aip and go back to state 1 
+  DefineCondState()
+  {
+    SetAIPFile( f7odef.aip  )
+    ; go back to state 1 
+    DefineCondition( 1 0 0 0 FileName  )
+    {
+      CritTimer( 30 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 3 - go to state 4 if player still in perimeter, go back to 1 if not. 
+  DefineCondState()
+  {
+    ; Go to state 4 if player still in region 
+    DefineCondition( 4 0 0 0 FileName  )
+    {
+      CritAND()
+      {
+        CritTimer( 180 )
+        CritTeamInRegion( 10186 0 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    ; Go back to 1 if not in region 
+    DefineCondition( 1 0 0 0 FileName  )
+    {
+      CritAND()
+      {
+        CritNOT()
+        {
+          CritTeamInRegion( 10186 0 )
+          ;; Criteria
+        }
+        CritTimer( 180 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 4 - set harder aip, then come back. Release Furies and bions, go to next condition if enemy reaches back of base. 
+  DefineCondState()
+  {
+    DefineCondition( 5 0 0 0 FileName  )
+    {
+      CritONCE()
+      {
+        CritTimer( 60 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    ; release furies and bions 
+    ReleaseSpecialForces( 9997 )
+    ; Go to state 6 if enemy enters back of base. 
+    DefineCondition( 6 0 0 0 FileName  )
+    {
+      CritTeamInRegion( 10276 0 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 5 - trigger harder aip, then go back to 4. 
+  DefineCondState()
+  {
+    ; Reinforce Com link area 
+    AdjustRegionPri( 687 25 100 300 )
+    ; trigger harder aip 
+    SetAIPFile( f7oatt.aip  )
+    DefineCondition( 4 0 0 0 FileName  )
+    {
+      CritTimer( 60 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 6 - if player still in back of base, go to 7, if not, go back to 4 
+  DefineCondState()
+  {
+    ; Go to 7 if still in back of base 
+    DefineCondition( 7 0 0 0 FileName  )
+    {
+      CritAND()
+      {
+        CritTeamInRegion( 10276 0 )
+        CritTimer( 180 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    ; Go back to 4 if not entered the region. 
+    DefineCondition( 4 0 0 0 FileName  )
+    {
+      CritAND()
+      {
+        CritNOT()
+        {
+          CritTeamInRegion( 10276 0 )
+          ;; Criteria
+        }
+        CritTimer( 180 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 7 - release air attack. Go to state 8 if enemy in com link area. 
+  DefineCondState()
+  {
+    ; release air attack 
+    ReleaseSpecialForces( 9998 )
+    ; go to state 8 if enemy enters com link region 
+    DefineCondition( 8 0 0 0 FileName  )
+    {
+      CritEnemyInRegion( 687 )
+      ;; Criteria
+    }
+    AdjustRegionPri( 687 30 50 350 )
+    ;; State_Actions
+  }
+
+  ; Sate 8 - go to state 9 if still in region, go back to 7 if not. 
+  DefineCondState()
+  {
+    DefineCondition( 9 0 0 0 FileName  )
+    {
+      CritAND()
+      {
+        CritTimer( 150 )
+        CritTeamInRegion( 687 0 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    DefineCondition( 7 0 0 0 FileName  )
+    {
+      CritAND()
+      {
+        CritTimer( 150 )
+        CritNOT()
+        {
+          CritTeamInRegion( 687 0 )
+          ;; Criteria
+        }
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 9 adjust region priorities to defend com link 
+  DefineCondState()
+  {
+    AdjustRegionPri( 687 100 50 800 )
+    DefineCondition( 7 0 0 0 FileName  )
+    {
+      CritAND()
+      {
+        CritTimer( 240 )
+        CritNOT()
+        {
+          CritTeamInRegion( 687 0 )
+          ;; Criteria
+        }
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    ReleaseSpecialForces( 9995 )
+    ;; State_Actions
+  }
+
+  ;; State
+}

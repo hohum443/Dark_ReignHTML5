@@ -1,0 +1,15 @@
+DefineAICondTree()
+{
+  DefineCondState()
+  {
+    SetAIPFile( crudya.aip )
+    DefineCondition( 1 0 0 0 FileName )
+    {
+      CritTimer( 999999 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ;; State
+}

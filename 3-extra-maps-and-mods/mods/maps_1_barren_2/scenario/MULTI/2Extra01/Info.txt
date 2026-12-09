@@ -1,0 +1,14 @@
+
+Name          : Extra01
+Author        : Extract
+EMail         : extract@owl-online.de
+Größe         : 120:120
+Terrain       : Desert
+MaxComputer   : 2
+Map-Art       : Multiplayer Map 
+Wasserquellen : 14
+TaelonQuellen : 4
+Datum         : 05.04.1998
+
+
+ 

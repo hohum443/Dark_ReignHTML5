@@ -1,0 +1,56 @@
+
+
+All software and assets including but not limited to text, graphics, sound, data and program files, 
+but excluding plug-ins provided by third parties to Auran ("Plug-ins") and assets relating 
+solely to Dark Reign, as contained in this site (jointly and severally, "the Assets") remain 
+the property of Auran Pty Ltd (ACN 074 468 483) ("Auran") and any downloading, use or reproduction 
+of the Assets is subject to the conditions set out here and contained in the readme.txt file 
+that is included with all downloads, to be construed according to the law of the State of Queensland 
+in the Commonwealth of Australia.
+
+
+
+The user is granted a non-exclusive license to download and use the Assets contained in this site 
+on the following conditions:-
+
+1. the Assets downloaded from this site remain the property of Auran;
+
+2. the Assets downloaded form this site, in whole or in part, may be used:-
+
+	(a)	in other websites; or
+
+	(b)	in conjunction with other software packages or programs,
+
+	provided that:-
+
+	(c)	such use is not for a commercial purpose or any financial gain; and
+
+	(d)	the header and this text and/or readme.txt file is included without alteration wherever 
+		the Assets are reproduced;
+
+3. Auran cannot warrant the performance or the results obtained from using the Assets or Plug-ins contained 
+in this site;
+
+4. Auran makes no warranties, express or implied with respect to the Assets as to merchantability or 
+fitness for purpose or non-infringement of third parties rights but in the event that any legislation 
+implies terms which cannot be lawfully excluded, such terms will apply except that the liability of 
+Auran for breach of any such implied term will be limited to replacement of the Assets to which the 
+breach relates or the supply of equivalent software or assets; 
+
+5. Auran will not be liable for any damages whatsoever including:-
+
+	(a) direct, indirect, incidental, consequential damages; or
+
+	(b) loss of business profits; or
+
+	(c) special damages, arising from the use of the Assets or Plug-ins contained in this site, 
+	even if Auran has been notified of the potential for such damages to arise;
+
+6. the user acknowledges:-
+
+	(a) they have not made known to Auran any particular purpose for which the Assets or Plug-ins 
+	contained in this site are required; and
+	
+	(b) they have not relied on Auran to provide the Assets or Plug-ins as being suitable 
+	for any such purpose.
+

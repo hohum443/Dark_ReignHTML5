@@ -1,0 +1,55 @@
+DefineEndCondTree( Time_Limit )
+{
+  ; State 1 
+  DefineCondState()
+  {
+    DefineCondition( 2 0 0 0 FileName  )
+    {
+      CritMoveUnitsToRegion( 1617 4 )
+      {
+        1075 
+        1077 
+        1079 
+        1081 
+        ;; Unit_ID
+      }
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 2 
+  DefineCondState()
+  {
+    DefineCondition( 3 0 0 0 FileName  )
+    {
+      CritTimer( 5000 )
+      ;; Criteria
+    }
+    DefineCondition( 4 0 0 0 FileName  )
+    {
+      CritDestroyBuilding()
+      {
+        156 
+        ;; Building_ID
+      }
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 3 
+  DefineCondState()
+  {
+    TriggerSpecialForces( 2004 1618 )
+    ;; State_Actions
+  }
+
+  ; State 4 
+  DefineCondState()
+  {
+    ;; State_Actions
+  }
+
+  ;; State
+}

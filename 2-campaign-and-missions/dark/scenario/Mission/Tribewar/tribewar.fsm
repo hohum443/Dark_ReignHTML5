@@ -1,0 +1,253 @@
+DefineAICondTree()
+{
+  ; State 1 is the root state 
+  DefineCondState()
+  {
+    DefineCondition( 2 0 0 0 FileName  )
+    {
+      CritONCE()
+      {
+        CritEnemyInRegion( 464 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    DefineCondition( 3 0 0 0 FileName  )
+    {
+      CritONCE()
+      {
+        CritEnemyInRegion( 466 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    DefineCondition( 4 0 0 0 FileName  )
+    {
+      CritONCE()
+      {
+        CritEnemyInRegion( 468 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    DefineCondition( 5 0 0 0 FileName  )
+    {
+      CritONCE()
+      {
+        CritEnemyInRegion( 469 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    DefineCondition( 6 0 0 0 FileName  )
+    {
+      CritONCE()
+      {
+        CritOR()
+        {
+          CritTeamInRegion( 462 0 )
+          CritTeamInRegion( 462 1 )
+          CritTeamInRegion( 462 2 )
+          CritTeamInRegion( 462 3 )
+          ;; Criteria
+        }
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    ; If team A wins the race 
+    DefineCondition( 7 0 0 0 FileName  )
+    {
+      CritAND()
+      {
+        CritTeamInRegion( 592 0 )
+        CritMoveUnitsToRegion( 592 1 )
+        {
+          1524 
+          ;; Unit_ID
+        }
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    ; If team B wins the race 
+    DefineCondition( 8 0 0 0 FileName  )
+    {
+      CritAND()
+      {
+        CritTeamInRegion( 592 1 )
+        CritMoveUnitsToRegion( 592 1 )
+        {
+          1524 
+          ;; Unit_ID
+        }
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    ; If team C wins the race 
+    DefineCondition( 9 0 0 0 FileName  )
+    {
+      CritAND()
+      {
+        CritTeamInRegion( 592 2 )
+        CritMoveUnitsToRegion( 592 1 )
+        {
+          1524 
+          ;; Unit_ID
+        }
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    ; If team D wins the race 
+    DefineCondition( 10 0 0 0 FileName  )
+    {
+      CritAND()
+      {
+        CritTeamInRegion( 592 3 )
+        CritMoveUnitsToRegion( 592 1 )
+        {
+          1524 
+          ;; Unit_ID
+        }
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    SetAIPFile( attack.aip )
+    ;; State_Actions
+  }
+
+  ; State 2 triggers the cult's bottom left 
+  DefineCondState()
+  {
+    ReleaseSpecialForces( 300 )
+    DefineCondition( 1 0 0 0 FileName  )
+    {
+      CritTimer( 15 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 3 triggers the cults left 
+  DefineCondState()
+  {
+    ReleaseSpecialForces( 400 )
+    DefineCondition( 1 0 0 0 FileName  )
+    {
+      CritTimer( 15 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 4 triggers cult's right 
+  DefineCondState()
+  {
+    ReleaseSpecialForces( 500 )
+    DefineCondition( 1 0 0 0 FileName  )
+    {
+      CritTimer( 15 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 5 triggers the cult's bottom right 
+  DefineCondState()
+  {
+    ReleaseSpecialForces( 600 )
+    DefineCondition( 1 0 0 0 FileName  )
+    {
+      CritTimer( 15 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 6 sends out the cultists and plays a message to the other players 
+  DefineCondState()
+  {
+    ReleaseSpecialForces( 200 )
+    ReleaseSpecialForces( 300 )
+    ReleaseSpecialForces( 400 )
+    ReleaseSpecialForces( 500 )
+    ReleaseSpecialForces( 600 )
+    DefineCondition( 1 0 0 0 FileName  )
+    {
+      CritTimer( 1 )
+      ;; Criteria
+    }
+    TriggerMessage( MSG_GRAYGRENDEL  )
+    TriggerMessage( GXCRDOC0.WAV  )
+    ;; State_Actions
+  }
+
+  ; State 7 Team A wins the race! 
+  DefineCondState()
+  {
+    GiveSpecialForces( 700 0 )
+    TriggerMessage( MSG_WARPARTY  )
+    TriggerMessage( GXCRDOC0.WAV  )
+    DefineCondition( 11 0 0 0 FileName  )
+    {
+      CritTimer( 25 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 8 team B wins the race! 
+  DefineCondState()
+  {
+    GiveSpecialForces( 700 1 )
+    TriggerMessage( MSG_WARPARTY  )
+    TriggerMessage( GXCRDOC0.WAV  )
+    DefineCondition( 11 0 0 0 FileName  )
+    {
+      CritTimer( 25 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 9 team C wins the race! 
+  DefineCondState()
+  {
+    GiveSpecialForces( 700 2 )
+    TriggerMessage( MSG_WARPARTY  )
+    TriggerMessage( GXCRDOC0.WAV  )
+    DefineCondition( 11 0 0 0 FileName  )
+    {
+      CritTimer( 25 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 10 team D wins the race! 
+  DefineCondState()
+  {
+    GiveSpecialForces( 700 3 )
+    TriggerMessage( MSG_WARPARTY  )
+    TriggerMessage( GXCRDOC0.WAV  )
+    DefineCondition( 11 0 0 0 FileName  )
+    {
+      CritTimer( 25 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 11 plays the final message 
+  DefineCondState()
+  {
+    TriggerMessage( MSG_WARPARTY2  )
+    TriggerMessage( GXCRDOC0.WAV  )
+    ;; State_Actions
+  }
+
+  ;; State
+}

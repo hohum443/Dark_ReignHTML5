@@ -1,0 +1,9 @@
+DefineAICondTree()
+{
+  DefineCondState()
+  {
+    ;; State_Actions
+  }
+
+  ;; State
+}

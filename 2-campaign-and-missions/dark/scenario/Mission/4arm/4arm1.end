@@ -1,0 +1,11 @@
+DefineEndCondTree( 0 )
+{
+  DefineCondState()
+  {
+    GiveSpecialForces( 1001 7 )
+
+    ;; State_Actions
+  }
+
+  ;; State
+}

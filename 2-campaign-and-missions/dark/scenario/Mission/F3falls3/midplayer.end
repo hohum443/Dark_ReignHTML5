@@ -1,0 +1,30 @@
+DefineEndCondTree( Time_Limit )
+{
+  DefineCondState()
+  {
+    DefineCondition( 2 0 0 0 FileName  )
+    {
+      CritONCE()
+      {
+        CritTeamInRegion( 3702 1 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    SetAlliance( 2 2 2 0 0 2 2 2 )
+    ;; State_Actions
+  }
+
+  DefineCondState()
+  {
+    DefineCondition( 1 0 0 0 FileName  )
+    {
+      CritTimer( 50 )
+      ;; Criteria
+    }
+    GiveSpecialForces( 4443 1 )
+    ;; State_Actions
+  }
+
+  ;; State
+}

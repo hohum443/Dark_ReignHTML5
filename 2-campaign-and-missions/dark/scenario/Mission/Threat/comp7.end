@@ -1,0 +1,10 @@
+DefineEndCondTree( Time_Limit )
+{
+  DefineCondState()
+  {
+    SetAlliance( 2 2 1 1 1 1 2 1 )
+    ;; State_Actions
+  }
+
+  ;; State
+}

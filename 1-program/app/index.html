@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dark Reign (dkrt)</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; color: #c8a060; font: 14px/1.4 system-ui, sans-serif; }
+  #start { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; }
+  #start button, #start label { background: #2a1a0c; color: #f0c070; border: 1px solid #7a5020; padding: 10px 22px; font-size: 16px; cursor: pointer; }
+  #mode { display: flex; gap: 8px; }
+  #mode label.on { background: #7a5020; color: #fff; }
+  #play { display: none; }
+  #start small { color: #806040; max-width: 520px; text-align: center; }
+  #screen { display: none; position: absolute; inset: 0; margin: auto; image-rendering: pixelated; cursor: none; }
+  #mp { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 520px; max-width: 92vw; }
+  #mp textarea { width: 100%; height: 54px; background: #120a04; color: #c8a060; border: 1px solid #7a5020; font: 11px monospace; }
+  #mp .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; justify-content: center; }
+  #mp small { margin: 0; }
+  #mp [hidden] { display: none; }
+  #log { position: absolute; left: 4px; bottom: 4px; color: #6a5030; font: 11px monospace; white-space: pre; pointer-events: none; }
+</style>
+</head>
+<body>
+<div id="start">
+  <div style="font-size:22px;color:#f0c070">Dark Reign</div>
+  <div id="mode">
+    <label><input type="radio" name="mode" value="hd" hidden>HD widescreen</label>
+    <label><input type="radio" name="mode" value="original" hidden>Original 640x480</label>
+  </div>
+  <button id="play">Play</button>
+  <label id="pick-label">Choose your Dark Reign folder<input id="pick" type="file" webkitdirectory hidden></label>
+  <small id="about">The game runs entirely in this tab, from the folder on your computer (the one with dkreign.exe).
+  Nothing is uploaded; the browser may still ask you to confirm the folder. Saved games stay in this browser.</small>
+  <details id="p2p">
+    <summary>Multiplayer, player to player (connect before Play)</summary>
+    <div id="mp">
+      <div class="row"><button id="mp-host">Invite a player</button><button id="mp-join">Join a game</button>
+        <span><input type="checkbox" id="mp-net"> over the internet</span></div>
+      <textarea id="mp-out" readonly hidden placeholder="code to send"></textarea>
+      <textarea id="mp-in" hidden placeholder="paste the code you received"></textarea>
+      <button id="mp-go" hidden>Connect</button>
+      <small id="mp-note">One player invites, the others join. Send the codes to each other any way you like. Then press Play
+      and use the game's Multi Player menu, LAN: the inviting player creates the game, the others join it.
+      "Over the internet" asks a public STUN server (Google) for your address while connecting.</small>
+    </div>
+  </details>
+  <div id="status"></div>
+</div>
+<script src="hub.js"></script>
+<script src="p2p.js"></script>
+<canvas id="screen" width="640" height="480"></canvas>
+<div id="log"></div>
+<script>
+'use strict';
+const $ = (id) => document.getElementById(id);
+const status = (t) => { $('status').textContent = t; };
+const logLines = [];
+function log(t) { console.log('[dkrt]', t); logLines.push(t); if (logLines.length > 6) logLines.shift(); if (params.has('log')) $('log').textContent = logLines.join('\n'); }
+const params = new URLSearchParams(location.search);
+
+// ---- HD or original: ?nodkws / ?hd force it, else the choice made last time ----
+let original = params.has('nodkws') || (!params.has('hd') && localStorage.getItem('dkrt-mode') === 'original');
+function showMode() {
+  for (const r of document.querySelectorAll('input[name=mode]')) {
+    r.checked = (r.value === 'original') === original;
+    r.parentElement.className = r.checked ? 'on' : '';
+  }
+}
+for (const r of document.querySelectorAll('input[name=mode]')) r.addEventListener('change', () => {
+  original = r.value === 'original'; localStorage.setItem('dkrt-mode', r.value); showMode();
+});
+showMode();
+
+// A plain static host does not send the isolation headers: sw.js adds them, after one reload.
+if (!crossOriginIsolated) {
+  if (navigator.serviceWorker && window.isSecureContext && !sessionStorage.getItem('dkrt-reloaded')) {
+    status('Preparing...');
+    const again = () => { sessionStorage.setItem('dkrt-reloaded', '1'); location.reload(); };
+    navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(() => {
+      if (navigator.serviceWorker.controller) again(); else navigator.serviceWorker.addEventListener('controllerchange', again, { once: true });
+    }).catch((e) => status('Could not start: ' + e.message));
+  } else status('This page needs to be served over https:// or from this computer (http://localhost), not opened as a file.');
+}
+
+// ---- shared memory with the worker ----
+const SAB = globalThis.SharedArrayBuffer || ArrayBuffer;   // missing on the first load of a static host, before the reload
+const shared = {
+  fb: new Uint32Array(new SAB(3840 * 2160 * 4)), fbHdr: new Int32Array(new SAB(16)),
+  inRing: new Int32Array(new SAB(256 * 6 * 4)), inHdr: new Int32Array(new SAB(8)),
+  auRing: new Int16Array(new SAB(16384 * 2 * 2)), auHdr: new Int32Array(new SAB(8)),
+  netRing: new Uint8Array(new SAB(1 << 18)), netHdr: new Int32Array(new SAB(12)),
+};
+
+// ---- lockstep relay socket (?net=ws://host:8765&room=name&players=2) ----
+let sock, netBacklog = [];
+function netState(s) { Atomics.store(shared.netHdr, 2, s); Atomics.notify(shared.netHdr, 2); Atomics.notify(shared.netHdr, 0); }
+function netPush() {
+  const ring = shared.netRing, hdr = shared.netHdr;
+  while (netBacklog.length) {
+    const d = netBacklog[0], head = Atomics.load(hdr, 0);
+    if (ring.length - (head - Atomics.load(hdr, 1) | 0) < d.length) { setTimeout(netPush, 5); return; }
+    for (let i = 0; i < d.length; i++) ring[head + i >>> 0 & ring.length - 1] = d[i];
+    netBacklog.shift(); Atomics.store(hdr, 0, head + d.length | 0); Atomics.notify(hdr, 0);
+  }
+}
+function netConnect(url) {
+  try { sock = url === 'p2p' ? DrP2P.socket() : new WebSocket(url); } catch (e) { log('net: ' + e); netState(2); return; }
+  sock.onopen = () => netState(1);
+  sock.onclose = () => netState(2);
+  sock.onmessage = (ev) => { netBacklog.push(new TextEncoder().encode(ev.data + '\n')); if (netBacklog.length === 1) netPush(); };
+}
+
+// ---- saved files (IndexedDB) ----
+function db() {
+  return new Promise((ok, fail) => {
+    const r = indexedDB.open('dkrt', 1);
+    r.onupgradeneeded = () => r.result.createObjectStore('files');
+    r.onsuccess = () => ok(r.result); r.onerror = () => fail(r.error);
+  });
+}
+async function loadSaved() {
+  const d = await db();
+  return new Promise((ok) => {
+    const out = [], tx = d.transaction('files').objectStore('files').openCursor();
+    tx.onsuccess = () => { const c = tx.result; if (c) { out.push([c.key, c.value]); c.continue(); } else ok(out); };
+    tx.onerror = () => ok(out);
+  });
+}
+async function saveFile(path, data) { const d = await db(); d.transaction('files', 'readwrite').objectStore('files').put(data, path); }
+async function deleteFile(path) { const d = await db(); d.transaction('files', 'readwrite').objectStore('files').delete(path); }
+
+// ---- audio ----
+let actx;
+async function startAudio(rate) {
+  if (actx) return;
+  actx = new AudioContext({ sampleRate: rate });
+  await actx.audioWorklet.addModule('audio.js');
+  const node = new AudioWorkletNode(actx, 'dkrt-audio', { outputChannelCount: [2], processorOptions: { ring: shared.auRing, hdr: shared.auHdr, rate } });
+  node.connect(actx.destination);
+}
+
+// ---- input -> worker ----
+const EV = { MOVE: 1, DOWN: 2, UP: 3, KEYDOWN: 4, KEYUP: 5, QUIT: 6 };
+const held = new Set();
+function send(type, x = 0, y = 0, button = 0, vk = 0, ch = 0) {
+  const h = Atomics.load(shared.inHdr, 0), t = Atomics.load(shared.inHdr, 1);
+  if (h - t >= 255) return;
+  const o = (h % 256) * 6;
+  shared.inRing.set([type, x, y, button, vk, ch], o);
+  Atomics.store(shared.inHdr, 0, h + 1);
+}
+const cv = $('screen'), ctx = cv.getContext('2d');
+shared.viewHdr = new Int32Array(new SAB(32));   // WebGL presenter: 0,1 canvas size wanted; 2-5 game rectangle on it; 6,7 game size
+let glMode = false, glBmp = null;   // WebGL presenter: the worker posts ImageBitmaps; glBmp = newest not yet shown
+function gamePos(e) {
+  const r = cv.getBoundingClientRect();
+  if (glMode) {   // canvas pixels -> game pixels through the rectangle the presenter drew into
+    const v = shared.viewHdr, px = (e.clientX - r.left) * cv.width / r.width, py = (e.clientY - r.top) * cv.height / r.height;
+    return [Math.max(0, Math.min(v[6] - 1, Math.floor((px - v[2]) * v[6] / v[4]))), Math.max(0, Math.min(v[7] - 1, Math.floor((py - v[3]) * v[7] / v[5])))];
+  }
+  return [Math.max(0, Math.min(cv.width - 1, Math.floor((e.clientX - r.left) * cv.width / r.width))), Math.max(0, Math.min(cv.height - 1, Math.floor((e.clientY - r.top) * cv.height / r.height)))];
+}
+cv.addEventListener('mousemove', (e) => send(EV.MOVE, ...gamePos(e)));
+const resumeAudio = () => { if (actx && actx.state !== 'running') actx.resume(); };   // browsers need a click or key first
+cv.addEventListener('mousedown', (e) => { resumeAudio(); send(EV.DOWN, ...gamePos(e), e.button === 2 ? 1 : e.button === 1 ? 2 : 0); e.preventDefault(); });
+addEventListener('mouseup', (e) => send(EV.UP, ...gamePos(e), e.button === 2 ? 1 : e.button === 1 ? 2 : 0));
+cv.addEventListener('contextmenu', (e) => e.preventDefault());
+addEventListener('keydown', (e) => {
+  if (!running) return;
+  if (e.key === 'F11' || (e.ctrlKey && e.key.toLowerCase() === 'r')) return;   // leave fullscreen / reload to the browser
+  resumeAudio();
+  held.add(e.keyCode);
+  send(EV.KEYDOWN, 0, 0, 0, e.keyCode, 0);
+  if (e.key.length === 1) { if (!e.ctrlKey && !e.altKey) send(EV.KEYDOWN, 0, 0, 0, 0, e.key.charCodeAt(0)); }
+  else if (e.key === 'Enter') send(EV.KEYDOWN, 0, 0, 0, 0, 13);
+  else if (e.key === 'Backspace') send(EV.KEYDOWN, 0, 0, 0, 0, 8);
+  else if (e.key === 'Escape') send(EV.KEYDOWN, 0, 0, 0, 0, 27);
+  e.preventDefault();
+});
+addEventListener('keyup', (e) => { if (running) { held.delete(e.keyCode); send(EV.KEYUP, 0, 0, 0, e.keyCode, 0); e.preventDefault(); } });
+// Alt+Tab and the like: the key-up goes to another window, so release what is down or it sticks in the game.
+addEventListener('blur', () => { for (const k of held) send(EV.KEYUP, 0, 0, 0, k, 0); held.clear(); });
+
+// ---- display ----
+let running = false, lastFrame = -1, img = null;
+function fit() {
+  const dpr = devicePixelRatio || 1;
+  shared.viewHdr[0] = Math.round(innerWidth * dpr); shared.viewHdr[1] = Math.round(innerHeight * dpr);
+  if (glMode) { cv.style.imageRendering = 'auto'; cv.style.width = cv.width / dpr + 'px'; cv.style.height = cv.height / dpr + 'px'; return; }
+  let s = Math.min(innerWidth / cv.width, innerHeight / cv.height);   // whole factor when it fits, else shrink to fit
+  if (s >= 1) s = Math.floor(s);
+  cv.style.imageRendering = s >= 1 ? 'pixelated' : 'auto';
+  cv.style.width = cv.width * s + 'px'; cv.style.height = cv.height * s + 'px';
+}
+addEventListener('resize', fit);
+function draw() {
+  if (glBmp) {
+    if (cv.width !== glBmp.width || cv.height !== glBmp.height) { cv.width = glBmp.width; cv.height = glBmp.height; fit(); }
+    ctx.drawImage(glBmp, 0, 0); glBmp.close(); glBmp = null;
+    Atomics.store(shared.fbHdr, 3, 0);   // ready for the next one
+  }
+  if (glMode) { requestAnimationFrame(draw); return; }
+  const n = Atomics.load(shared.fbHdr, 2);
+  if (n !== lastFrame) {
+    lastFrame = n;
+    const w = shared.fbHdr[0], h = shared.fbHdr[1];
+    if (w && h) {
+      if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; fit(); img = null; }
+      if (!img) img = new ImageData(w, h);
+      new Uint32Array(img.data.buffer).set(shared.fb.subarray(0, w * h));
+      ctx.putImageData(img, 0, 0);
+    }
+  }
+  requestAnimationFrame(draw);
+}
+
+// ---- start ----
+async function start(files, packed) {
+  $('start').style.display = 'none'; cv.style.display = 'block'; fit(); running = true;
+  if (navigator.storage && navigator.storage.persist) navigator.storage.persist();   // ask not to evict saved games
+  const saved = await loadSaved();
+  const wk = new Worker('worker.js' + location.search);
+  wk.onmessage = (ev) => {
+    const m = ev.data;
+    if (m.type === 'log') log(m.text);
+    else if (m.type === 'net_connect') netConnect(m.url);
+    else if (m.type === 'net_send') sock.send(m.line);
+    else if (m.type === 'frame') { if (glBmp) glBmp.close(); glBmp = m.bmp; if (!glMode) { glMode = true; fit(); } }
+    else if (m.type === 'audio') startAudio(m.rate).catch((e) => log('audio: ' + e));
+    else if (m.type === 'save') saveFile(m.path, m.data);
+    else if (m.type === 'mkdir') saveFile(m.path, 'dir');
+    else if (m.type === 'delete') deleteFile(m.path);
+    else if (m.type === 'exit') {
+      // The game's own exit() / ExitProcess is a normal quit, whatever code it passes (Exit To System gives 1).
+      const quit = m.code === 0 || /^(_?exit|ExitProcess)\(/.test(logLines[logLines.length - 1] || '');
+      log('game exited (' + m.code + ')'); running = false;
+      if (actx) actx.close();
+      cv.style.display = 'none'; $('start').style.display = ''; $('pick').parentElement.style.display = 'none';
+      status(quit ? 'Game closed. Reload this page to play again.' : 'The game stopped with an error (' + m.code + '). Reload this page to try again.');
+    }
+  };
+  const env = {};
+  for (const k of ['DKRT_STATS', 'DKRT_FILES', 'DKRT_AUDIO', 'DKRT_PROF', 'DKRT_TRACEKEY']) if (params.has(k)) env[k] = '1';
+  for (const k of ['DKRT_VCLOCK', 'DKRT_SCRIPT_TEXT', 'DKRT_NODKWS', 'DKRT_ORDERS_IN', 'DKRT_PROFILE']) if (params.has(k)) env[k] = params.get(k);   // dev: deterministic scripted runs (host_web.c)
+  for (const [q, k] of [['net', 'DKRT_NET'], ['room', 'DKRT_NET_ROOM'], ['players', 'DKRT_NET_PLAYERS'], ['delay', 'DKRT_NET_DELAY'], ['team', 'DKRT_NET_TEAM']]) if (params.has(q)) env[k] = params.get(q);
+  // the game's own Multi Player menu: player to player (p2p.js), or ?relay=ws://host:8765 for a relay.mjs
+  env.DKRT_DP = params.get('relay') || 'p2p';
+  env.DKRT_MOVIES = params.get('movies') || '1';   // movies and menu animations; ?movies=0 skips them
+  wk.postMessage({ type: 'start', packed, shared, files, saved, env, nodkws: original, args: [...(params.has('trace') ? ['-trace'] : []), ...(params.has('ddraw') ? ['--', '-widescreen', '-ddraw'] : [])] });
+  requestAnimationFrame(draw);
+}
+
+// ---- player-to-player pairing ----
+let mpRole = null;
+const mpNote = (t) => { $('mp-note').textContent = t; };
+const mpState = (st) => {
+  if (st === 'open') { mpNote(mpRole === 'host' ? 'A player is connected. Invite another, or press Play.' : 'Connected to the host. Press Play.'); $('mp-in').hidden = $('mp-out').hidden = $('mp-go').hidden = true; }
+  else if (st === 'failed') mpNote('The two computers could not reach each other directly. On different networks, tick "over the internet" on both and try again; some providers block direct connections.');
+  else if (st === 'disconnected' || st === 'closed') log('p2p: ' + st);
+};
+async function mpTry(fn) { try { await fn(); } catch (e) { mpNote(String(e.message || e)); } }
+$('mp-host').addEventListener('click', () => mpTry(async () => {
+  mpRole = 'host'; mpNote('Making an invite code...');
+  $('mp-out').value = await DrP2P.invite($('mp-net').checked, mpState);
+  $('mp-out').hidden = $('mp-in').hidden = $('mp-go').hidden = false; $('mp-in').value = '';
+  mpNote('Send this invite code to the other player, paste their reply code below, then press Connect.');
+}));
+$('mp-join').addEventListener('click', () => {
+  mpRole = 'guest'; $('mp-in').value = ''; $('mp-out').hidden = true; $('mp-in').hidden = $('mp-go').hidden = false;
+  mpNote('Paste the invite code you were sent, then press Connect.');
+});
+$('mp-go').addEventListener('click', () => mpTry(async () => {
+  if (mpRole === 'host') { await DrP2P.accept($('mp-in').value); mpNote('Connecting...'); return; }
+  mpNote('Making a reply code...');
+  $('mp-out').value = await DrP2P.join($('mp-in').value, $('mp-net').checked, mpState);
+  $('mp-out').hidden = false; $('mp-in').hidden = $('mp-go').hidden = true;
+  mpNote('Send this reply code back to the inviting player. The connection opens when they enter it.');
+}));
+
+// ---- packaged game (tools/package_web.py): everything comes from this site and is kept in the browser ----
+async function pieceFile(dir, [name, size, hash, packed], progress) {
+  const stored = name.replace('.pak', '-' + hash + '.pak');
+  try { const f = await (await dir.getFileHandle(stored)).getFile(); if (f.size === size) { progress(packed); return f; } } catch { /* not stored yet */ }
+  const res = await fetch('data/' + name + '?' + hash);
+  if (!res.ok) throw new Error('download failed: ' + name + ' (' + res.status + ')');
+  const handle = await dir.getFileHandle(stored, { create: true }), w = await handle.createWritable();
+  const count = new TransformStream({ transform(chunk, c) { progress(chunk.length); c.enqueue(chunk); } });   // downloaded bytes
+  let body = res.body.pipeThrough(count);
+  if (packed < size) body = body.pipeThrough(new DecompressionStream('deflate'));
+  const reader = body.getReader();
+  for (;;) { const { done, value } = await reader.read(); if (done) break; await w.write(value); }
+  await w.close();
+  const f = await handle.getFile();
+  if (f.size !== size) throw new Error('download incomplete: ' + name);
+  return f;
+}
+async function packagedFiles(manifest, names) {
+  const dir = await (await navigator.storage.getDirectory()).getDirectoryHandle('dkrt-data', { create: true });
+  const total = names.reduce((n, k) => n + manifest.packs[k].pieces.reduce((m, p) => m + p[3], 0), 0);
+  let done = 0;
+  const progress = (n) => { done += n; status(`Getting the game data: ${(done / 1048576).toFixed(0)} of ${(total / 1048576).toFixed(0)} MB`); };
+  const files = [];
+  for (const k of names) {
+    const pack = manifest.packs[k], parts = [];
+    for (const piece of pack.pieces) parts.push(await pieceFile(dir, piece, progress));
+    const all = new Blob(parts);
+    for (const [rel, off, size] of pack.files) files.push({ rel, file: all.slice(off, off + size) });
+  }
+  // drop pieces an earlier version left behind
+  const current = new Set(Object.values(manifest.packs).flatMap((k) => k.pieces.map((p) => p[0].replace('.pak', '-' + p[2] + '.pak'))));
+  const old = [];
+  for await (const n of dir.keys()) if (!current.has(n)) old.push(n);
+  for (const n of old) await dir.removeEntry(n).catch(() => {});
+  status('Starting...');
+  return files;
+}
+// The widescreen background closest to this screen: same shape first, then a height that scales cleanly (the screen's own
+// up to 1200 lines, half of it above). ?res=1920x1080 picks one by hand.
+function pickArt(manifest) {
+  const sizes = Object.keys(manifest.packs).filter((k) => k.startsWith('art-')).map((k) => k.slice(4));
+  if (!sizes.length) return null;
+  if (sizes.includes(params.get('res'))) return params.get('res');
+  const w = screen.width * devicePixelRatio, h = screen.height * devicePixelRatio, want = h > 1200 ? h / 2 : h;
+  const score = (s) => { const [a, b] = s.split('x').map(Number); const shape = Math.abs(Math.log((a / b) / (w / h))); return [shape < 0.03 ? 0 : shape, Math.abs(b - want), shape]; };
+  return sizes.sort((x, y) => { const p = score(x), q = score(y); return p[0] - q[0] || p[1] - q[1] || p[2] - q[2]; })[0];
+}
+// dkws.ini of the package with that size
+async function sizedFiles(files, res) {
+  const [w, h] = res.split('x'), at = files.findIndex((f) => f.rel.toLowerCase() === 'dkws.ini');
+  const text = at >= 0 ? await files[at].file.text() : '[Display]\r\nWidth=0\r\nHeight=0\r\n';
+  const ini = { rel: 'dkws.ini', file: new Blob([text.replace(/^Width=.*$/m, 'Width=' + w + '\r').replace(/^Height=.*$/m, 'Height=' + h + '\r').replace(/\r+/g, '\r')]) };
+  if (at >= 0) files[at] = ini; else files.push(ini);
+  return files;
+}
+async function packaged() {
+  let manifest;
+  try { const r = await fetch('data/manifest.json'); if (!r.ok) return false; manifest = await r.json(); } catch { return false; }
+  $('pick-label').style.display = 'none';
+  $('about').textContent = 'The game runs entirely in this browser. The first start downloads the game data; later starts use the stored copy. Saved games stay in this browser.';
+  if (!manifest.packs.hd.files.length) {   // packaged without HD art: only the original mode
+    original = true; showMode(); $('mode').style.display = 'none';
+  }
+  $('play').style.display = 'block';
+  $('play').addEventListener('click', async () => {
+    $('play').style.display = 'none';
+    try {
+      if (navigator.storage.persist) await navigator.storage.persist();
+      const res = original ? null : pickArt(manifest);
+      let files = await packagedFiles(manifest, original ? ['core'] : ['core', 'hd', ...(res ? ['art-' + res] : [])]);
+      if (res) files = await sizedFiles(files, res);
+      log('display ' + (res || 'original'));
+      await start(files, true);
+    } catch (e) { status(String(e.message || e)); $('play').style.display = 'block'; }
+  });
+  return true;
+}
+if (!params.has('dev') && crossOriginIsolated) packaged();
+
+$('pick').addEventListener('change', () => {
+  const list = [...$('pick').files];
+  if (!list.length) return;
+  // webkitRelativePath = "<picked folder>/dark/..." -> strip the picked folder's own name
+  const files = list.map((f) => ({ rel: f.webkitRelativePath.split('/').slice(1).join('/'), file: f }));
+  if (!files.some((f) => ['dkreign.exe', 'dkrt_image.bin'].includes(f.rel.toLowerCase()))) { status('That does not look like the Dark Reign game folder.'); return; }
+  status('Starting...');
+  start(files);
+});
+if (params.has('dev') && crossOriginIsolated) {   // dev server serves the game folder itself
+  if (!params.has('menu')) start(null);
+  else {                                          // ?menu: stop at the start screen to pick HD or original
+    $('pick').parentElement.style.display = 'none';
+    $('play').style.display = 'block';
+    $('play').addEventListener('click', () => start(null), { once: true });
+  }
+}
+</script>
+</body>
+</html>

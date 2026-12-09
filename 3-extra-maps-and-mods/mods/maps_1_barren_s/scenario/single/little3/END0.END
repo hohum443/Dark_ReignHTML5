@@ -1,0 +1,115 @@
+DefineEndCondTree( Time_Limit )
+{
+  ; State 1 
+  DefineCondState()
+  {
+    DefineCondition( 2 0 0 0 FileName  )
+    {
+      CritMoveUnitsToRegion( 2427 1 )
+      {
+        2424 
+        ;; Unit_ID
+      }
+      ;; Criteria
+    }
+    DefineCondition( 3 0 0 0 FileName  )
+    {
+      CritMoveUnitsToRegion( 1617 4 )
+      {
+        1075 
+        1077 
+        1079 
+        1081 
+        ;; Unit_ID
+      }
+      ;; Criteria
+    }
+    TriggerMessage( S1  )
+    ;; State_Actions
+  }
+
+  ; State 2 
+  DefineCondState()
+  {
+    DefineCondition( 3 0 0 0 FileName  )
+    {
+      CritMoveUnitsToRegion( 1617 4 )
+      {
+        1075 
+        1077 
+        1079 
+        1081 
+        ;; Unit_ID
+      }
+      ;; Criteria
+    }
+    TriggerMessage( S2  )
+    ;; State_Actions
+  }
+
+  ; State 3 
+  DefineCondState()
+  {
+    DefineCondition( 4 0 0 0 FileName  )
+    {
+      CritDestroyBuilding()
+      {
+        156 
+        ;; Building_ID
+      }
+      ;; Criteria
+    }
+    DefineCondition( 5 0 0 0 FileName  )
+    {
+      CritTimer( 5000 )
+      ;; Criteria
+    }
+    TriggerMessage( S3a  )
+    TriggerMessage( S3b  )
+    GiveSpecialForces( 2009 0 )
+    GiveSpecialForces( 2002 5 )
+    ;; State_Actions
+  }
+
+  ; State 4 
+  DefineCondState()
+  {
+    DefineCondition( 0 0 0 0 FileName  )
+    {
+      CritAND()
+      {
+        CritKillTeamUnits( 1 0 )
+        CritDestroyTeamBuildings( 1 0 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    TriggerMessage( S4a  )
+    TriggerMessage( S4b  )
+    BonusCredits( 0 200000 )
+    ;; State_Actions
+  }
+
+  ; State 5 
+  DefineCondState()
+  {
+    DefineCondition( 0 0 0 0 FileName  )
+    {
+      CritAND()
+      {
+        CritKillTeamUnits( 1 0 )
+        CritKillTeamUnits( 3 0 )
+        CritDestroyTeamBuildings( 1 0 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    TriggerMessage( S5a  )
+    TriggerMessage( S5b  )
+    GiveSpecialForces( 2009 0 )
+    BonusCredits( 0 200000 )
+    ;; State_Actions
+  }
+
+  ;; State
+}

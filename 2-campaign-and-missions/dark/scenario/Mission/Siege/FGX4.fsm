@@ -1,0 +1,10 @@
+DefineAICondTree()
+{
+  DefineCondState()
+  {
+    SetAIPFile( FGX4.AIP )
+    ;; State_Actions
+  }
+
+  ;; State
+}

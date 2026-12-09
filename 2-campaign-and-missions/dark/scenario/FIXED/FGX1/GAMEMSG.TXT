@@ -1,0 +1,27 @@
+CreateMsg("GXEVAOC0")
+{
+  SetSound("GXEVAOC0.WAV")
+  QueueSound()
+}
+
+CreateMsg("MSG_LITTLETIMELEFT")
+{
+  GetMLString(0)
+}
+
+CreateMsg("MSG_HALFTIMELEFT")
+{
+  GetMLString(0)
+}
+
+CreateMsg("gvcomal1")
+{
+  SetSound("gvcomal1.WAV")
+  QueueSound()
+}
+
+CreateMsg("gvcomal2")
+{
+  SetSound("gvcomal2.WAV")
+  QueueSound()
+}

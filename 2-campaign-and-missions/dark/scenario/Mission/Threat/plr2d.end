@@ -1,0 +1,248 @@
+; Most of this endcondition file made by Archimedes with some work by Powa 
+DefineEndCondTree( Time_Limit )
+{
+  ; State 1 
+  DefineCondState()
+  {
+    DefineCondition( 2 0 0 0 FileName  )
+    {
+      CritTimer( 50 )
+      ;; Criteria
+    }
+    SetAlliance( 2 2 0 0 1 1 1 1 )
+    ;; State_Actions
+  }
+
+  ; State 2 
+  DefineCondState()
+  {
+    DefineCondition( 3 0 0 0 FileName  )
+    {
+      CritDestroyBuilding()
+      {
+        10752 
+        10755 
+        ; 10752 is the nuetron, 10755 is the AA tower 
+        ;; Building_ID
+      }
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 3 
+  DefineCondState()
+  {
+    DefineCondition( 4 0 0 0 FileName  )
+    {
+      CritOR()
+      {
+        CritTeamInRegion( 11064 0 )
+        CritTeamInRegion( 11064 1 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 4 
+  DefineCondState()
+  {
+    DefineCondition( 5 0 0 0 FileName  )
+    {
+      CritDestroyBuilding()
+      {
+        10771 
+        ;; Building_ID
+      }
+      ;; Criteria
+    }
+    GiveSpecialForces( 2 1 )
+    ;; State_Actions
+  }
+
+  ; State 5 
+  DefineCondState()
+  {
+    DefineCondition( 6 0 0 0 FileName  )
+    {
+      CritTimer( 2750 )
+      ;; Criteria
+    }
+    SetAlliance( 2 2 0 0 1 1 2 1 )
+    ;; State_Actions
+  }
+
+  ; State 6 
+  DefineCondState()
+  {
+    DefineCondition( 7 0 0 0 FileName  )
+    {
+      CritOR()
+      {
+        CritTeamInRegion( 11065 0 )
+        CritTeamInRegion( 11065 1 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 7 
+  DefineCondState()
+  {
+    DefineCondition( 8 0 0 0 FileName  )
+    {
+      CritTimer( 800 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 8 
+  DefineCondState()
+  {
+    DefineCondition( 9 0 0 0 FileName  )
+    {
+      CritDestroyUnit()
+      {
+        10955 
+        10953 
+        ;; Unit_ID
+      }
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 9 
+  DefineCondState()
+  {
+    SetAlliance( 2 2 0 0 2 1 1 1 )
+    DefineCondition( 10 0 0 0 FileName  )
+    {
+      CritTimer( 11000 )
+      ;; Criteria
+    }
+    GiveSpecialForces( 4 1 )
+    ;; State_Actions
+  }
+
+  ; State 10 
+  DefineCondState()
+  {
+    DefineCondition( 11 0 0 0 FileName  )
+    {
+      CritTimer( 5000 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 11 
+  DefineCondState()
+  {
+    DefineCondition( 12 0 0 0 FileName  )
+    {
+      CritTimer( 500 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 12 
+  DefineCondState()
+  {
+    DefineCondition( 13 0 0 0 FileName  )
+    {
+      CritTimer( 5000 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 13 
+  DefineCondState()
+  {
+    ; Sorry no countdown clock possible at this point :( 
+    DefineCondition( 14 0 0 0 FileName  )
+    {
+      CritTimer( 3000 )
+      ;; Criteria
+    }
+    DefineCondition( 17 0 0 0 FileName  )
+    {
+      CritDestroyBuilding()
+      {
+        11258 
+        11259 
+        ;; Building_ID
+      }
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 14 
+  DefineCondState()
+  {
+    DefineCondition( 15 0 0 0 FileName  )
+    {
+      CritTimer( 1500 )
+      ;; Criteria
+    }
+    DefineCondition( 17 0 0 0 FileName  )
+    {
+      CritDestroyBuilding()
+      {
+        11258 
+        11259 
+        ;; Building_ID
+      }
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 15 
+  DefineCondState()
+  {
+    DefineCondition( 16 0 0 0 FileName  )
+    {
+      CritTimer( 1500 )
+      ;; Criteria
+    }
+    DefineCondition( 17 0 0 0 FileName  )
+    {
+      CritDestroyBuilding()
+      {
+        11258 
+        11259 
+        ;; Building_ID
+      }
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 16 
+  DefineCondState()
+  {
+    ;; State_Actions
+  }
+
+  ; State 17 
+  DefineCondState()
+  {
+    DefineCondition( 0 0 0 0 FileName  )
+    {
+      CritTimer( 300 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ;; State
+}

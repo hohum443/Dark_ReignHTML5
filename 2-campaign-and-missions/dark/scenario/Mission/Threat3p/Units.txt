@@ -1,0 +1,4684 @@
+;³ UNITS.TXT : Defines all the units which are in A NEW THREAT - Sequel to The Final Frontier ³
+;³ All units and designs are copyright by their respective owners, Auran, Satz, Firelion, and Powa ³
+; 
+;
+;ş UNITED FORCES SUPPORT UNITS
+;
+
+;ş UNITED FORCES : Construction Rig
+
+DefineUnitType(FGConstructionCrew)
+{
+  SetDescription(Construction_Rig)
+  SetMenuImage(ucfcnmn0.spr)
+  SetSelectSounds(gvfg1rl1.wav gvfg1sl1.wav gvfg1sl2.wav)
+  SetResponseSounds(gvfg1rl0.wav gvfg1rl1.wav gvfg1rl2.wav)
+  SetDefaultUnit(3)
+  SetEquivalentUnit(IMPConstructionCrew)
+  SetSide(0)
+  SetCost(300 9)
+  UseEffects(Foot)
+  SetMoveMode(Ground)
+  SetStrength(100)
+  SetPhysics(1 6)
+  SetHitSize(5)
+  SetSeeingRange(9)
+  SetVulnerability(TankPlatingWet 100)
+  SetShadowImage(ucfcnsh0.spr)
+ ;SetHealthExplosion(0 eodeblg3_explosion attached)
+  SetRequirements {
+    SetType(11)
+    SetPrereqs(10001)
+    SetMaker(10001 10002 10003)
+    SetEquivalence(1)
+    SetTechLevel(40)
+  }
+  SetRundownInfo {
+    SetAttack(0)
+    SetDefence(100)
+    SetSquishSound("gxscmdc0.wav")
+  }
+  AddPart {
+    SetRotationRate(30)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(ucfcnst0.spr)
+    SetMoveAnimation(0)
+    SetStandingAnimation(1)
+    SetHealthExplosion(0 splatd_explosion unattached)
+  }
+}
+
+;
+;ş UNITED FORCES: Freighter
+;
+
+DefineUnitType(FGGroundTransporter)
+{
+  SetDescription(Freighter)
+  SetMenuImage(ucfrgmn0.spr)
+  SetResponseSounds(gvfg2sl0.wav gvfg2sl1.wav gvfg2sl2.wav gvfg2sl3.wav)
+  SetSelectSounds(gvfg2rl0.wav gvfg2rl1.wav gvfg2rl2.wav gvfg2rl4.wav)
+;  SetEquivalentUnit(ImpGroundTransporter)
+  SetSide(0)
+  SetCost(1000 30)
+  UseEffects(Wheel)
+  SetMoveMode(Ground)
+  SetStrength(750)
+  SetPhysics(10 10)
+  SetHitSize(15)
+  SetSeeingRange(9)
+  SetVulnerability(TankPlatingWet 100)
+  SetBuildingSrcAndDst {
+    (impw1 fglp 0)
+    (impw1 fgxlp 0)
+    (impw1 tfglp 0)
+    (impw1 implp 0)
+    (impw1 shlp 0)
+    (impww fglp 0)
+    (impww fgxlp 0)
+    (impww tfglp 0)
+    (impww implp 0)
+    (impww shlp 0)
+    (impmn fgpp 1)
+    (impmn fgxpp 1)
+    (impmn tfgpp 1)
+    (impmn imppp 1)
+    (impmn shpp 1)
+  }
+  SetResourceTransport(0 750 270 270)
+  SetResourceTransport(1 50 10 25)
+  SetTransportLoadAnimation(135 1)
+  SetTransportUnLoadAnimation(135 1)
+  SetRequirements {
+    SetType(13)
+    SetPrereqs(10006)
+    SetMaker(10006 10007)
+    SetEquivalence(5)
+    SetTechLevel(40)
+  }
+  SetRundownInfo {
+    SetAttack(0)
+    SetDefence(100)
+    SetSquishSound("gxscmdc0.wav")
+  }
+  SetShadowImage(ucfrgst0.spr)
+  AddPart {
+    SetRotationRate(10)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(ucfrgst0.spr)
+    SetMoveAnimation(0)
+    SetHealthExplosion(60 smor_explosion attached)
+    SetHealthExplosion(30 smallfired_explosion attached)
+    SetHealthExplosion(0 death_with_sparks_explosion unattached)
+  }
+}
+
+;
+;ş UNITED FORCES: HOVER Freighter
+;
+
+DefineUnitType(FGHoverTransporter)
+{
+  SetDescription(Hover_Freighter)
+  SetMenuImage(uchfrmn0.spr)
+  SetSelectSounds()
+  SetResponseSounds(gvfg2sl0.wav gvfg2sl1.wav gvfg2sl2.wav gvfg2sl3.wav)
+  SetSelectSounds(gvfg2rl0.wav gvfg2rl1.wav gvfg2rl2.wav gvfg2rl4.wav)
+;  SetEquivalentUnit(ImpHoverTransporter)
+  SetSide(0)
+  SetCost(1300 40)
+  UseEffects(Hover)
+  SetMoveMode(Hover)
+  SetStrength(500)
+  SetPhysics(10 16)
+  SetHitSize(15)
+  SetSeeingRange(9)
+  SetVulnerability(TankPlating 100)
+  ;SetHealthExplosion(0 eodeblg3_explosion)
+  SetBuildingSrcAndDst {
+    (impw1 fglp 0)
+    (impw1 fgxlp 0)
+    (impw1 tfglp 0)
+    (impw1 implp 0)
+    (impw1 shlp 0)
+    (impww fglp 0)
+    (impww fgxlp 0)
+    (impww tfglp 0)
+    (impww implp 0)
+    (impww shlp 0)
+    (impmn fgpp 1)
+    (impmn fgxpp 1)
+    (impmn tfgpp 1)
+    (impmn imppp 1)
+    (impmn shpp 1)
+
+  }
+  SetResourceTransport(0 750 270 270)
+  SetResourceTransport(1 50 10 25)
+  SetTransportLoadAnimation(135 1)
+  SetTransportUnLoadAnimation(135 1)
+  SetRequirements {
+    SetType(14)
+    SetPrereqs(10007)
+    SetMaker(10006 10007)
+    SetEquivalence(6)
+    SetTechLevel(50)
+  }
+  SetRundownInfo {
+    SetAttack(0)
+    SetDefence(100)
+    SetSquishSound("gxscmdc0.wav")
+  }
+  SetShadowImage(uchfrst0.spr)
+  AddPart {
+    SetRotationRate(10)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(uchfrst0.spr)
+    SetMoveAnimation(0)
+    SetHealthExplosion(60 smor_explosion attached)
+    SetHealthExplosion(30 smallfired_explosion attached)
+    SetHealthExplosion(0 death_with_sparks_explosion unattached)
+  }
+  AddPart {
+    SetRotationRate(10)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(uchfrac0.SPR)
+    SetMoveAnimation(0)
+    AddWeapon(LaserRifle 1 0)
+  }
+}
+
+; Made by PôWâ 
+;ş UNITED FORCES : Trooper (Alternates to Marine)
+; Image Sprite by Auran
+
+DefineUnitType(Trooper)
+{
+  SetDescription(Trooper)
+  SetMenuImage(unskmn0.spr)
+  SetSelectSounds(gvfg2sl0.wav gvfg2sl1.wav gvfg2sl2.wav gvfg2sl3.wav)
+  SetResponseSounds(gvfg2rl0.wav gvfg2rl1.wav gvfg2rl2.wav gvfg2rl4.wav)
+  SetSide(0)
+  CanVeteran(Marine 200)
+  UseEffects(Foot)
+  SetMoveMode(Ground)
+  SetStrength(325)
+  SetCost(350 20)
+  SetPhysics(1 8)
+  SetHitSize(6)
+  IsHuman()
+  CanBeMorphedInto()
+  SetSeeingRange(9)
+  SetVulnerability(PowerHumanWet 100)
+  SetRequirements {
+    SetType(10067)
+    SetPrereqs(10004)
+    SetMaker(10004 10005)
+    SetTechLevel(10)
+  }
+  SetRundownInfo {
+    SetAttack(0)
+    SetDefence(20)
+    SetSquishSound("gxscmdc0.wav")
+  }
+  SetShadowImage(unsksh0.spr)
+  AddPart {
+    SetRotationRate(35)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(unskst0.spr)
+    SetMoveAnimation(0)
+    SetStandingAnimation(1)
+    AddWeapon(PlasmaRifle 1 0)
+    SetHealthExplosion(0 splata_explosion unattached)
+  }
+}
+
+;ş UNITED FORCES : Marine (Alternates to Elite Marine)
+
+DefineUnitType(Marine)
+{
+  SetDescription(Marine)
+  SetMenuImage(unskmn0.spr)
+  SetSelectSounds(gvfg2sl0.wav gvfg2sl1.wav gvfg2sl2.wav gvfg2sl3.wav)
+  SetResponseSounds(gvfg2rl0.wav gvfg2rl1.wav gvfg2rl2.wav gvfg2rl4.wav)
+  SetSide(0)
+  CanVeteran(EliteMarine 300)
+  UseEffects(Foot)
+  SetMoveMode(Ground)
+  SetStrength(425)
+  SetPhysics(1 10)
+  SetHitSize(6)
+  IsHuman()
+  CanBeMorphedInto()
+  SetSeeingRange(9)
+  SetVulnerability(PowerHumanWet 100)
+  SetRequirements {
+    SetType(10567)
+    SetPrereqs()
+    SetMaker()
+    SetTechLevel(10)
+  }
+  SetRundownInfo {
+    SetAttack(0)
+    SetDefence(20)
+    SetSquishSound("gxscmdc0.wav")
+  }
+  SetShadowImage(unsksh0.spr)
+  AddPart {
+    SetRotationRate(35)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(unskst0.spr)
+    SetMoveAnimation(0)
+    SetStandingAnimation(1)
+    AddWeapon(Marine 1 0)
+    SetHealthExplosion(0 splata_explosion unattached)
+  }
+}
+
+;ş UNITED FORCES : Elite Marine
+
+DefineUnitType(EliteMarine)
+{
+  SetDescription(Elite_Marine)
+  SetMenuImage(unskmn0.spr)
+  SetSelectSounds(gvfg2sl0.wav gvfg2sl1.wav gvfg2sl2.wav gvfg2sl3.wav)
+  SetResponseSounds(gvfg2rl0.wav gvfg2rl1.wav gvfg2rl2.wav gvfg2rl4.wav)
+  SetSide(0)
+  UseEffects(Foot)
+  SetMoveMode(Ground)
+  SetStrength(525)
+  SetPhysics(1 11)
+  SetHitSize(6)
+  SetSelfHeal(25 1000)
+  IsHuman()
+  CanBeMorphedInto()
+  SetSeeingRange(9)
+  SetVulnerability(PowerHumanWet 100)
+  SetRequirements {
+    SetType(21180)
+    SetPrereqs()
+    SetMaker()
+    SetTechLevel(10)
+  }
+  SetRundownInfo {
+    SetAttack(0)
+    SetDefence(20)
+    SetSquishSound("gxscmdc0.wav")
+  }
+  SetShadowImage(unsksh0.spr)
+  AddPart {
+    SetRotationRate(35)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(unskst0.spr)
+    SetMoveAnimation(0)
+    SetStandingAnimation(1)
+    AddWeapon(EliteMarine 1 0)
+    SetHealthExplosion(0 splata_explosion unattached)
+  }
+}
+
+
+; Made by PôWâ 
+;ş UNITED FORCES : Soldier (Can Veteran to Commando)
+; Image Sprite by Auran 
+
+DefineUnitType(Soldier)
+{
+  SetDescription(Soldier)
+  SetMenuImage(unhvmn0.spr)
+  SetSelectSounds(gvfg2sl0.wav gvfg2sl1.wav gvfg2sl2.wav gvfg2sl3.wav)
+  SetResponseSounds(gvfg2rl0.wav gvfg2rl1.wav gvfg2rl2.wav gvfg2rl4.wav)
+  SetSide(0)
+  UseEffects(Foot)
+  SetMoveMode(Ground)
+  SetStrength(350)
+  SetCost(550 30)
+  CanVeteran(Commando 200)
+  SetPhysics(1 8)
+  SetHitSize(6)
+  IsHuman()
+  CanBeMorphedInto()
+  SetSeeingRange(10)
+  SetVulnerability(PowerHumanWet 100)
+  SetRequirements {
+    SetType(9)
+    SetPrereqs(10004 10002)
+    SetMaker(10004 10005)
+    SetTechLevel(10)
+  }
+  SetRundownInfo {
+    SetAttack(0)
+    SetDefence(20)
+    SetSquishSound("gxscmdc0.wav")
+  }
+  SetShadowImage(unhvsh0.spr)
+  AddPart {
+    SetRotationRate(10)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(unhvst0.spr)
+    SetMoveAnimation(0)
+    SetStandingAnimation(1)
+    AddWeapon(RailGun 1 0)
+    SetHealthExplosion(0 splatc_explosion unattached)
+  }
+}
+
+;ş UNITED FORCES : Commando (Can veteran to Elite Commando)
+
+DefineUnitType(Commando)
+{
+  SetDescription(Commando)
+  SetMenuImage(unhvmn0.spr)
+  SetSelectSounds(gvfg2sl0.wav gvfg2sl1.wav gvfg2sl2.wav gvfg2sl3.wav)
+  SetResponseSounds(gvfg2rl0.wav gvfg2rl1.wav gvfg2rl2.wav gvfg2rl4.wav)
+  SetSide(0)
+  UseEffects(Foot)
+  SetMoveMode(Ground)
+  SetStrength(450)
+  CanVeteran(EliteCommando 300)
+  SetPhysics(1 10)
+  SetHitSize(6)
+  SetSeeingRange(10)
+  IsHuman()
+  CanBeMorphedInto()
+  SetVulnerability(PowerHumanWet 100)
+  SetRequirements {
+    SetType(10)
+    SetPrereqs()
+    SetMaker()
+    SetTechLevel(10)
+  }
+  SetRundownInfo {
+    SetAttack(0)
+    SetDefence(20)
+    SetSquishSound("gxscmdc0.wav")
+  }
+  SetShadowImage(unhvsh0.spr)
+  AddPart {
+    SetRotationRate(10)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(unhvst0.spr)
+    SetMoveAnimation(0)
+    SetStandingAnimation(1)
+    AddWeapon(Commando 1 0)
+    SetHealthExplosion(0 splatc_explosion unattached)
+  }
+}
+
+;ş UNITED FORCES : Elite Commando  (Can veteran Elite Strike Commando)
+
+DefineUnitType(EliteCommando)
+{
+  SetDescription(Elite_Commando)
+  SetMenuImage(unhvmn0.spr)
+  SetSelectSounds(gvfg2sl0.wav gvfg2sl1.wav gvfg2sl2.wav gvfg2sl3.wav)
+  SetResponseSounds(gvfg2rl0.wav gvfg2rl1.wav gvfg2rl2.wav gvfg2rl4.wav)
+  SetSide(0)
+  UseEffects(Foot)
+  SetMoveMode(Ground)
+  SetStrength(550)
+  CanVeteran(EliteStrikeCommando 450)
+  SetPhysics(1 12)
+  SetHitSize(6)
+  SetSeeingRange(10)
+  IsHuman()
+  CanBeMorphedInto()
+  SetVulnerability(PowerHumanWet 100)
+  SetRequirements {
+    SetType(28466)
+    SetPrereqs()
+    SetMaker()
+    SetTechLevel(10)
+  }
+  SetRundownInfo {
+    SetAttack(0)
+    SetDefence(20)
+    SetSquishSound("gxscmdc0.wav")
+  }
+  SetShadowImage(unhvsh0.spr)
+  AddPart {
+    SetRotationRate(10)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(unhvst0.spr)
+    SetMoveAnimation(0)
+    SetStandingAnimation(1)
+    AddWeapon(EliteCommando 1 0)
+    SetHealthExplosion(0 splatc_explosion unattached)
+  }
+}
+
+;ş UNITED FORCES : Elite Strike Commando
+
+DefineUnitType(EliteStrikeCommando)
+{
+  SetDescription(Elite_Strike_Commando)
+  SetMenuImage(unhvmn0.spr)
+  SetSelectSounds(gvfg2sl0.wav gvfg2sl1.wav gvfg2sl2.wav gvfg2sl3.wav)
+  SetResponseSounds(gvfg2rl0.wav gvfg2rl1.wav gvfg2rl2.wav gvfg2rl4.wav)
+  SetSide(0)
+  UseEffects(Foot)
+  SetMoveMode(Ground)
+  SetStrength(650)
+  SetPhysics(1 13)
+  SetSelfHeal(25 1000)
+  SetHitSize(6)
+  SetSeeingRange(9)
+  IsHuman()
+  CanBeMorphedInto()
+  SetVulnerability(PowerHumanWet 100)
+  SetRequirements {
+    SetType(43339)
+    SetPrereqs()
+    SetMaker()
+    SetTechLevel(10)
+  }
+  SetRundownInfo {
+    SetAttack(0)
+    SetDefence(20)
+    SetSquishSound("gxscmdc0.wav")
+  }
+  SetShadowImage(unhvsh0.spr)
+  AddPart {
+    SetRotationRate(10)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(unhvst0.spr)
+    SetMoveAnimation(0)
+    SetStandingAnimation(1)
+    AddWeapon(EliteStrikeCommando 1 0)
+    SetHealthExplosion(0 splatc_explosion unattached)
+  }
+}
+
+; Made by PôWâ 
+;ş UNITED FORCES : Elite Field Operative (Dual Operations)
+; Modified by Archimedes 
+
+;Mechanic menu sprite  ufmecmn0.spr
+
+DefineUnitType(EliteFieldOp)
+{
+  SetDescription(Elite_Field_Operative)
+  SetMenuImage(ufmedmn0.spr)
+  SetSelectSounds(gvfg5sl0.wav gvfg5sl1.wav gvfg5sl2.wav gvfg5sl3.wav)
+  SetResponseSounds(gvfg5rl0.wav gvfg5rl1.wav gvfg5rl4.wav gvfg5rl5.wav)
+  SetSide(0)
+  SetCost(1000 15)
+  UseEffects(Foot)
+  SetMoveMode(Ground)
+  SetStrength(300)
+  SetSelfHeal(25 1000)
+  SetPhysics(1 12)
+  SetHitSize(5)
+  SetSeeingRange(8)
+  SetVulnerability(ToughHumanWet 100)
+  IsHuman()
+  CanBeMorphedInto()
+  SetIdleAnimation(150 300 2 2)
+  ;SetHealthExplosion(0 eodeblg3_explosion)
+  SetRequirements {
+    SetType(2)
+    SetPrereqs(10002)
+    SetMaker(10004 10005)
+    SetTechLevel(40)
+  }
+  SetRundownInfo {
+    SetAttack(0)
+    SetDefence(20)
+    SetSquishSound("gxscmdc0.wav")
+  }
+  SetShadowImage(ucmensh0.spr)
+  AddPart {
+    SetRotationRate(30)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(ufmecst0.spr)
+    SetMoveAnimation(0)
+    SetStandingAnimation(3)
+    AddWeapon(RepairAll 1 0)
+    SetHealthExplosion(0 splata_explosion unattached)
+  }
+}
+
+; Made by PôWâ 
+;ş UNITED FORCES : Elite Saboteur (Power) (Can alternate to a Building Saboteur)
+; Made by PôWâ 
+
+DefineUnitType(EliteSaboteurPower)
+{
+  SetDescription(Elite_Saboteur_Power)
+  SetMenuImage(unpwcmn0.spr)
+  SetSelectSounds(gvcirrl1.wav gvcirsl1.wav gvcirrl4.wav gvcirrl1.wav )
+  SetResponseSounds(gvcirrl2.wav gvcirsl2.wav gvcirrl3.wav gvcirrl5.wav)
+  SetSide(0)
+  SetCost(1000 30)
+  UseEffects(Foot)
+  SetMoveMode(Ground)
+  SetStrength(300)
+  SetPhysics(1 12)
+  SetHitSize(5)
+  SetSeeingRange(8)
+  CanAlternate(EliteSaboteurBuilding)
+  SetVulnerability(ToughHumanWet 100)
+  IsHuman()
+  CanBeMorphedInto()
+  CanPowerSpike(30 1800 1 1800)
+  ;SetHealthExplosion(0 eodeblg3_explosion)
+  SetRequirements {
+    SetType(21327)
+    SetPrereqs(10002 10005)
+    SetMaker(10004 10005)
+    SetTechLevel(80)
+  }
+  SetRundownInfo {
+    SetAttack(0)
+    SetDefence(20)
+    SetSquishSound("gxscmdc0.wav")
+  }
+  SetShadowImage(ucmensh0.spr)
+  AddPart {
+    SetRotationRate(30)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(unpwcst0.spr)
+    SetMoveAnimation(0)
+    SetStandingAnimation(2)
+    SetHealthExplosion(0 splatc_explosion unattached)
+  }
+}
+
+; Made by PôWâ 
+;ş UNITED FORCES : Elite Saboteur (Building) (Alternates from other Saboteur)   
+; Made by PôWâ 
+
+DefineUnitType(EliteSaboteurBuilding)
+{
+  SetDescription(Elite_Saboteur_Building)
+  SetMenuImage(unpwcmn0.spr)
+  SetSelectSounds(gvfg5sl0.wav gvfg5sl1.wav gvfg5sl2.wav gvfg5sl3.wav)
+  SetResponseSounds(gvfg5rl0.wav gvfg5rl1.wav gvfg5rl2.wav)
+  SetSide(0)
+  UseEffects(Foot)
+  SetMoveMode(Ground)
+  SetStrength(300)
+  SetPhysics(1 12)
+  SetHitSize(5)
+  SetSeeingRange(9)
+  SetVulnerability(ToughHumanWet 100)
+  IsHuman()
+  CanBeMorphedInto()
+  CanMorphIntoOverlay(electric_blue_explosion 10)
+  SetIdleAnimation(150 300 2 2)
+  CanSabotage(120 1 0)
+  ;SetHealthExplosion(0 eodeblg3_explosion)
+  SetRequirements {
+    SetType(34571)
+    SetPrereqs()
+    SetMaker()
+    SetTechLevel(50)
+  }
+  SetRundownInfo {
+    SetAttack(0)
+    SetDefence(20)
+    SetSquishSound("gxscmdc0.wav")
+  }
+  SetShadowImage(ucmensh0.spr)
+  AddPart {
+    SetRotationRate(30)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(ufsabst0.spr)
+    SetMoveAnimation(0)
+    SetStandingAnimation(3)
+    SetHealthExplosion(0 splatc_explosion unattached)
+  }
+}
+
+
+
+;
+;ş UNITED FORCES : Animal Trainer
+;
+
+DefineUnitType(FGAnimalTrainer)
+{
+  SetDescription(Trainer)
+  SetMenuImage(uftramn0.spr)
+  SetSelectSounds()
+  SetSelectSounds(gvranrl3.wav gvransl2.wav gvransl3.wav gvransl4.wav)
+  SetResponseSounds(gvranrl1.wav gvranrl2.wav gvranrl5.wav gvranrl6.wav)
+;  SetEquivalentUnit(IMPAssaultVehicle)
+  SetSide(0)
+  SetCost(100 9)
+  UseEffects(Foot)
+  SetMoveMode(Ground)
+  SetStrength(100)
+  SetPhysics(1 12)
+  SetHitSize(18)
+  SetSeeingRange(8)
+  IsHuman()
+  CanBeMorphedInto()
+  SetIdleAnimation(150 300 2 2)
+  SetVulnerability(ToughHumanWet 100)
+  SetRequirements {
+    SetType(21982)
+    SetPrereqs(19001)
+    SetMaker(19001 19002)
+    SetTechLevel(40)
+  }
+  SetRundownInfo {
+    SetAttack(0)
+    SetDefence(100)
+    SetSquishSound("gxscmdc0.wav")
+  }
+  SetShadowImage(ucmensh0.spr)
+  AddPart {
+    SetRotationRate(12)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(uftrast0.spr)
+    SetMoveAnimation(0)
+    SetStandingAnimation(1)
+    SetHealthExplosion(0 death_with_sparks_explosion unattached)
+    AddWeapon(NoWeapon2 0 0)
+  }
+
+  SetGroup {
+    ProcessEvery (15)           ; nr game cycles to process these requirements for this unit type
+    MaskGiven (3)               ; Gives Mask #0 (LOS) and Mask #1 (Control)
+    RadiusGiven (8)             ; Tiles of influence
+
+;   LOSMaskRequired (0)         ; Always has Line of Sight
+;   LOSMaskRequiredAlly (0)     ; Always has Line of Sight
+
+;   ControlMaskRequired (0)     ; Always has self control
+;   ControlMaskRequiredAlly (0) ; Always has self control
+
+;   ControlMaskTakenByAlly (0)  ; Can never be taken away
+;   ControlMaskTakenByNeutral(0); Can never be taken away
+;   ControlMaskTakenByEnemy (0) ; Can never be taken away
+
+;   UncontrolledBehaviour (number)         ; Can never be uncontrolled
+;   UncontrolledProvokedBehaviour (number) ; Can never be uncontrolled
+  }
+}
+
+;
+;ş UNITED FORCES : Gant
+;
+
+DefineUnitType(FGGant)
+{
+  SetDescription(Gant)
+  SetMenuImage(ufganmn0.spr)
+  SetSelectSounds(gxgansc1.wav gxgansc2.wav gxgansc4.wav)
+  SetResponseSounds(gxganrc1.wav gxganrc2.wav)
+  ;SetSelectSounds(gant1.wav gant2.wav gant3.wav)
+  ;SetResponseSounds(gant1.wav gant2.wav gant3.wav)
+  SetSide(0)
+  SetCost(200 8)
+  UseEffects(Foot)
+  SetMoveMode(Ground)
+  SetStrength(450)
+  SetSelfHeal(30 1300)             ; wait is cycles to wait since last damage, rate is cycles to get 100%health. SetStrength must be issued first!
+  SetPhysics(10 14)
+  SetHitSize(6)
+  IsHuman()
+  SetSeeingRange(8)
+  SetVulnerability(Creature 100)
+  SetIdleAnimation(100 200 2 2)
+  SetRequirements {
+    SetType(21902)
+    SetPrereqs(19001)
+    SetMaker(19001 19002)
+;    SetEquivalence(2)
+    SetTechLevel(40)
+  }
+  SetRundownInfo {
+    SetAttack(0)
+    SetDefence(100)
+    SetSquishSound("gxscmdc0.wav")
+  }
+
+  SetGroup {
+    ProcessEvery (15)           ; nr game cycles to process these requirements for this unit type
+
+    ControlMaskLasts (3) 
+    RetrainingTime (3) 
+;   MaskGiven (number)          ; Does not give a mask
+;   RadiusGiven (number)        ; Does not give a mask
+
+    LOSMaskRequired (1)         ; Need mask bit #0 for LOS (Supplied by Nest, Grendel Rider and Trainer)
+    LOSMaskRequiredAlly (0)     ; Must have your own nest or Grendel Rider, cannot use an allies.
+
+    ControlMaskRequired (2)     ; Need mask bit #1 for Control (Supplied by Grendel Rider and Trainer)
+    ControlMaskRequiredAlly (0) ; Must have own Grendel Rider or Trainer, cannot rely on an allies.
+
+    ControlMaskTakenByAlly (2)  ; Allies can take your Gants and Grendels if they have a Grendel Rider or Trainer and you Don't
+    ControlMaskTakenByNeutral(2); Neutrals can take your Gants and Grendels if they have a Grendel Rider or Trainer and you Don't
+    ControlMaskTakenByEnemy (2) ; Enemies can take your Gants and Grendels if they have a Grendel Rider or Trainer and you Don't
+
+;   UncontrolledBehaviour (number)   ; NOT YET IMPLEMENTED - Herding Behaviour (?)
+    UncontrolledProvokedBehaviour (4); Get violent towards enemy if Allied Grendel is about, otherwise flee.
+
+    Wander (20 4 3 12 6) 
+  }
+    SetShadowImage(ufgansh0.spr)
+    AddPart {
+    SetRotationRate(20)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(ufganst0.spr)
+    SetMoveAnimation(0)
+    SetStandingAnimation(3)
+    SetHealthExplosion(60 Bloody_explosion attached)
+  }
+   AddPart {
+    SetRotationRate(40)
+    SetRotationalArc(55)
+    SetScanDelay(500)
+    SetImage(ufganac0.spr)
+    SetMoveAnimation(0)
+    AddWeapon(Claws 1 0)
+    SetHealthExplosion(0 splatc_explosion unattached)
+  }
+}
+
+;
+;ş UNITED FORCES : Bio Beast - Intelligent computer chip inside which makes it controllable from Hq
+;
+
+DefineUnitType(FGBioBeast)
+{
+  SetDescription(GoreBeast)
+  SetMenuImage(unmonmn0.spr)
+  SetResponseSounds(gxgresc3.wav gxgresc2.wav)
+  SetSelectSounds(gxgresc3.wav)
+  SetSide(0)
+  SetCost(600 18)
+  UseEffects(Foot)
+  SetMoveMode(Hover)
+  SetStrength(550)
+  SetPhysics(6 11)
+  SetSelfHeal(30 1300)
+  SetHitSize(5)
+  SetIdleAnimation(150 300 2 2)
+  SetSeeingRange(8)
+  SetVulnerability(TankPlatingWet 100)
+  SetSelfHeal(200 10000)
+  SetShadowImage(unmonsh0.spr)
+  SetRequirements {
+    SetType(40686)
+    SetPrereqs(19001)
+    SetMaker(19001 19002)
+    SetTechLevel(0)
+  }
+  SetRundownInfo {
+    SetAttack(50)
+    SetDefence(100)
+    SetSquishSound("gxscmdc0.wav")
+  }
+  AddPart {
+    SetMoveAnimation(0)
+    SetStandingAnimation(3)
+    SetRotationRate(8)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    AddWeapon(goreweapon 1 0)
+    SetImage(unmonst0.spr)
+    SetHealthExplosion(0 splatc_explosion unattached)
+  }
+}
+
+;
+;ş UNITED FORCES : Grendel
+;
+
+DefineUnitType(FGGrendel)
+{
+  SetDescription(Grendel)
+  SetMenuImage(ufgremn0.spr)
+  SetSelectSounds(gxgresc1.wav gxgresc2.wav gxgresc3.wav)
+  SetResponseSounds(gxgrerc1.wav gxgrerc2.wav gxgrerc3.wav)
+  ;SetSelectSounds(grend1.wav grend2.wav grend3.wav)
+  ;SetResponseSounds(grend1.wav grend2.wav grend3.wav)
+;  SetEquivalentUnit(IMPFireSupportMarine)
+  SetSide(0)
+  SetCost(1000 28)
+  UseEffects(Foot)
+  SetMoveMode(Ground)
+  SetStrength(650)
+  SetPhysics(10 10)
+  SetHitSize(6)
+  IsHuman()
+  SetIdleAnimation(100 200 1 3)
+  SetSeeingRange(9)
+  SetVulnerability(Creature 100)
+  SetSelfHeal(30 1300)             ; wait is cycles to wait since last damage, rate is cycles to get 100% health.  
+  ;SetHealthExplosion(0 eodeblg3_explosion)
+  SetRequirements {
+    SetType(21903)
+    SetPrereqs(19002)
+    SetMaker(19001 19002)
+;    SetEquivalence(3)
+    SetTechLevel(50)
+  }
+  SetRundownInfo {
+    SetAttack(0)
+    SetDefence(100)
+    SetSquishSound("gxscmdc0.wav")
+  }
+
+  SetShadowImage(ufgresh0.spr)
+   AddPart {
+    SetRotationRate(10)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(ufgrest0.spr)
+    SetMoveAnimation(0)
+    SetStandingAnimation(2)
+;    AddWeapon(ElectroBlast 1 0)
+    SetHealthExplosion(60 bloody_explosion attached)
+  }
+   AddPart {
+    SetRotationRate(25)
+    SetRotationalArc(45)
+    SetScanDelay(500)
+    SetImage(ufgreac0.spr)
+    SetMoveAnimation(0)
+    AddWeapon(ElectroBlast 1 0)
+  ;  SetHealthExplosion(60 bloody_explosion attached)
+  }
+
+  SetGroup {
+    ProcessEvery (15)           ; nr game cycles to process these requirements for this unit type
+    MaskGiven (4)               ; gives Mask #2 (violent Gant assault mask)
+    RadiusGiven (10)            ;
+
+    ControlMaskLasts (3) 
+    RetrainingTime (3) 
+
+    LOSMaskRequired (1)         ; Need mask bit #0 for LOS (Supplied by Nest, Grendel Rider and Trainer)
+    LOSMaskRequiredAlly (0)     ; Must have your own nest or Grendel Rider, cannot use an allies.
+
+    ControlMaskRequired (2)     ; Need mask bit #1 for Control (Supplied by Grendel Rider and Trainer)
+    ControlMaskRequiredAlly (0) ; Must have own Grendel Rider or Trainer, cannot rely on an allies.
+
+    ControlMaskTakenByAlly (2)  ; Allies can take your Gants and Grendels if they have a Grendel Rider or Trainer and you Don't
+    ControlMaskTakenByNeutral(2); Neutrals can take your Gants and Grendels if they have a Grendel Rider or Trainer and you Don't
+    ControlMaskTakenByEnemy (2) ; Enemies can take your Gants and Grendels if they have a Grendel Rider or Trainer and you Don't
+
+;   UncontrolledBehaviour (number)   ; NOT YET IMPLEMENTED (Herding Behaviour ?)
+    UncontrolledProvokedBehaviour (-1) ; Always attack (It IS a grendel)
+
+    Wander (20 4 3 12 6) 
+  }
+}
+
+;
+;ş UNITED FORCES : Grendel Rider
+;
+
+DefineUnitType(FGGrendelRider)
+{
+  SetDescription(GrendelRider)
+  SetMenuImage(ufridmn0.spr)
+  SetSelectSounds()
+  SetSelectSounds(gvgrrsl1.wav gvgrrsl2.wav gvgrrsl3.wav gvgrrsl4.wav)
+  SetResponseSounds(gvgrrrl1.wav gvgrrrl2.wav gvgrrrl3.wav gvgrrrl4.wav)
+;  SetEquivalentUnit(IMPScoutTank)
+  SetSide(0)
+  SetCost(1400 38)
+  UseEffects(Foot)
+  SetMoveMode(Ground)
+  SetStrength(750)
+  SetPhysics(10 10)
+  SetHitSize(10)
+  IsHuman()
+  SetIdleAnimation(150 300 1 1)
+  SetSeeingRange(9)
+  SetVulnerability(Creature 100)
+  ;SetHealthExplosion(0 eodeblg3_explosion)
+  SetSelfHeal(30 1300)             ; wait is cycles to wait since last damage, rate is cycles to get 100% health.  
+  SetRequirements {
+    SetType(21904)
+    SetPrereqs(19002)
+    SetMaker(19001 19002)
+    SetTechLevel(50)
+  }
+  SetRundownInfo {
+    SetAttack(0)
+    SetDefence(100)
+    SetSquishSound("gxscmdc0.wav")
+  }
+  SetShadowImage(ufridsh0.spr)
+  AddPart {
+    SetRotationRate(10)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(ufridst0.spr)
+    SetMoveAnimation(0)
+    SetStandingAnimation(2)
+    SetHealthExplosion(60 bloody_explosion attached)
+   ; SetHealthExplosion(30 smallfired_explosion attached)
+   ; SetHealthExplosion(0 death_with_sparks_explosion unattached)
+  }
+  AddPart {
+    SetRotationRate(25)
+    SetRotationalArc(45)
+    SetScanDelay(500)
+    SetImage(ufgreac0.spr)
+    SetMoveAnimation(0)
+   ; SetHealthExplosion(60 bloody_explosion attached)
+   ; SetHealthExplosion(30 smallfired_explosion attached)
+   ; SetHealthExplosion(0 death_with_sparks_explosion unattached)
+    AddWeapon(ElectroBlast 1 0)
+  }
+
+
+  SetGroup {
+    ProcessEvery (15)           ; nr game cycles to process these requirements for this unit type
+    MaskGiven (3)               ; Gives Mask #0 (LOS) and Mask #1 (Control)
+    RadiusGiven (9)             ; Tiles of influence
+
+;   LOSMaskRequired (0)         ; Always has Line of Sight
+;   LOSMaskRequiredAlly (0)     ; Always has Line of Sight
+
+;   ControlMaskRequired (0)     ; Always has self control
+;   ControlMaskRequiredAlly (0) ; Always has self control
+
+;   ControlMaskTakenByAlly (0)  ; Can never be taken away
+;   ControlMaskTakenByNeutral(0); Can never be taken away
+;   ControlMaskTakenByEnemy (0) ; Can never be taken away
+
+;   UncontrolledBehaviour (number)         ; Can never be uncontrolled
+;   UncontrolledProvokedBehaviour (number) ; Can never be uncontrolled
+  }
+}
+
+;
+;ş UNITED FORCES : Bull Grendal
+;
+
+DefineUnitType(et_gra)
+{
+  SetDescription(et_gra)
+  SetMenuImage(ufgremn0.spr)
+  SetSelectSounds(gxgresc1.wav gxgresc2.wav gxgresc3.wav)
+  SetResponseSounds(gxgrerc1.wav gxgrerc2.wav gxgrerc3.wav)
+  SetSide(0)
+  SetCost(1800 48)
+  UseEffects(Foot)
+  SetMoveMode(Ground)
+  SetStrength(850)
+  SetPhysics(10 10)
+  SetHitSize(6)
+  IsHuman()
+  SetIdleAnimation(100 200 1 3)
+  SetSeeingRange(11)
+  SetVulnerability(Creature 100)
+  SetSelfHeal(25 1000)             ; wait is cycles to wait since last damage, rate is cycles to get 100% health.  
+  ;SetHealthExplosion(0 eodeblg3_explosion)
+  SetRequirements {
+    SetType(12005)
+    SetPrereqs(19002 10002)
+    SetMaker(19001 19002)
+    SetTechLevel(50)
+  }
+  SetRundownInfo {
+    SetAttack(0)
+    SetDefence(100)
+    SetSquishSound("gxscmdc0.wav")
+  }
+
+  SetShadowImage(ufgresh0.spr)
+   AddPart {
+    SetRotationRate(10)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(ufgrest0.spr)
+    SetMoveAnimation(0)
+    SetStandingAnimation(2)
+    SetHealthExplosion(60 bloody_explosion attached)
+  }
+    AddPart {
+    SetRotationRate(0)
+    SetRotationalArc(0)
+    SetScanDelay(500)
+    SetImage(ufganst0.spr)
+    SetMoveAnimation(0)
+    SetStandingAnimation(3)
+    SetHealthExplosion(60 Bloody_explosion attached)
+  }
+   AddPart {
+    SetRotationRate(25)
+    SetRotationalArc(45)
+    SetScanDelay(500)
+    SetImage(ufgreac0.spr)
+    SetMoveAnimation(0)
+    AddWeapon(et_w_gra 1 0)
+  }
+
+  SetGroup {
+    ProcessEvery (15)           ; nr game cycles to process these requirements for this unit type
+    MaskGiven (4)               ; gives Mask #2 (violent Gant assault mask)
+    RadiusGiven (10)            ;
+
+    ControlMaskLasts (3) 
+    RetrainingTime (3) 
+
+    LOSMaskRequired (1)         ; Need mask bit #0 for LOS (Supplied by Nest, Grendel Rider and Trainer)
+    LOSMaskRequiredAlly (0)     ; Must have your own nest or Grendel Rider, cannot use an allies.
+
+    ControlMaskRequired (2)     ; Need mask bit #1 for Control (Supplied by Grendel Rider and Trainer)
+    ControlMaskRequiredAlly (0) ; Must have own Grendel Rider or Trainer, cannot rely on an allies.
+
+    ControlMaskTakenByAlly (2)  ; Allies can take your Gants and Grendels if they have a Grendel Rider or Trainer and you Don't
+    ControlMaskTakenByNeutral(2); Neutrals can take your Gants and Grendels if they have a Grendel Rider or Trainer and you Don't
+    ControlMaskTakenByEnemy (2) ; Enemies can take your Gants and Grendels if they have a Grendel Rider or Trainer and you Don't
+
+    UncontrolledProvokedBehaviour (-1) ; Always attack (It IS a grendel)
+
+    Wander (20 4 3 12 6) 
+  }
+}
+
+;
+;ş UNITED FORCES : Bull Rider
+;
+
+DefineUnitType(et_grar)
+{
+  SetDescription(et_grar)
+  SetMenuImage(ufridmn0.spr)
+  SetSelectSounds()
+  SetSelectSounds(gvgrrsl1.wav gvgrrsl2.wav gvgrrsl3.wav gvgrrsl4.wav)
+  SetResponseSounds(gvgrrrl1.wav gvgrrrl2.wav gvgrrrl3.wav gvgrrrl4.wav)
+  SetSide(0)
+  SetCost(2200 58)
+  UseEffects(Foot)
+  SetMoveMode(Ground)
+  SetStrength(950)
+  SetPhysics(10 10)
+  SetHitSize(10)
+  IsHuman()
+  SetIdleAnimation(150 300 1 1)
+  SetSeeingRange(11)
+  SetVulnerability(Creature 100)
+  SetSelfHeal(25 1000)             ; wait is cycles to wait since last damage, rate is cycles to get 100% health.  
+  SetRequirements {
+    SetType(12006)
+    SetPrereqs(19002 10003)
+    SetMaker(19001 19002)
+    SetTechLevel(50)
+  }
+  SetRundownInfo {
+    SetAttack(0)
+    SetDefence(100)
+    SetSquishSound("gxscmdc0.wav")
+  }
+  SetShadowImage(ufridsh0.spr)
+  AddPart {
+    SetRotationRate(10)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(ufridst0.spr)
+    SetMoveAnimation(0)
+    SetStandingAnimation(2)
+    SetHealthExplosion(60 bloody_explosion attached)
+  }
+    AddPart {
+    SetRotationRate(0)
+    SetRotationalArc(0)
+    SetScanDelay(500)
+    SetImage(ufganst0.spr)
+    SetMoveAnimation(0)
+    SetStandingAnimation(3)
+    SetHealthExplosion(60 Bloody_explosion attached)
+  }
+  AddPart {
+    SetRotationRate(25)
+    SetRotationalArc(45)
+    SetScanDelay(500)
+    SetImage(ufgreac0.spr)
+    SetMoveAnimation(0)
+    AddWeapon(et_w_gra 1 0)
+  }
+
+
+  SetGroup {
+    ProcessEvery (15)           ; nr game cycles to process these requirements for this unit type
+    MaskGiven (3)               ; Gives Mask #0 (LOS) and Mask #1 (Control)
+    RadiusGiven (9)             ; Tiles of influence
+  }
+}
+
+
+;
+;ş UNITED FORCES NON-HUMAN UNITS
+;
+
+
+;
+;ş UNITED FORCES : Road Terraformer
+;
+
+DefineUnitType(FGTerraformRoad)
+{
+  SetDescription(TerraformRoad)
+  SetMenuImage(uitermn0.spr)
+  SetSelectSounds(gxtersc0.wav gxtersc0.wav gxtersc0.wav gxtersc0.wav)
+  SetResponseSounds(gxterrc1.wav gxterrc1.wav gxterrc1.wav gxterrc1.wav)
+  SetSide(0)
+  SetCost(400 24)
+  UseEffects(Foot)
+  SetMoveMode(Ground)
+  SetStrength(100)
+  SetPhysics(100 8)
+  SetHitSize(5)
+  SetSeeingRange(9)
+  SetVulnerability(TankPlatingWet 100)
+  SetShadowImage(uitersh0.spr)
+ ;SetHealthExplosion(0 eodeblg3_explosion attached)
+  SetRequirements {
+    SetType(21990)
+    SetPrereqs(10006)
+    SetMaker(10006 10007)
+    SetTechLevel(50)
+  }
+  SetRundownInfo {
+    SetAttack(0)
+    SetDefence(100)
+    SetSquishSound("gxscmdc0.wav")
+  }
+  AddPart {
+    SetRotationRate(30)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(uiterst0.spr)
+    SetMoveAnimation(0)
+; SetStandingAnimation(1)
+    SetHealthExplosion(0 splatd_explosion unattached)
+  }
+  CanTerraform {
+    SetAnimSection (1)            ; firing frame number
+    SetSound (gvfg1sl0.wav)       ; sound effect played
+    SetExplosion (death_with_sparks_explosion) ; the explosion to play
+    SetTile (8)                   ; tilenumber to terraform to
+    SetRadius (5)                 ; radius in tiles of the terraform.
+  }
+}
+
+;
+;ş UNITED FORCES : Advanced Troop Carrier
+;
+
+DefineUnitType(FGPCarrier)
+{
+  SetDescription(Advanced_Troop_Carrier)
+  SetMenuImage(ufrt2mn0.spr)
+  SetSelectSounds()
+  SetSelectSounds(gvfg2sl0.wav gvfg2sl1.wav gvfg2sl2.wav gvfg2sl3.wav)
+  SetResponseSounds(gvfg2rl0.wav gvfg2rl1.wav gvfg2rl2.wav gvfg2rl4.wav)
+;  SetEquivalentUnit(IMPAssaultVehicle)
+  SetSide(0)
+  SetCost(500 24)
+  UseEffects(Wheelf)
+  SetMoveMode(Ground)
+  SetStrength(1000)
+  SetPhysics(100 18)
+  SetHitSize(18)
+  SetSeeingRange(9)
+  SetVulnerability(TankPlating 100)
+  CanBlend()
+  SetSelfHeal(25 1000)
+  SetCarry(10 4)
+  ;SetHealthExplosion(0 eodeblg3_explosion)
+  SetRequirements {
+    SetType(21785)
+    SetPrereqs(10006)
+    SetMaker(10006 10007)
+    SetTechLevel(40)
+  }
+  SetRundownInfo {
+    SetAttack(0)
+    SetDefence(100)
+    SetSquishSound("gxscmdc0.wav")
+  }
+  ; SetShadowImage(ufratst0.spr)
+  AddPart {
+    SetRotationRate(12)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(ufrt2st0.spr)
+    SetMoveAnimation(0)
+    SetHealthExplosion(0 death_with_sparks_explosion unattached)
+  }
+  AddPart {
+    SetRotationRate(12)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(ufrt2ac0.spr)
+    SetMoveAnimation(0)
+    AddWeapon(PlasmaRifle 1 0)
+    SetHealthExplosion(0 death_with_sparks_explosion unattached)
+  }
+}
+
+;
+;ş UNITED FORCES : Flak Jack
+;
+
+DefineUnitType(FGConstructionMAD)
+{
+  SetDescription(Flak_Jack)
+  SetMenuImage(ufflkmn0.spr)
+  SetSelectSounds(gvflksl0.wav gvflksl1.wav gvflksl3.wav gvflksl4.wav)
+  SetResponseSounds(gvflkrl0.wav gvflkrl1.wav gvflkrl4.wav gvflkrl5.wav)
+;  SetEquivalentUnit(IMPMAD)
+  SetSide(0)
+  SetCost(600 24)
+  UseEffects(Foot)
+  SetMoveMode(Ground)
+  SetStrength(100)
+  SetPhysics(1 12)
+  SetHitSize(5)
+  SetSeeingRange(9)
+  SetVulnerability(TankPlatingWet 100)
+;  IsHuman()
+  ;SetHealthExplosion(0 eodeblg3_explosion)
+  SetRequirements {
+    SetType(12)
+    SetPrereqs(10006)
+    SetMaker(10006 10007)
+    SetTechLevel(50)
+  }
+  SetRundownInfo {
+    SetAttack(0)
+    SetDefence(100)
+    SetSquishSound("gxscmdc0.wav")
+  }
+  SetShadowImage(ufflksh0.spr)
+  AddPart {
+    SetRotationRate(30)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(ufflkst0.spr)
+    SetMoveAnimation(0)
+    AddWeapon(Chaff 1 0)
+    SetHealthExplosion(0 splatd_explosion unattached)
+  }
+}
+
+;
+;ş UNITED FORCES : Mobile Air Defense
+;
+
+DefineUnitType(FGMAD)
+{
+  SetDescription(MAD)
+  SetMenuImage(uimadmn0.spr)
+  SetSelectSounds(gvig1sl0.wav gvig1sl1.wav gvig1sl2.wav gvig1sl3.wav)
+  SetResponseSounds(gvig1rl0.wav gvig1rl1.wav gvig1rl2.wav gvig1rl6.wav)
+;  SetEquivalentUnit(FGConstructionMAD)
+  SetSide(0)
+  SetCost(600 24)
+  UseEffects(Hover)
+  SetMoveMode(Hover)
+  SetStrength(150)
+  SetPhysics(10 16)
+  SetHitSize(15)
+  SetSeeingRange(9)
+  SetVulnerability(TankPlating 100)
+  ;SetHealthExplosion(0 eodeblg3_explosion)
+  SetRequirements {
+    SetType(10213)
+    SetPrereqs(10006)
+    SetMaker(10006 10007)
+    SetTechLevel(50)
+  }
+  SetRundownInfo {
+    SetAttack(0)
+    SetDefence(100)
+    SetSquishSound("gxscmdc0.wav")
+  }
+  SetShadowImage(uimadst0.spr)
+  AddPart {
+    SetRotationRate(10)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(uimadst0.spr)
+    SetMoveAnimation(0)
+    AddWeapon(GroundToAirLaser 0 0 )
+    SetHealthExplosion(0 death_with_sparks_explosion unattached)
+  }
+}
+
+;Made By Firelion
+;ş UNITED FORCES: Ion Missile Tank
+;
+
+DefineUnitType(FGIMTank)
+{
+  SetDescription(Super_Skirmish)
+  SetMenuImage(ufsktmn0.spr)
+  SetSelectSounds(gvfg2sl0.wav gvfg2sl1.wav gvfg2sl2.wav gvfg2sl3.wav)
+  SetResponseSounds(gvfg2rl0.wav gvfg2rl1.wav gvfg2rl2.wav gvfg2rl4.wav)
+;  SetEquivalentUnit(IMPPlasmaTank)
+  SetSide(0)
+  SetCost(1000 36)
+  UseEffects(Track)
+  SetMoveMode(Ground)
+  SetStrength(266)
+  SetPhysics(10 16)
+  SetHitSize(15)
+  SetSeeingRange(9)
+  SetVulnerability(TankPlatingWet 90)
+  ;SetHealthExplosion(0 eodeblg3_explosion)
+  SetRequirements {
+    SetType(35545)
+    SetPrereqs(10006)
+    SetMaker(10006 10007)
+    SetTechLevel(40)
+  }
+  SetRundownInfo {
+    SetAttack(0)
+    SetDefence(100)
+    SetSquishSound("gxscmdc0.wav")
+  }
+  SetShadowImage(ufsktst0.spr)
+  AddPart {
+    SetRotationRate(10)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(ufsktst0.spr)
+    SetMoveAnimation(0)
+    SetHealthExplosion(0 eobpfsm0_explosion unattached)
+    SetHealthExplosion(0 death_with_sparks_explosion unattached)
+  }
+  AddPart {
+    SetRotationRate(10)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(ufsktac0.spr)
+    SetMoveAnimation(0)
+    AddWeapon(Electric 1 0)
+    AddWeapon(Acid 1 0)
+    AddWeapon(Whirl 1 0)
+    AddWeapon(Powder 1  0)
+    SetHealthExplosion(30 eobpfsm0_explosion unattached)
+  }
+ AddPart {
+   SetRotationRate(10)
+   SetRotationalArc(0)
+   SetScanDelay(500)
+   SetImage(ufsktac1.spr)
+   SetMoveAnimation(0)
+   AddWeapon(Electric2 1 0)
+   AddWeapon(Acid2 1 0)
+   AddWeapon(Whirl2 1 0)
+   AddWeapon(Powder2 1  0)
+   SetHealthExplosion(75 eobpfsm0_explosion unattached)
+ }
+}
+
+;Made by Firelion
+;ş UNITED FORCES : Nuclear Rocket Tank
+;
+
+DefineUnitType(SuperSkirmishALT)
+{
+  SetDescription(Nuclear_Rocket_Tank)
+  SetMenuImage(ufsktmn0.spr)
+  SetSelectSounds(gvfg2sl0.wav gvfg2sl1.wav gvfg2sl2.wav gvfg2sl3.wav)
+  SetResponseSounds(gvfg2rl0.wav gvfg2rl1.wav gvfg2rl2.wav gvfg2rl4.wav)
+;  SetEquivalentUnit(IMPPlasmaTank)
+  SetSide(0)
+  SetCost(3250 60)
+  UseEffects(Track)
+  SetMoveMode(Ground)
+  SetStrength(532)
+  SetPhysics(10 16)
+  SetHitSize(15)
+  SetSeeingRange(11)
+  SetSelfHeal(25 1000)
+  ChargeWeapon(900)
+  SetVulnerability(TankPlatingWet 75)
+  ;SetHealthExplosion(0 eodeblg3_explosion)
+  SetRequirements {
+    SetType(38627)
+    SetPrereqs(10007)
+    SetMaker(10006 10007)
+    SetTechLevel(85)
+  }
+  SetRundownInfo {
+    SetAttack(0)
+    SetDefence(100)
+    SetSquishSound("gxscmdc0.wav")
+  }
+  SetShadowImage(ufsktst0.spr)
+  AddPart {
+    SetRotationRate(10)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(ufsktst0.spr)
+    SetMoveAnimation(0)
+    SetHealthExplosion(0 eobpfsm0_explosion unattached)
+    SetHealthExplosion(0 death_with_sparks_explosion unattached)
+  }
+  AddPart {
+    SetRotationRate(10)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(ufsktac0.spr)
+    SetMoveAnimation(0)
+    SetHealthExplosion(30 eobpfsm0_explosion unattached)
+  }
+ AddPart {
+   SetRotationRate(10)
+   SetRotationalArc(0)
+   SetScanDelay(500)
+   SetImage(ufsktac1.spr)
+   SetMoveAnimation(0)
+   AddWeapon(UltimaWeapon 1 0)
+   SetHealthExplosion(75 eobpfsm0_explosion unattached)
+ }
+}
+
+;
+;ş UNITED FORCES: Assault Tank
+;
+
+DefineUnitType(FGAssaultTank)
+{
+  SetDescription(THoverTank)
+  SetMenuImage(unhovmn0.spr)
+  SetSelectSounds(gvig1sl0.wav gvig1sl1.wav gvig1sl2.wav gvig1sl3.wav)
+  SetResponseSounds(gvig1rl0.wav gvig1rl1.wav gvig1rl2.wav gvig1rl3.wav)
+  SetSide(0)
+  SetCost(2750 45)
+  UseEffects(Hover)
+  SetMoveMode(Hover)
+  SetStrength(1050)
+  SetPhysics(10 16)
+  SetHitSize(15)
+  SetSeeingRange(9)
+  SetCarry(3 6)
+  SetVulnerability(TankPlating 100)
+  SetRequirements {
+    SetType(12029)
+    SetPrereqs(10007)
+    SetMaker(10006 10007)
+    SetTechLevel(6)
+  }
+  SetRundownInfo {
+    SetAttack(0)
+    SetDefence(100)
+    SetSquishSound("gxscmdc0.wav")
+  }
+  SetShadowImage(unhovst0.spr)
+  AddPart {
+    SetRotationRate(10)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(unhovst0.spr)
+    SetStandingAnimation(1)
+    SetMoveAnimation(0)
+    SetHealthExplosion(0 eobpfsm3_explosion unattached)
+  }
+  AddPart {
+    SetRotationRate(10)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(unhovac0.spr)
+    SetMoveAnimation(0)
+    AddWeapon(AssaultTank)
+  }
+}
+;Unit made by auran
+;ş UNITED FORCES: Blaster Tank
+;Weapon made by Satz
+
+DefineUnitType(FGBlasterTank)
+{
+  SetDescription(VortexTank)
+  SetMenuImage(unvormn0.spr)
+  SetSelectSounds(gvig1sl0.wav gvig1sl1.wav gvig1sl2.wav gvig1sl3.wav)
+  SetResponseSounds(gvig1rl0.wav gvig1rl1.wav gvig1rl2.wav gvig1rl3.wav)
+  SetSide(0)
+  SetCost(3500 60)
+  UseEffects(Track)
+  SetMoveMode(Ground)
+  SetStrength(1300)
+  SetSelfHeal(25 1000)
+  SetPhysics(10 15)
+  SetHitSize(10)
+  SetSeeingRange(8)
+  SetVulnerability(PowerHumanWet 100)
+  SetRequirements {
+    SetType(50999)
+    SetPrereqs(10007 10003)
+    SetMaker(10006 10007)
+    SetTechLevel(6)
+  }
+  SetRundownInfo {
+    SetAttack(0)
+    SetDefence(20)
+    SetSquishSound("gxscmdc0.wav")
+  }
+  SetShadowImage(unvorsh0.spr)
+  AddPart {
+    SetRotationRate(30)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(unvorst0.spr)
+    SetMoveAnimation(0)
+    SetStandingAnimation(1)
+    SetHealthExplosion(60 smor_explosion attached)
+    SetHealthExplosion(40 smallfired_explosion attached)
+    SetHealthExplosion(0 death_with_sparks_explosion unattached)
+  }
+  AddPart {
+    SetRotationRate(30)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(unvorac0.spr)
+    SetMoveAnimation(0)
+    SetStandingAnimation(0)
+    AddWeapon(szextremus 1 0)
+    AddWeapon(BTSelfDestruct 1 0)
+  }
+}
+
+; Concept by Powa! 
+;ş UNITED FORCES -> Devastator Tank <- The MOST Elite Tank EVER!
+; Made by Satz! 
+
+DefineUnitType(DevastatorTank)
+{
+  SetDescription(Devastator_Tank)
+  SetMenuImage(uitctmn0.spr)
+  SetResponseSounds(gvtrtrl0.wav gvtrtrl1.wav gvtrtrl2.wav gvtrtrl3.wav)
+  SetSelectSounds(gvtrtsl1.wav gvtrtsl2.wav gvtrtsl3.wav gvtrtal0.wav)
+;  SetEquivalentUnit(IMPTachyonTank)
+  SetSide(0)
+  SetCost(4000 60)
+  UseEffects(Hover)
+  SetMoveMode(Hover)
+  SetStrength(1700)
+  SetCarry(1 2)
+  SetPhysics(10 15)
+  SetHitSize(15)
+  SetSeeingRange(9)
+  SetSelfHeal(25 1000)
+  SetVulnerability(TankPlating 100)
+  ;SetHealthExplosion(0 eodeblg3_explosion)
+  SetRequirements {
+    SetType(27356)
+    SetPrereqs(10007 10003)
+    SetMaker(10006 10007)
+    SetTechLevel(100)
+  }
+  SetRundownInfo {
+    SetAttack(0)
+    SetDefence(20)
+    SetSquishSound("gxscmdc0.wav")
+  }
+  SetShadowImage(uftrtst0.spr)
+  AddPart {
+    SetRotationRate(10)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(uftrtst0.spr)
+    SetMoveAnimation(0)
+    SetHealthExplosion(0 eobpfsm3_explosion unattached)
+  }
+  AddPart {
+    SetRotationRate(8)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(uipltst0.spr)
+    SetMoveAnimation(0)
+    AddWeapon(sztrhtm 1 0)
+    AddWeapon(Chaff 1 0)
+    SetHealthExplosion(0 death_with_sparks_explosion unattached)
+  }
+  AddPart {
+    SetRotationRate(10)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(uitctac0.spr)
+    SetMoveAnimation(0)
+  }
+}
+
+;
+;ş UNITED FORCES : Ravager
+;
+
+DefineUnitType(FGRav)
+{
+  SetDescription(BlackHawk)
+  SetMenuImage(uifurmn0.spr)
+  SetSelectSounds(gxfursc0.wav gxfursc1.wav gxfursc2.wav)
+  SetResponseSounds(gxfurrc0.wav)
+;  SetEquivalentUnit(IMPPlasmaTank)
+  SetSide(0)
+  SetCost(1900 55)
+  UseEffects(Foot)
+  SetMoveMode(Ground)
+  SetStrength(600)
+  SetPhysics(10 10)
+  SetHitSize(15)
+  SetSeeingRange(8)
+  SetVulnerability(TankPlatingWet 100)
+  ;SetHealthExplosion(0 eodeblg3_explosion)
+  SetRequirements {
+    SetType(26993)
+    SetPrereqs(26188 10007)
+    SetMaker(10006 10007)
+    SetTechLevel(50)
+  }
+  SetRundownInfo {
+    SetAttack(0)
+    SetDefence(20)
+    SetSquishSound("gxscmdc0.wav")
+  }
+  AddPart {
+    SetRotationRate(10)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(uifurst0.spr)
+    SetMoveAnimation(0)
+    SetHealthExplosion(0 eobpfsm0_explosion unattached)
+    SetHealthExplosion(0 death_with_sparks_explosion unattached)
+  }
+  AddPart {
+    SetRotationRate(10)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(ufsktac0.spr)
+    SetMoveAnimation(0)
+    AddWeapon(Whirl3 1 0)
+    AddWeapon(Acid3 1 0)
+    AddWeapon(Powder3 1 0)
+    AddWeapon(Electric3 1 0)
+    SetHealthExplosion(30 eobpfsm0_explosion unattached)
+  }
+ AddPart {
+   SetRotationRate(10)
+   SetRotationalArc(0)
+   SetScanDelay(500)
+   SetImage(ufsktac1.spr)
+   SetMoveAnimation(0)
+   AddWeapon(Whirl4 1 0)
+   AddWeapon(Acid4 1 0)
+   AddWeapon(Powder4 1 0)
+   AddWeapon(Electric4 1 0)
+   SetHealthExplosion(75 eobpfsm0_explosion unattached)
+ }
+}
+
+;
+;ş UNITED FORCES : Destroyer
+;
+
+DefineUnitType(FGDest)
+{
+  SetDescription(hunter)
+  SetMenuImage(uifurmn0.spr)
+  SetSelectSounds(gxfursc0.wav gxfursc1.wav gxfursc2.wav)
+  SetResponseSounds(gxfurrc0.wav)
+;  SetEquivalentUnit(IMPPlasmaTank)
+  SetSide(0)
+  SetCost(2200 60)
+  UseEffects(Foot)
+  SetMoveMode(Ground)
+  SetStrength(1400)
+  SetPhysics(10 10)
+  SetHitSize(15)
+  SetSelfHeal(25 1000)
+  SetSeeingRange(9)
+  SetVulnerability(TankPlatingWet 100)
+  ;SetHealthExplosion(0 eodeblg3_explosion)
+  SetRequirements {
+    SetType(22192)
+    SetPrereqs(26188 10007)
+    SetMaker(10006 10007)
+    SetTechLevel(50)
+  }
+  SetRundownInfo {
+    SetAttack(0)
+    SetDefence(20)
+    SetSquishSound("gxscmdc0.wav")
+  }
+  AddPart {
+    SetRotationRate(10)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(uifurst0.spr)
+    SetMoveAnimation(0)
+    SetHealthExplosion(0 eobpfsm0_explosion unattached)
+    SetHealthExplosion(0 death_with_sparks_explosion unattached)
+  }
+ AddPart {
+   SetRotationRate(10)
+   SetRotationalArc(0)
+   SetScanDelay(500)
+   SetImage(uifurac1.spr)
+   SetMoveAnimation(0)
+   AddWeapon(FuryGun1 1 0)
+   SetHealthExplosion(75 eobpfsm0_explosion unattached)
+ }
+   SetShadowImage(uffurst0.SPR)
+  AddPart {
+    SetRotationRate(10)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(uitctac0.spr)
+    SetMoveAnimation(0)
+    AddWeapon(TachyonCannon 1 0 )
+  }
+}
+
+;
+;ş UNITED FORCES : Ion Blaster Drone
+;
+
+DefineUnitType(FGIon)
+{
+  SetDescription(Psionic_Drone)
+  SetMenuImage(uirdrmn0.spr)
+  SetSelectSounds(gxrdrsc0.wav gxrdrsc1.wav gxrdrsc2.wav)
+  SetResponseSounds(gxrdrrc0.wav gxrdrrc1.wav gxrdrrc2.wav)
+;  SetEquivalentUnit(FGScout)
+  SetSide(0)
+  SetCost(2500 65)
+  SetTactAI(0 2 2)
+  UseEffects(Flying)
+  SetMoveMode(Fly)
+  SetStrength(900)
+  SetPhysics(10 16)
+  SetHitSize(12)
+  SetSeeingRange(9)
+  ChargeWeapon(500)
+  SetVulnerability(FlyingArmour 100)
+  ;SetHealthExplosion(0 eodeblg3_explosion)
+  SetRequirements {
+    SetType(12216)
+    SetPrereqs(26188 10003)
+    SetMaker(10006 10007)
+    SetTechLevel(50)
+  }
+  SetShadowImage(uirdrst0.spr)
+  AddPart {
+    SetRotationRate(10)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(uirdrst0.spr)
+    SetMoveAnimation(0)
+    ;SetHealthExplosion(60 smor_explosion attached)
+    SetHealthExplosion(30 smallfired_explosion attached)
+    SetHealthExplosion(0 death_with_sparks_explosion unattached)
+    AddWeapon(PsionicBlast)
+  }
+}
+
+;
+;ş UNITED FORCES : Emp Device - Look into integrating the EMP with the Decimator
+;
+
+DefineUnitType(FGEmpD)
+{
+  SetDescription(EMP)
+  SetMenuImage(uiempmn0.spr)
+  SetSelectSounds(gxempsc0.wav gxempsc1.wav gxempsc2.wav gxempsc2.wav)
+  SetResponseSounds(gxempsc0.wav gxempsc1.wav gxempsc2.wav gxempsc1.wav)
+  SetSide(0)
+  SetCost(2600 75)
+  SetTactAI(0 2 2)
+  UseEffects(Flying)
+  SetMoveMode(Fly)
+  SetStrength(150)
+  SetPhysics(100 12)
+  SetHitSize(5)
+  SetSeeingRange(9)
+  SetVulnerability(TankPlating 100)
+; SetIdleAnimation(150 300 2 2)
+  CanEMPPulse {
+    SetAnimSection (2)            ; firing frame number
+    SetSound (gxempac0.wav)       ; sound effect played
+    SetExplosion (EMPWave_explosion) ; the explosion to play
+    SetBlastDelay (15)            ; delay in frames before the blast hits
+    SetDisableTime (750)          ; time in frames the enemy is disabled for
+    SetRefireDelay (750)         ; time after recovering from an emp before susceptable to the next one
+    SetRange (4)                  ; range in tiles of the emp blast
+  }
+  ;SetHealthExplosion(0 eodeblg3_explosion)
+  SetRequirements {
+    SetType(29813)
+    SetPrereqs(26188 10007)
+    SetMaker(10006 10007)
+    SetTechLevel(80)
+  }
+  SetRundownInfo {
+    SetAttack(0)
+    SetDefence(20)
+    SetSquishSound("gxscmdc0.wav")
+  }
+    SetShadowImage(Ufempst0.spr)
+  AddPart {
+    SetRotationRate(30)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(uiempst0.spr)
+    SetMoveAnimation(0)
+    SetStandingAnimation(1)
+    SetHealthExplosion(0 splatc_explosion unattached)
+  }
+}
+
+;
+;ş UNITED FORCES : Decimator
+;
+
+;uiempmn0.spr
+DefineUnitType(FGDeci)
+{
+  SetDescription(Dessicator)
+  SetMenuImage(unminmn0.spr)
+  SetSelectSounds(gxempsc0.wav gxempsc1.wav gxempsc2.wav gxempsc2.wav)
+  SetResponseSounds(gxempsc0.wav gxempsc1.wav gxempsc2.wav gxempsc1.wav)
+  SetSide(0)
+  SetCost(24000 80)
+  SetTactAI(0 2 2)
+  UseEffects(Flying)
+  SetMoveMode(Fly)
+  SetStrength(1000)
+  SetSelfHeal(25 1000)
+  SetPhysics(100 14)
+  SetHitSize(5)
+  SetSeeingRange(9)
+  ChargeWeapon(3000)
+  SetVulnerability(TankPlating 80)
+; SetIdleAnimation(150 300 2 2)
+  ;SetHealthExplosion(0 eodeblg3_explosion)
+  SetRequirements {
+    SetType(11839)
+    SetPrereqs(26188 10007 10003)
+    SetMaker(10006 10007)
+    SetTechLevel(80)
+  }
+  SetRundownInfo {
+    SetAttack(0)
+    SetDefence(20)
+    SetSquishSound("gxscmdc0.wav")
+  }
+    SetShadowImage(Ufempst0.spr)
+  AddPart {
+    SetRotationRate(30)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(uiempst0.spr)
+    SetMoveAnimation(0)
+    SetStandingAnimation(1)
+    SetHealthExplosion(0 splatc_explosion unattached)
+    AddWeapon(SpiritBomb 1 0)
+  }
+}
+
+;
+;ş UNITED FORCES : Sky Bike (not included in A.N.T)
+;
+
+DefineUnitType(FGSkyBike)
+{
+  SetDescription(Sky_Bike)
+  SetMenuImage(ufskbmn0.spr)
+  SetResponseSounds(gvfg3rl0.wav gvfg3rl1.wav gvfg3rl2.wav gvfg3rl3.wav)
+  SetSelectSounds(gvfg3sl0.wav gvfg3sl1.wav gvfg3sl2.wav gvfg3sl3.wav)
+;  SetEquivalentUnit(ImpVTOL)
+  SetSide(4)
+  NoAutoTarget()
+  SetCost(800 24)
+  UseEffects(Flying)
+  SetMoveMode(Fly)
+  SetStrength(100)
+  SetPhysics(10 28)
+  SetHitSize(16)
+  SetSeeingRange(9)
+  SetVulnerability(FlyingArmour 100)
+  ;SetHealthExplosion(0 eodeblg3_explosion)
+  SetRequirements {
+    SetType(23)
+    SetPrereqs(10006 10011)
+    SetMaker(10006 10007)
+    SetTechLevel(70)
+  }
+  SetShadowImage(ufskbst0.spr)
+  AddPart {
+    SetRotationRate(10)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(ufskbst0.spr)
+    SetMoveAnimation(0)
+    SetHealthExplosion(60 smor_explosion attached)
+    SetHealthExplosion(30 smallfired_explosion attached)
+    SetHealthExplosion(0 death_with_sparks_explosion unattached)
+    AddWeapon(BkLaser 1 0)
+  }
+}
+
+;
+;ş UNITED FORCES : Cyclone (not included in A.N.T)
+;
+
+DefineUnitType(FGVTOL)
+{
+  SetDescription(Cyclone)
+  SetMenuImage(uicycmn0.spr)
+  SetSelectSounds()
+  SetResponseSounds(gvcycrl0.wav gvcycrl1.wav gvcycrl2.wav gvcycrl3.wav)
+  SetSelectSounds(gvcycsl0.wav gvcycsl1.wav gvcycsl2.wav)
+;  SetEquivalentUnit(FGSkyBike)
+  SetSide(4)
+  NoAutoTarget()
+  SetCost(1500 45)
+  UseEffects(Flying)
+  SetMoveMode(Fly)
+  SetStrength(150)
+  SetPhysics(10 24)
+  SetHitSize(16)
+  SetSeeingRange(9)
+  SetVulnerability(FlyingArmour 100)
+  ;SetHealthExplosion(0 eodeblg3_explosion)
+  SetRequirements {
+    SetType(34118)
+    SetPrereqs(10003 10011)
+    SetMaker(10006 10007)
+    SetTechLevel(70)
+  }
+  SetShadowImage(uicycst0.spr)
+  AddPart {
+    SetRotationRate(10)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(uicycst0.spr)
+    SetMoveAnimation(0)
+    SetHealthExplosion(60 smor_explosion attached)
+    SetHealthExplosion(30 smallfired_explosion attached)
+    SetHealthExplosion(0 death_with_sparks_explosion unattached)
+    AddWeapon(CycloneCannon 1 0)
+  }
+}
+
+
+;
+;ş UNITED FORCES : Outrider (not included in A.N.T)
+;
+
+DefineUnitType(FG1DualSkyBike)
+{
+  SetDescription(Outrider)
+  SetMenuImage(ufoutmn0.spr)
+  SetResponseSounds(gvfg3rl0.wav gvfg3rl2.wav gvfg3rl3.wav gvfg3rl4.wav)
+  SetSelectSounds(gvfg3sl1.wav gvfg3sl2.wav gvfg3sl0.wav gvfg3al0.wav)
+;  SetEquivalentUnit(ImpVTOL)
+  SetSide(4)
+  NoAutoTarget()
+  SetCost(1400 42)
+  UseEffects(Flying)
+  SetMoveMode(Fly)
+  SetStrength(200)
+  SetPhysics(10 24)
+  SetHitSize(16)
+  SetSeeingRange(9)
+  SetVulnerability(FlyingArmour 100)
+  ;SetHealthExplosion(0 eodeblg3_explosion)
+  SetRequirements {
+    SetType(22543)
+    SetPrereqs(10006 10011)
+    SetMaker(10006 10007)
+    SetTechLevel(70)
+  }
+  SetShadowImage(ufoutst0.spr)
+  AddPart {
+    SetRotationRate(10)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(ufoutst0.spr)
+    SetMoveAnimation(0)
+    SetHealthExplosion(60 smor_explosion attached)
+    SetHealthExplosion(30 smallfired_explosion attached)
+    SetHealthExplosion(0 death_with_sparks_explosion unattached)
+    AddWeapon(OutriderMissile 1 0)
+  }
+}
+
+
+;
+;ş UNITED FORCES : Advanced Avenger (not available for general building in A.N.T)
+;
+
+DefineUnitType(FGDualSkyBike)
+{
+  SetDescription(Avenger)
+  SetMenuImage(ufomkmn0.spr)
+  SetResponseSounds(gvaverl1.wav gvavesl3.wav gvavesl4.wav gvaverl5.wav)
+  SetSelectSounds(gvavesl1.wav gvavesl2.wav gvaverl3.wav gvavesl5.wav)
+;  SetEquivalentUnit(ImpVTOL)
+  SetSide(4)
+  NoAutoTarget()
+  SetCost(2200 66)
+  UseEffects(Flying)
+  SetMoveMode(Fly)
+  SetStrength(500)
+  SetPhysics(10 18)
+  SetHitSize(16)
+  SetSeeingRange(9)
+  SetVulnerability(FlyingArmour 100)
+  ;SetHealthExplosion(0 eodeblg3_explosion)
+  SetRequirements {
+    SetType(21229)
+    SetPrereqs(10011)
+    SetMaker(10006 10007)
+    SetTechLevel(70)
+  }
+  SetShadowImage(ufomksh0.spr)
+  AddPart {
+    SetRotationRate(5)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(ufomkst0.spr)
+    SetMoveAnimation(0)
+    SetHealthExplosion(60 smor_explosion attached)
+    SetHealthExplosion(30 smallfired_explosion attached)
+    SetHealthExplosion(0 death_with_sparks_explosion unattached)
+    AddWeapon(Avenger 1 0)
+  }
+}
+
+;
+;ş UNITED FORCES : Sky Fortress (not included in A.N.T)
+;
+
+DefineUnitType(FGSkyFortress)
+{
+  SetDescription(Sky_Fortress)
+  SetMenuImage(uiskymn0.spr)
+  SetResponseSounds(gvskyrl0.wav gvskyrl1.wav gvskyrl2.wav gvskyrl3.wav)
+  SetSelectSounds(gvskysl0.wav gvskysl2.wav gvskyal3.wav gvskyal4.wav)
+;  SetEquivalentUnit(FGDualSkyBike)
+  SetSide(4)
+  NoAutoTarget()
+  SetCost(3500 75)
+  UseEffects(Flying)
+  SetMoveMode(Fly)
+  SetStrength(266)
+  SetPhysics(10 10)
+  SetHitSize(10)
+  SetSeeingRange(9)
+  ChargeWeapon(700)
+  SetVulnerability(FlyingArmour 100)
+  ;SetHealthExplosion(0 eodeblg3_explosion)
+  SetRequirements {
+    SetType(44123)
+    SetPrereqs(11006 11012 11003)
+    SetMaker(11006 11007)
+    SetTechLevel(70)
+  }
+  SetShadowImage(uiskyst0.spr)
+  AddPart {
+    SetRotationRate(10)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(uiskyst0.spr)
+    SetMoveAnimation(0)
+    AddWeapon(FortressCannon 1 0)
+    SetHealthExplosion(60 smor_explosion attached)
+    SetHealthExplosion(30 smallfired_explosion attached)
+    SetHealthExplosion(0 death_with_sparks_explosion unattached)
+  }
+}
+
+;
+;ş UNITED FORCES: Death Glider
+;
+
+DefineUnitType(deathglider)
+{
+  SetDescription(Death_Glider)
+  SetMenuImage(bombicon.spr)
+  SetResponseSounds(gvfg3rl0.wav gvfg3rl2.wav gvfg3rl3.wav gvfg3rl4.wav)
+  SetSelectSounds(gvfg3sl1.wav gvfg3sl2.wav gvfg3sl0.wav gvfg3al0.wav)
+  SetSide(4)
+  NoAutoTarget()
+  SetCost(2200 66)
+  UseEffects(Flying)
+  SetMoveMode(Fly)
+  SetStrength(500)
+  SetSelfHeal(25 1000)
+  SetPhysics(10 20)
+  SetHitSize(16)
+  SetSeeingRange(12)
+  SetVulnerability(FlyingArmour 100)
+  ;SetHealthExplosion(0 eodeblg3_explosion)
+  SetRequirements {
+    SetType(45647)
+    SetPrereqs(10003)
+    SetMaker(10006 10007)
+    SetTechLevel(90)
+  }
+  SetShadowImage(bombshad.spr)
+  AddPart {
+    SetRotationRate(10)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(bomber.spr)
+    SetMoveAnimation(0)
+    SetHealthExplosion(60 smor_explosion attached)
+    SetHealthExplosion(30 smallfired_explosion attached)
+    SetHealthExplosion(0 death_with_sparks_explosion unattached)
+    AddWeapon(gliderbomb 1 1)
+  }
+}
+
+;
+;ş UNITED FORCES : Base Mover;
+;
+
+DefineUnitType(FGXBaseMover)
+{
+  SetDescription(Base_Mover)
+  SetMenuImage(ufbammn0.spr)
+  SetSelectSounds()
+  SetSelectSounds(gvfg2sl0.wav gvfg2sl1.wav gvfg2sl2.wav gvfg2sl3.wav)
+  SetResponseSounds(gvfg2rl0.wav gvfg2rl1.wav gvfg2rl2.wav gvfg2rl4.wav)
+  SetSide(0)
+  SetCost(5 5)
+  UseEffects(Track)
+  SetMoveMode(Ground)
+  SetStrength(500)
+  SetPhysics(100 6)
+  SetHitSize(15)
+  SetSeeingRange(9)
+  SetVulnerability(TankPlatingWet 100)
+  SetRequirements {
+    SetType(21025)
+    SetPrereqs()
+    SetMaker()
+  }
+  SetRundownInfo {
+    SetAttack(0)
+    SetDefence(100)
+    SetSquishSound("gxscmdc0.wav")
+  }
+  SetShadowImage(ufbamst0.spr)
+  AddPart {
+    SetRotationRate(5)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(ufbamst0.spr)
+    SetMoveAnimation(0)
+    SetHealthExplosion(60 smor_explosion attached)
+    SetHealthExplosion(30 smallfired_explosion attached)
+    SetHealthExplosion(0 death_with_sparks_explosion unattached)
+  }
+}
+
+
+;
+;ş UNITED FORCES : Phase Runner
+;
+
+DefineUnitType(FGundergtunnel)
+{
+  SetDescription(Phase_Runner)
+  SetMenuImage(uchfrmn0.spr)
+  SetSelectSounds(gxphrsc0.wav gxphrsc1.wav)
+  SetResponseSounds(gxphrrc0.wav gxphrrc1.wav)
+  SetSide(0)
+  SetCost(0 0)
+  UseEffects(Flying)
+  SetMoveMode(Tunnel)
+  SetStrength(150)
+  SetPhysics(100 8)
+  SetHitSize(18)
+  NoEdit()
+  SetSeeingRange(1)
+  SetVulnerability(TankPlating 100)
+  SetCarry(5 50)
+  CanBoomerang()
+  ;SetHealthExplosion(0 eodeblg3_explosion)
+  SetRequirements {
+    SetType(22)
+    SetPrereqs()
+    SetMaker()
+  }
+;  SetShadowImage(ufphrst0.spr)
+  AddPart {
+    SetRotationRate(10)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(ufphrst0.spr)
+    SetMoveAnimation(0)
+    SetHealthExplosion(0 death_with_sparks_explosion unattached)
+  }
+}
+
+;
+;ş UNITED FORCES - BUILDING ADDONS
+;
+
+
+;
+;ş UNITED FORCES : Havoc-Missile Tower
+;
+
+DefineUnitType(sz_gdu)
+{
+  SetDescription(sz_gd)
+  SetMenuImage(ufbammn0.spr)
+  SetSelectSounds()
+  SetResponseSounds(gvfg2rl0.wav gvfg2rl1.wav gvfg2rl2.wav gvfg2rl4.wav)
+  SetSide(0)
+  SetCost(5 5)
+  UseEffects(Fixed)
+  SetMoveMode(Fixed)
+  SetStrength(800)
+  SetTactAI(2 2 2)
+  SetPhysics(100 6)
+  SetHitSize(15)
+  SetSeeingRange(15)
+  SetVulnerability(TankPlatingWet 100)
+  SetRequirements {
+    SetType(10104)
+    SetPrereqs()
+    SetMaker()
+  }
+  SetRundownInfo {
+    SetAttack(0)
+    SetDefence(20)
+    SetSquishSound("gxscmdc0.wav")
+  }
+  SetShadowImage(ufbamst0.spr)
+  AddPart {
+    SetRotationRate(5)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(ufbamst0.spr)
+    SetMoveAnimation(0)
+    AddWeapon(sz_drain1 1 0)
+    SetHealthExplosion(60 smor_explosion attached)
+    SetHealthExplosion(30 smallfired_explosion attached)
+    SetHealthExplosion(0 death_with_sparks_explosion unattached)
+  }
+}
+
+;
+;ş UNITED FORCES : Anti Air Site
+;
+
+DefineUnitType(FGAntiAirSite)
+{
+  SetDescription(FG_Anti_Air_Site)
+  SetMenuImage(bc000000.spr)
+  SetSelectSounds()
+  SetResponseSounds()
+  SetSide(0)
+  SetCost(600 18)
+  SetMoveMode(Fixed)
+  UseEffects(Fixed)
+  SetStrength(300)
+  SetPhysics(20 0)
+  SetSeeingRange(12)
+  SetVulnerability(TankPlating 100)
+  SetRequirements {
+    SetType(4100)
+    SetPrereqs()
+    SetMaker()
+  }
+  NoEdit()
+  SetShadowImage(bfaarsp0.spr)
+  ;SetHealthExplosion(0 eodeblg3_explosion)
+  AddPart {
+    SetRotationRate(10)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(bfaarsp0.spr)
+    SetMoveAnimation(0)
+    AddWeapon(FixedGroundToAirLaser 1 0)
+  }
+}
+
+;
+;ş UNITED FORCES : Guard Tower
+;
+
+DefineUnitType(FGGuardTower)
+{
+  SetDescription(GuardTower)
+  SetMenuImage(bc000000.spr)
+  SetSide(0)
+  SetCost(500 15)
+  SetMoveMode(Fixed)
+  UseEffects(Fixed)
+  SetStrength(300)
+  SetPhysics(20 0)
+  SetSeeingRange(9)
+  SetVulnerability(TankPlating 100)
+  ;SetHealthExplosion(0 eodeblg3_explosion)
+  NoEdit()
+  SetRequirements {
+    SetType(4101)
+    SetPrereqs()
+    SetMaker()
+  }
+  SetShadowImage(bfgdtsp0.spr)
+  AddPart {
+    SetRotationRate(10)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(bfgdtsp0.spr)
+    SetMoveAnimation(0)
+    AddWeapon(GatLaser 1 0)
+  }
+}
+
+;
+;ş UNITED FORCES : Advanced Guard Tower
+;
+
+DefineUnitType(FGAdvancedGuardTower)
+{
+  SetDescription(AdvancedGuardTower)
+  SetMenuImage(bc000000.spr)
+  SetSide(0)
+  SetCost(1000 30)
+  SetMoveMode(Fixed)
+  UseEffects(Fixed)
+  SetStrength(550)
+  SetPhysics(20 0)
+  SetSeeingRange(12)
+  SetVulnerability(TankPlating 100)
+  ;SetHealthExplosion(0 eodeblg3_explosion)
+  NoEdit()
+  SetRequirements {
+    SetType(4102)
+    SetPrereqs()
+    SetMaker()
+  }
+  AddPart {
+    SetRotationRate(10)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(bfagtsp0.spr)
+    SetMoveAnimation(0)
+    AddWeapon(FixedLaserPlat 1 0)
+  }
+}
+
+;
+;ş UNITED FORCES : Base Mover;
+;
+
+DefineUnitType(FGBaseMover)
+{
+  SetDescription(Base_Mover)
+  SetMenuImage(ufbammn0.spr)
+  SetSelectSounds()
+  SetSelectSounds(gvfg2sl0.wav gvfg2sl1.wav gvfg2sl2.wav gvfg2sl3.wav)
+  SetResponseSounds(gvfg2rl0.wav gvfg2rl1.wav gvfg2rl2.wav gvfg2rl4.wav)
+  SetSide(0)
+  SetCost(5 5)
+  UseEffects(Track)
+  SetMoveMode(Ground)
+  SetStrength(500)
+  SetPhysics(100 6)
+  SetHitSize(15)
+  SetSeeingRange(9)
+  SetVulnerability(TankPlatingWet 100)
+  SetRequirements {
+    SetType(25)
+    SetPrereqs()
+    SetMaker()
+  }
+  SetRundownInfo {
+    SetAttack(0)
+    SetDefence(100)
+    SetSquishSound("gxscmdc0.wav")
+  }
+  SetShadowImage(ufbamst0.spr)
+  AddPart {
+    SetRotationRate(5)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(ufbamst0.spr)
+    SetMoveAnimation(0)
+    SetHealthExplosion(60 smor_explosion attached)
+    SetHealthExplosion(30 smallfired_explosion attached)
+    SetHealthExplosion(0 death_with_sparks_explosion unattached)
+  }
+}
+
+;ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ
+;³ OSIRIS Support Units ³
+;ÀÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ
+
+
+;
+;ş OSIRIS : Construction Rig
+;
+
+DefineUnitType(IMPConstructionCrew)
+{
+  SetDescription(Construction_Rig)
+  SetMenuImage(ucfcnmn0.spr)
+  SetSelectSounds(gvicnsl0.wav gvicnsl1.wav gvicnsl2.wav)
+  SetResponseSounds(gvicnrl0.wav gvicnrl1.wav gvicnrl2.wav)
+  SetEquivalentUnit(FGConstructionCrew)
+  SetSide(1)
+  SetCost(300 9)
+  UseEffects(Foot)
+  SetMoveMode(Ground)
+  SetStrength(100)
+  SetPhysics(1 6)
+  SetHitSize(5)
+  SetSeeingRange(9)
+  SetVulnerability(TankPlatingWet 100)
+ ;SetHealthExplosion(0 eodeblg3_explosion)
+ SetRequirements {
+    SetType(1005)
+    SetPrereqs(11001)
+    SetMaker(11001 11002 11003)
+    SetEquivalence(1)
+    SetTechLevel(40)
+  }
+  SetRundownInfo {
+    SetAttack(0)
+    SetDefence(100)
+    SetSquishSound("gxscmdc0.wav")
+  }
+  SetShadowImage(ucfcnsh0.spr)
+  AddPart {
+    SetRotationRate(30)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(ucfcnst0.spr)
+    SetMoveAnimation(0)
+    SetStandingAnimation(1)
+    SetHealthExplosion(0 splatd_explosion unattached)
+  }
+}
+
+;
+;ş OSIRIS : Freighter
+;
+
+DefineUnitType(ImpGroundTransporter)
+{
+  SetDescription(Freighter)
+  SetMenuImage(ucfrgmn0.spr)
+  SetResponseSounds(gvig1rl0.wav gvig1rl1.wav gvig1rl2.wav gvig1rl3.wav)
+  SetSelectSounds(gvig1sl0.wav gvig1sl1.wav gvig1sl2.wav gvig1sl5.wav)
+;  SetEquivalentUnit(FGGroundTransporter)
+  SetSide(1)
+  SetCost(1000 5)
+  UseEffects(Wheel)
+  SetMoveMode(Ground)
+  SetStrength(750)
+  SetPhysics(10 10)
+  SetHitSize(15)
+  SetSeeingRange(9)
+  SetVulnerability(TankPlatingWet 100)
+  SetBuildingSrcAndDst {
+    (impww fglp 0)
+    (impww fgxlp 0)
+    (impww tfglp 0)
+    (impww implp 0)
+    (impww shlp 0)
+    (impmn fgpp 1)
+    (impmn fgxpp 1)
+    (impmn tfgpp 1)
+    (impmn imppp 1)
+    (impmn shpp 1)
+  }
+  SetResourceTransport(0 750 270 270)
+  SetResourceTransport(1 50 10 25)
+  SetTransportLoadAnimation(135 1)
+  SetTransportUnLoadAnimation(135 1)
+  ;SetHealthExplosion(0 eodeblg3_explosion)
+  SetRequirements {
+    SetType(1006)
+    SetPrereqs(11006)
+    SetMaker(11006 11007)
+    SetEquivalence(5)
+    SetTechLevel(40)
+  }
+  SetRundownInfo {
+    SetAttack(0)
+    SetDefence(100)
+    SetSquishSound("gxscmdc0.wav")
+  }
+  SetShadowImage(ucfrgst0.spr)
+  AddPart {
+    SetRotationRate(10)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(ucfrgst0.spr)
+    SetMoveAnimation(0)
+    SetHealthExplosion(60 smor_explosion attached)
+    SetHealthExplosion(30 smallfired_explosion attached)
+    SetHealthExplosion(0 death_with_sparks_explosion unattached)
+  }
+}
+
+;
+;ş OSIRIS : Hover Freighter
+;
+
+DefineUnitType(ImpHoverTransporter)
+{
+  SetDescription(Hover_Freighter)
+  SetMenuImage(uchfrmn0.spr)
+  SetResponseSounds(gvig1rl0.wav gvig1rl1.wav gvig1rl2.wav gvig1rl3.wav)
+  SetSelectSounds(gvig1sl0.wav gvig1sl1.wav gvig1sl2.wav gvig1sl3.wav)
+;  SetEquivalentUnit(FGHoverTransporter)
+  SetSide(1)
+  SetCost(1500 5)
+  UseEffects(Hover)
+  SetMoveMode(Hover)
+  SetStrength(500)
+  SetPhysics(10 16)
+  SetHitSize(15)
+  SetSeeingRange(9)
+  SetVulnerability(TankPlating 100)
+  SetBuildingSrcAndDst {
+    (impww fglp 0)
+    (impww fgxlp 0)
+    (impww tfglp 0)
+    (impww implp 0)
+    (impww shlp 0)
+    (impmn fgpp 1)
+    (impmn fgxpp 1)
+    (impmn tfgpp 1)
+    (impmn imppp 1)
+    (impmn shpp 1)
+  }
+
+  SetResourceTransport(0 750 270 270)
+  SetResourceTransport(1 50 10 25)
+  SetTransportLoadAnimation(135 1)
+  SetTransportUnLoadAnimation(135 1)
+  ;SetHealthExplosion(0 eodeblg3_explosion)
+  SetRequirements {
+    SetType(1007)
+    SetPrereqs(11007)
+    SetMaker(11006 11007)
+    SetEquivalence(6)
+    SetTechLevel(50)
+  }
+  SetRundownInfo {
+    SetAttack(0)
+    SetDefence(100)
+    SetSquishSound("gxscmdc0.wav")
+  }
+  SetShadowImage(uchfrst0.spr)
+  AddPart {
+    SetRotationRate(10)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(uchfrst0.spr)
+    SetMoveAnimation(0)
+    SetHealthExplosion(60 smor_explosion attached)
+    SetHealthExplosion(30 smallfired_explosion attached)
+    SetHealthExplosion(0 death_with_sparks_explosion unattached)
+  }
+  AddPart {
+    SetRotationRate(10)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(uchfrac0.SPR)
+    SetMoveAnimation(0)
+    AddWeapon(LaserRifle 1 0)
+  }
+}
+
+
+;
+;ş OSIRIS : Reaper
+;
+
+DefineUnitType(IMPReaper)
+{
+  SetDescription(Reaper)
+  SetMenuImage(uireamn0.spr)
+  SetSelectSounds(gvreasl1.wav gvreasl2.wav gvrearl3.wav)
+  SetResponseSounds(gvrearl1.wav gvrearl2.wav gvreasl4.wav gvrearl4.wav)
+;  SetEquivalentUnit(FGFreedomFighter)
+  SetSide(1)
+  SetCost(400 2)
+  SetTactAI(0 2 2)
+  UseEffects(Foot)
+  SetMoveMode(Ground)
+  SetStrength(175)
+  SetPhysics(1 8)
+  SetHitSize(5)
+  SetSeeingRange(8)
+  SetVulnerability(PowerHumanWet 100)
+  CanBeMorphedInto()
+  SetIdleAnimation(150 300 2 2)
+  IsHuman()
+  ;SetHealthExplosion(0 eodeblg3_explosion)
+  SetRequirements {
+    SetType(31002)
+    SetPrereqs(30088 10005)
+    SetMaker(10004 10005)
+    SetTechLevel(40)
+  }
+  SetRundownInfo {
+    SetAttack(0)
+    SetDefence(20)
+    SetSquishSound("gxscmdc0.wav")
+  }
+  SetShadowImage(ufflksh0.spr)
+  AddPart {
+    SetRotationRate(30)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(uireast0.spr)
+    SetMoveAnimation(0)
+    AddWeapon(HunterGun 1 0)
+    SetStandingAnimation(3)
+    SetHealthExplosion(0 splata_explosion unattached)
+  }
+}
+
+;
+;ş OSIRIS : Mobile Air Defense
+;
+
+DefineUnitType(IMPMAD)
+{
+  SetDescription(MAD)
+  SetMenuImage(uimadmn0.spr)
+  SetSelectSounds(gvig1sl0.wav gvig1sl1.wav gvig1sl2.wav gvig1sl3.wav)
+  SetResponseSounds(gvig1rl0.wav gvig1rl1.wav gvig1rl2.wav gvig1rl6.wav)
+;  SetEquivalentUnit(FGConstructionMAD)
+  SetSide(1)
+  SetCost(10 2)
+  SetTactAI(0 2 2)
+  UseEffects(Hover)
+  SetMoveMode(Hover)
+  SetStrength(175)
+  SetPhysics(10 16)
+  SetHitSize(15)
+  SetSeeingRange(9)
+  SetVulnerability(TankPlating 100)
+  ;SetHealthExplosion(0 eodeblg3_explosion)
+  SetRequirements {
+    SetType(10513)
+    SetPrereqs(11006 11002)
+    SetMaker(11006 11007)
+    SetTechLevel(50)
+  }
+  SetRundownInfo {
+    SetAttack(0)
+    SetDefence(100)
+    SetSquishSound("gxscmdc0.wav")
+  }
+  SetShadowImage(uimadst0.spr)
+  AddPart {
+    SetRotationRate(10)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(uimadst0.spr)
+    SetMoveAnimation(0)
+    AddWeapon(GroundToAirLaser 0 0 )
+    SetHealthExplosion(0 death_with_sparks_explosion unattached)
+  }
+}
+
+;
+;ş OSIRIS : Gemini Tank
+;
+
+DefineUnitType(IMPGemini)
+{
+  SetDescription(Gemini)
+  SetMenuImage(uigemmn1.spr)
+  SetSelectSounds(gvgemsl1.wav gvgemsl2.wav gvgemsl3.wav gvgemsl5.wav)
+  SetResponseSounds(gvgemrl1.wav gvgemrl2.wav gvgemrl3.wav gvgemrl4.wav)
+  SetSide(1)
+  SetCost(700 2)
+  SetTactAI(0 2 2)
+  UseEffects(Hover)
+  SetMoveMode(Hover)
+  SetStrength(340)
+  SetPhysics(10 10)
+  SetHitSize(15)
+  SetSeeingRange(9)
+  SetVulnerability(TankPlating 100)
+  CanAlternate(SHGeminiSpeed 2)
+  SetTactAI(0 2 2)
+  ;SetHealthExplosion(0 eodeblg3_explosion)
+  SetRequirements {
+    SetType(24566)
+    SetPrereqs(30088 10006)
+    SetMaker(11006 11007)
+    SetTechLevel(40)
+  }
+  SetRundownInfo {
+    SetAttack(0)
+    SetDefence(100)
+    SetSquishSound("gxscmdc0.wav")
+  }
+  SetShadowImage(uigemsh1.spr)
+  AddPart {
+    SetRotationRate(8)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(uigemst1.spr)
+    SetMoveAnimation(0)
+    SetHealthExplosion(0 death_with_sparks_explosion unattached)
+  }
+  AddPart {
+    SetRotationRate(10)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(uigemac1.spr)
+    SetMoveAnimation(0)
+    AddWeapon(GeminiFull 1 0)
+  }
+}
+
+;
+;ş OSIRIS : Gemini Speed
+;
+
+DefineUnitType(SHGeminiSpeed)
+{
+  SetDescription(Gemini)
+  SetMenuImage(uigemmn0.spr)
+  SetSelectSounds(gvgemsl1.wav gvgemsl2.wav gvgemsl3.wav gvgemsl5.wav)
+  SetResponseSounds(gvgemrl1.wav gvgemrl2.wav gvgemrl3.wav gvgemrl4.wav)
+  SetSide(1)
+  SetCost(700 2)
+  SetTactAI(0 2 2)
+  UseEffects(Hover)
+  SetMoveMode(Hover)
+  SetStrength(170)
+  SetPhysics(10 20)
+  SetHitSize(15)
+  NoEdit()
+  SetSeeingRange(9)
+  SetVulnerability(TankPlating 100)
+  ;SetHealthExplosion(0 eodeblg3_explosion)
+  SetRequirements {
+    SetType(14527)
+    SetPrereqs()
+    SetMaker()
+  }
+  SetShadowImage(uigemsh0.spr)
+  SetRundownInfo {
+    SetAttack(0)
+    SetDefence(100)
+    SetSquishSound("gxscmdc0.wav")
+  }
+  AddPart {
+    SetRotationRate(8)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(uigemst0.spr)
+    SetMoveAnimation(0)
+    SetHealthExplosion(0 death_with_sparks_explosion unattached)
+  }
+  AddPart {
+    SetRotationRate(10)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(uigemac0.spr)    
+    SetMoveAnimation(0)
+    AddWeapon(GeminiHalf 1 0)
+  }
+}
+
+;
+;ş OSIRIS : Assault Walker
+;
+
+DefineUnitType(IMPAsW)
+{
+  SetDescription(TSThumper)
+  SetMenuImage(utthumn0.spr)
+  SetSelectSounds(gvig1sl0.wav gvig1sl1.wav gvig1sl2.wav gvig1sl3.wav)
+  SetResponseSounds(gvig1rl0.wav gvig1rl1.wav gvig1rl2.wav gvig1rl3.wav)
+  SetSide(1)
+  SetCost(650 3)
+  UseEffects(Foot)
+  SetMoveMode(Ground)
+  SetTactAI(0 2 2)
+  SetStrength(300)
+  SetPhysics(3 8)
+  SetHitSize(5)
+  SetSeeingRange(10)
+  SetVulnerability(TankPlatingWet 100)
+  SetRequirements {
+    SetType(49715)
+    SetPrereqs(11007)
+    SetMaker(11006 11007)
+    SetTechLevel(5)
+  }
+  SetRundownInfo {
+    SetAttack(0)
+    SetDefence(100)
+    SetSquishSound("gxscmdc0.wav")
+  }
+  SetShadowImage(utthsst0.spr)
+  AddPart {
+    SetRotationRate(30)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(utthust0.spr)
+    AddWeapon(FuryGun1 1 0)
+    SetMoveAnimation(0)
+  }
+}
+
+;
+;ş OSIRIS : Armoured Walker
+;
+
+DefineUnitType(IMPArmGuard)
+{
+  SetDescription(ArmGuard)
+  SetMenuImage(unmkwmn0.spr)
+  SetSelectSounds(gvig1sl0.wav gvig1sl1.wav gvig1sl2.wav gvig1sl3.wav)
+  SetResponseSounds(gvig1rl0.wav gvig1rl1.wav gvig1rl2.wav gvig1rl3.wav)
+  SetSide(1)
+  SetCost(500 3)
+  UseEffects(Foot)
+  SetTactAI(0 2 2)
+  SetMoveMode(Ground)
+  SetStrength(400)
+  SetPhysics(10 16)
+  SetHitSize(5)
+  SetSeeingRange(14)
+  SetVulnerability(ToughHumanWet 100)
+  SetRequirements {
+    SetType(12540)
+    SetPrereqs(10007)
+    SetMaker(11006 11007)
+    SetTechLevel(1)
+  }
+  SetRundownInfo {
+    SetAttack(0)
+    SetDefence(20)
+    SetSquishSound("gxscmdc0.wav")
+  }
+  SetShadowImage(unmkwst0.spr)
+  AddPart {
+    SetRotationRate(30)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(unmkwst0.spr)
+    SetMoveAnimation(0)
+    SetStandingAnimation(1)
+    SetHealthExplosion(60 smor_explosion attached)
+    SetHealthExplosion(30 smallfired_explosion attached)
+    SetHealthExplosion(0 death_with_sparks_explosion unattached)
+  }
+  AddPart {
+    SetRotationRate(30)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(unmkwst1.spr)
+    SetMoveAnimation(0)
+    AddWeapon(ArmouredWalker 1 0)
+  }
+}
+
+;
+;ş OSIRIS : Fury
+;
+
+DefineUnitType(IMPFury)
+{
+  SetDescription(Fury)
+  SetMenuImage(uifurmn0.spr)
+  SetSelectSounds(gxfursc0.wav gxfursc1.wav gxfursc2.wav)
+  SetResponseSounds(gxfurrc0.wav)
+;  SetEquivalentUnit(IMPPlasmaTank)
+  SetSide(1)
+  SetCost(1600 4)
+  SetTactAI(0 2 2)
+  UseEffects(Foot)
+  SetMoveMode(Ground)
+  SetStrength(400)
+  SetPhysics(10 10)
+  SetHitSize(15)
+  SetSeeingRange(9)
+  SetVulnerability(TankPlatingWet 100)
+  ;SetHealthExplosion(0 eodeblg3_explosion)
+  SetRequirements {
+    SetType(31901)
+    SetPrereqs(30088 10007)
+    SetMaker(11006 11007)
+    SetTechLevel(50)
+  }
+  SetRundownInfo {
+    SetAttack(0)
+    SetDefence(100)
+    SetSquishSound("gxscmdc0.wav")
+  }
+  AddPart {
+    SetRotationRate(10)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(uifurst0.spr)
+    SetMoveAnimation(0)
+    SetHealthExplosion(0 eobpfsm0_explosion unattached)
+    SetHealthExplosion(0 death_with_sparks_explosion unattached)
+  }
+  AddPart {
+    SetRotationRate(10)
+    SetRotationalArc(90)
+    SetScanDelay(500)
+    SetImage(uifurac0.spr)
+    SetMoveAnimation(0)
+    AddWeapon(FuryGun2 1 0)
+    SetHealthExplosion(30 eobpfsm0_explosion unattached)
+  }
+   SetShadowImage(uffurst0.SPR)
+ AddPart {
+   SetRotationRate(10)
+   SetRotationalArc(0)
+   SetScanDelay(500)
+   SetImage(uifurac1.spr)
+   SetMoveAnimation(0)
+   AddWeapon(FuryGun1 1 0)
+   SetHealthExplosion(75 eobpfsm0_explosion unattached)
+ }
+}
+
+;
+;ş OSIRIS : Ravager
+;
+
+DefineUnitType(IMPRav)
+{
+  SetDescription(BlackHawk)
+  SetMenuImage(uifurmn0.spr)
+  SetSelectSounds(gxfursc0.wav gxfursc1.wav gxfursc2.wav)
+  SetResponseSounds(gxfurrc0.wav)
+;  SetEquivalentUnit(IMPPlasmaTank)
+  SetSide(1)
+  SetCost(2400 4)
+  SetTactAI(0 2 2)
+  UseEffects(Foot)
+  SetMoveMode(Ground)
+  SetStrength(500)
+  SetPhysics(10 10)
+  SetHitSize(15)
+  SetSeeingRange(8)
+  SetVulnerability(TankPlatingWet 100)
+  ;SetHealthExplosion(0 eodeblg3_explosion)
+  SetRequirements {
+    SetType(44121)
+    SetPrereqs(30088 10005 10007)
+    SetMaker(11006 11007)
+    SetTechLevel(50)
+  }
+  SetRundownInfo {
+    SetAttack(0)
+    SetDefence(100)
+    SetSquishSound("gxscmdc0.wav")
+  }
+  AddPart {
+    SetRotationRate(10)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(uifurst0.spr)
+    SetMoveAnimation(0)
+    SetHealthExplosion(0 eobpfsm0_explosion unattached)
+    SetHealthExplosion(0 death_with_sparks_explosion unattached)
+  }
+  AddPart {
+    SetRotationRate(10)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(ufsktac0.spr)
+    SetMoveAnimation(0)
+    AddWeapon(Whirl3 1 0)
+    AddWeapon(Acid3 1 0)
+    AddWeapon(Powder3 1 0)
+    AddWeapon(Electric3 1 0)
+    SetHealthExplosion(30 eobpfsm0_explosion unattached)
+  }
+ AddPart {
+   SetRotationRate(10)
+   SetRotationalArc(0)
+   SetScanDelay(500)
+   SetImage(ufsktac1.spr)
+   SetMoveAnimation(0)
+   AddWeapon(Whirl4 1 0)
+   AddWeapon(Acid4 1 0)
+   AddWeapon(Powder4 1 0)
+   AddWeapon(Electric4 1 0)
+   SetHealthExplosion(75 eobpfsm0_explosion unattached)
+ }
+}
+
+;
+;ş OSIRIS : Destroyer
+;
+
+DefineUnitType(IMPDest)
+{
+  SetDescription(hunter)
+  SetMenuImage(uifurmn0.spr)
+  SetSelectSounds(gxfursc0.wav gxfursc1.wav gxfursc2.wav)
+  SetResponseSounds(gxfurrc0.wav)
+;  SetEquivalentUnit(IMPPlasmaTank)
+  SetSide(1)
+  SetCost(3600 4)
+  SetTactAI(0 2 2)
+  UseEffects(Foot)
+  SetMoveMode(Ground)
+  SetStrength(1400)
+  SetPhysics(10 10)
+  SetHitSize(15)
+  SetSeeingRange(9)
+  SetVulnerability(TankPlatingWet 100)
+  ;SetHealthExplosion(0 eodeblg3_explosion)
+  SetRequirements {
+    SetType(1012)
+    SetPrereqs(30088 10003)
+    SetMaker(11006 11007)
+    SetTechLevel(50)
+  }
+  SetRundownInfo {
+    SetAttack(0)
+    SetDefence(100)
+    SetSquishSound("gxscmdc0.wav")
+  }
+  AddPart {
+    SetRotationRate(10)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(uifurst0.spr)
+    SetMoveAnimation(0)
+    SetHealthExplosion(0 eobpfsm0_explosion unattached)
+    SetHealthExplosion(0 death_with_sparks_explosion unattached)
+  }
+ AddPart {
+   SetRotationRate(10)
+   SetRotationalArc(0)
+   SetScanDelay(500)
+   SetImage(uifurac1.spr)
+   SetMoveAnimation(0)
+   AddWeapon(FuryGun1 1 0)
+   SetHealthExplosion(75 eobpfsm0_explosion unattached)
+ }
+   SetShadowImage(uffurst0.SPR)
+  AddPart {
+    SetRotationRate(10)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(uitctac0.spr)
+    SetMoveAnimation(0)
+    AddWeapon(TachyonCannon 1 0 )
+  }
+}
+
+;
+;ş OSIRIS : Ion Blaster Drone
+;
+
+DefineUnitType(IMPIon)
+{
+  SetDescription(Psionic_Drone)
+  SetMenuImage(uirdrmn0.spr)
+  SetSelectSounds(gxrdrsc0.wav gxrdrsc1.wav gxrdrsc2.wav)
+  SetResponseSounds(gxrdrrc0.wav gxrdrrc1.wav gxrdrrc2.wav)
+;  SetEquivalentUnit(FGScout)
+  SetSide(1)
+  SetCost(3600 5)
+  SetTactAI(2 2 2)
+  UseEffects(Flying)
+  SetMoveMode(Fly)
+  SetStrength(300)
+  SetPhysics(10 16)
+  SetHitSize(12)
+  SetSeeingRange(9)
+  ChargeWeapon(650)
+  SetVulnerability(FlyingArmour 100)
+  ;SetHealthExplosion(0 eodeblg3_explosion)
+  SetRequirements {
+    SetType(12196)
+    SetPrereqs(30088 10003 10011)
+    SetMaker(11006 11007)
+    SetTechLevel(50)
+  }
+  SetShadowImage(uirdrst0.spr)
+  AddPart {
+    SetRotationRate(10)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(uirdrst0.spr)
+    SetMoveAnimation(0)
+    ;SetHealthExplosion(60 smor_explosion attached)
+    SetHealthExplosion(30 smallfired_explosion attached)
+    SetHealthExplosion(0 death_with_sparks_explosion unattached)
+    AddWeapon(IonBlasterDrone)
+  }
+}
+
+;
+;ş OSIRIS : Cyclone
+;
+
+DefineUnitType(ImpVTOL)
+{
+  SetDescription(Cyclone)
+  SetMenuImage(uicycmn0.spr)
+  SetSelectSounds()
+  SetResponseSounds(gvcycrl0.wav gvcycrl1.wav gvcycrl2.wav gvcycrl3.wav)
+  SetSelectSounds(gvcycsl0.wav gvcycsl1.wav gvcycsl2.wav)
+;  SetEquivalentUnit(FGSkyBike)
+  SetSide(1)
+  NoAutoTarget()
+  SetCost(15 5)
+  SetTactAI(1 2 2)
+  UseEffects(Flying)
+  SetMoveMode(Fly)
+  SetStrength(300)
+  SetPhysics(10 24)
+  SetHitSize(16)
+  SetSeeingRange(9)
+  SetVulnerability(FlyingArmour 100)
+  ;SetHealthExplosion(0 eodeblg3_explosion)
+  SetRequirements {
+    SetType(10320)
+    SetPrereqs(11006 11012 11003)
+    SetMaker(11006 11007)
+    SetTechLevel(70)
+  }
+  SetShadowImage(uicycst0.spr)
+  AddPart {
+    SetRotationRate(10)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(uicycst0.spr)
+    SetMoveAnimation(0)
+    SetHealthExplosion(60 smor_explosion attached)
+    SetHealthExplosion(30 smallfired_explosion attached)
+    SetHealthExplosion(0 death_with_sparks_explosion unattached)
+    AddWeapon(CycloneCannon 1 0)
+  }
+}
+
+;
+;ş OSIRIS : Death Bomber
+;
+
+DefineUnitType(IMPHades)
+{
+  SetDescription(Hades)
+  SetMenuImage(uiarbmn0.spr)
+  SetResponseSounds(gvhadsl1.wav gvhadsl2.wav gvhadrl3.wav gvhadsl4.wav)
+  SetSelectSounds(gvhadrl1.wav gvhadrl6.wav gvhadsl3.wav gvhadrl8.wav)
+  SetSide(1)
+  NoAutoTarget()
+  SetCost(2200 66)
+  SetTactAI(0 2 2)
+  UseEffects(Flying)
+  SetMoveMode(Fly)
+  SetStrength(5000)
+  SetSelfHeal(1 1)
+  SetPhysics(10 20)
+  SetHitSize(10)
+  SetSeeingRange(8)
+  SetVulnerability(FlyingArmour 100)
+  ;SetHealthExplosion(0 eodeblg3_explosion)
+  SetRequirements {
+    SetType(31018)
+    SetPrereqs(30088 10003 10011)
+    SetMaker(11006 11007)
+    SetTechLevel(70)
+  }
+  SetShadowImage(uiarbsh0.spr)
+  AddPart {
+    SetRotationRate(10)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(uiarbst0.spr)
+    SetMoveAnimation(0)
+    AddWeapon(HadesBomb 1 0)
+    SetHealthExplosion(60 smor_explosion attached)
+    SetHealthExplosion(30 smallfired_explosion attached)
+    SetHealthExplosion(0 death_with_sparks_explosion unattached)
+  }
+}
+
+;
+;ş OSIRIS : Emp Device
+;
+
+DefineUnitType(IMPEmpD)
+{
+  SetDescription(EMP)
+  SetMenuImage(uiempmn0.spr)
+  SetSelectSounds(gxempsc0.wav gxempsc1.wav gxempsc2.wav gxempsc2.wav)
+  SetResponseSounds(gxempsc0.wav gxempsc1.wav gxempsc2.wav gxempsc1.wav)
+  SetSide(1)
+  SetCost(2600 5)
+  SetTactAI(0 2 2)
+  UseEffects(Flying)
+  SetMoveMode(Fly)
+  SetStrength(150)
+  SetPhysics(100 12)
+  SetHitSize(5)
+  SetSeeingRange(9)
+  SetVulnerability(TankPlating 100)
+; SetIdleAnimation(150 300 2 2)
+  CanEMPPulse {
+    SetAnimSection (2)            ; firing frame number
+    SetSound (gxempac0.wav)       ; sound effect played
+    SetExplosion (EMPWave_explosion) ; the explosion to play
+    SetBlastDelay (15)            ; delay in frames before the blast hits
+    SetDisableTime (750)          ; time in frames the enemy is disabled for
+    SetRefireDelay (750)         ; time after recovering from an emp before susceptable to the next one
+    SetRange (4)                  ; range in tiles of the emp blast
+  }
+  ;SetHealthExplosion(0 eodeblg3_explosion)
+  SetRequirements {
+    SetType(36583)
+    SetPrereqs(30088 10003 10011)
+    SetMaker(11006 11007)
+    SetTechLevel(80)
+  }
+  SetRundownInfo {
+    SetAttack(0)
+    SetDefence(20)
+    SetSquishSound("gxscmdc0.wav")
+  }
+    SetShadowImage(Ufempst0.spr)
+  AddPart {
+    SetRotationRate(30)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(uiempst0.spr)
+    SetMoveAnimation(0)
+    SetStandingAnimation(1)
+    SetHealthExplosion(0 splatc_explosion unattached)
+  }
+}
+
+;
+;ş OSIRIS : Decimator
+;
+
+DefineUnitType(IMPDeci)
+{
+  SetDescription(Dessicator)
+  SetMenuImage(uiempmn0.spr)
+  SetSelectSounds(gxempsc0.wav gxempsc1.wav gxempsc2.wav gxempsc2.wav)
+  SetResponseSounds(gxempsc0.wav gxempsc1.wav gxempsc2.wav gxempsc1.wav)
+  SetSide(1)
+  SetCost(34000 10)
+  SetTactAI(1 2 2)
+  UseEffects(Flying)
+  SetMoveMode(Fly)
+  SetStrength(3000)
+  SetPhysics(100 14)
+  SetHitSize(5)
+  SetSeeingRange(9)
+  ChargeWeapon(3200)
+  SetVulnerability(TankPlating 80)
+; SetIdleAnimation(150 300 2 2)
+  ;SetHealthExplosion(0 eodeblg3_explosion)
+  SetRequirements {
+    SetType(26759)
+    SetPrereqs(30088 10003 10011)
+    SetMaker(11006 11007)
+    SetTechLevel(80)
+  }
+  SetRundownInfo {
+    SetAttack(0)
+    SetDefence(20)
+    SetSquishSound("gxscmdc0.wav")
+  }
+    SetShadowImage(Ufempst0.spr)
+  AddPart {
+    SetRotationRate(30)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(uiempst0.spr)
+    SetMoveAnimation(0)
+    SetStandingAnimation(1)
+    SetHealthExplosion(0 splatc_explosion unattached)
+    AddWeapon(Decimator 1 0)
+  }
+}
+
+
+;
+;ş OSIRIS : Units to be attached to buildings
+;
+
+;
+;ş OSIRIS : Anti Air Site
+;
+
+DefineUnitType(IMPAntiAirSite)
+{
+  SetDescription(Imp_Anti_Air_Site)
+  SetMenuImage(bc000000.spr)
+  SetSelectSounds()
+  SetResponseSounds()
+  SetSide(1)
+  SetCost(600 18)
+  SetMoveMode(Fixed)
+  UseEffects(Fixed)
+  SetStrength(300)
+  SetPhysics(20 0)
+  SetSeeingRange(12)
+  SetVulnerability(TankPlating 100)
+  ;SetHealthExplosion(0 eodeblg3_explosion)
+  SetRequirements {
+    SetType(5100)
+    SetPrereqs()
+    SetMaker()
+  }
+  NoEdit()
+  SetShadowImage(biaarsp0.spr)
+  AddPart {
+    SetRotationRate(10)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(biaarsp0.spr)
+    SetMoveAnimation(0)
+    AddWeapon(IMPFixedGroundToAirLaser 0 0)
+  }
+}
+
+;
+;ş OSIRIS : Guard Tower
+;
+
+DefineUnitType(IMPGuardTower)
+{
+  SetDescription(Guard_Tower)
+  SetMenuImage(bc000000.spr)
+  SetSide(1)
+  SetCost(750 22)
+  SetMoveMode(Fixed)
+  UseEffects(Fixed)
+  SetStrength(400)
+  SetPhysics(20 0)
+  SetSeeingRange(9)
+  SetVulnerability(TankPlating 100)
+  ;SetHealthExplosion(0 eodeblg3_explosion)
+  SetRequirements {
+    SetType(5101)
+    SetPrereqs()
+    SetMaker()
+  }
+  NoEdit()
+  SetShadowImage(bigdtsp0.spr)
+  AddPart {
+    SetRotationRate(10)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(bigdtsp0.spr)
+    SetMoveAnimation(0)
+    AddWeapon(GatPlasma 1 0)
+  }
+}
+
+
+;
+;ş OSIRIS : Guard Tower
+;
+
+DefineUnitType(IMPRapidTower)
+{
+  SetDescription(Guard_Tower)
+  SetMenuImage(bc000000.spr)
+  SetSide(1)
+  SetCost(750 22)
+  SetMoveMode(Fixed)
+  UseEffects(Fixed)
+  SetStrength(400)
+  SetPhysics(20 0)
+  SetSeeingRange(9)
+  SetVulnerability(TankPlating 100)
+  ;SetHealthExplosion(0 eodeblg3_explosion)
+  SetRequirements {
+    SetType(12135)
+    SetPrereqs()
+    SetMaker()
+  }
+  NoEdit()
+  SetShadowImage(bigdtsp0.spr)
+  AddPart {
+    SetRotationRate(10)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(bigdtsp0.spr)
+    SetMoveAnimation(0)
+    AddWeapon(RapidExplosion 1 0)
+  }
+}
+
+;
+;ş OSIRIS : Advanced Guard Tower
+;
+
+DefineUnitType(IMPAdvancedGuardTower)
+{
+  SetDescription(Advanced_Guard_Tower)
+  SetMenuImage(bc000000.spr)
+  SetSide(1)
+  SetCost(1500 45)
+  SetMoveMode(Fixed)
+  UseEffects(Fixed)
+  SetStrength(750)
+  SetPhysics(20 0)
+  SetSeeingRange(12)
+  SetVulnerability(TankPlating 100)
+  SetShadowImage(biagtsp0.spr)
+  ;SetHealthExplosion(0 eodeblg3_explosion)
+  SetRequirements {
+    SetType(5102)
+    SetPrereqs()
+    SetMaker()
+  }
+  NoEdit()
+  AddPart {
+    SetRotationRate(10)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(biagtsp0.spr)
+    SetMoveAnimation(0)
+    AddWeapon(NeutronAss 1 4)
+  }
+}
+
+
+;
+;ş 			CIVILIAN UNITS
+;
+
+;  here for cut and paste purposes:
+;  SetIdleAnimation(150 300 2 2)
+;  SetStandingAnimation(3)
+
+
+;
+;ş CIVILIAN : Unarmed Male
+;
+
+DefineUnitType(MaleCivilian)
+{
+  SetDescription(Male_Civilian)
+  SetMenuImage(uocvmmn0.spr)
+  SetSelectSounds(gvcivsl0.wav gvcivsl1.wav gvcivsl2.wav)
+  SetResponseSounds(gvcivrl0.wav gvcivrl1.wav gvcivrl2.wav)
+  SetSide(2)
+  SetCost(0 1)
+  UseEffects(Foot)
+  SetMoveMode(Ground)
+  SetStrength(30)
+  SetPhysics(1 10)
+  SetHitSize(5)
+  SetSeeingRange(4)
+  SetIdleAnimation(150 300 1 2)
+  SetVulnerability(ToughHumanWet 100)
+  IsHuman()
+  SetRequirements {
+    SetType(3002)
+    SetPrereqs()
+    SetMaker()
+  }
+  SetShadowImage(ucmensh0.spr)
+  SetRundownInfo {
+    SetAttack(0)
+    SetDefence(20)
+    SetSquishSound("gxscmdc0.wav")
+  }
+  AddPart {
+    SetRotationRate(30)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(uocvmst0.spr)
+    SetMoveAnimation(0)
+    SetStandingAnimation(3)
+  }
+}
+
+
+;
+;ş CIVILIAN : Rowdy Male Civilian
+;
+
+DefineUnitType(RowdyMaleCivilian)
+{
+  SetDescription(Rowdy_Male_Civilian)
+  SetMenuImage(uorcmmn0.spr)
+  SetSelectSounds()
+  SetResponseSounds()
+  SetSide(2)
+  SetCost(0 1)
+  UseEffects(Foot)
+  SetMoveMode(Ground)
+  SetStrength(66)
+  SetPhysics(1 8)
+  SetHitSize(5)
+  SetSeeingRange(4)
+  SetVulnerability(ToughHumanWet 100)
+  SetIdleAnimation(150 300 2 3)
+  IsHuman()
+  SetRequirements {
+    SetType(3004)
+    SetPrereqs()
+    SetMaker()
+  }
+  SetShadowImage(ucmensh0.spr)
+  SetRundownInfo {
+    SetAttack(0)
+    SetDefence(20)
+    SetSquishSound("gxscmdc0.wav")
+  }
+  AddPart {
+    SetRotationRate(30)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(uorcmst0.spr)
+    SetMoveAnimation(0)
+    AddWeapon(CivilianPistol 1 0)
+    SetStandingAnimation(4)
+  }
+}
+
+
+;
+;ş CIVILIAN: Spy
+
+DefineUnitType(CivSpy)
+{
+  SetDescription(Civilian_Spy)
+  SetMenuImage(uocspmn0.spr)
+  SetSelectSounds(gvfinsl0.wav gvfinsl1.wav gvfinsl2.wav)
+  SetResponseSounds(gvfinrl0.wav gvfinrl1.wav gvfinrl2.wav)
+;  SetEquivalentUnit(IMPSpy)
+  SetSide(2)
+  ;NoAutoTarget()
+  SetCost(1000 30)
+  UseEffects(Foot)
+  SetMoveMode(Ground)
+  SetStrength(66)
+  SetPhysics(1 12)
+  SetHitSize(5)
+  SetSeeingRange(9)
+  SetVulnerability(ToughHumanWet 100)
+  IsHuman()
+  CanBeMorphedInto()
+  ;SetIdleAnimation(150 300 1 1)
+  ;CanMorphIntoUnit(electric_blue_explosion 10)
+  ;CanSpy(1000 10000 500)
+  ;SetHealthExplosion(0 eodeblg3_explosion)
+  SetRequirements {
+    SetType(3010)
+    SetPrereqs()
+    SetMaker()
+  }
+  SetRundownInfo {
+    SetAttack(0)
+    SetDefence(20)
+    SetSquishSound("gxscmdc0.wav")
+  }
+  SetShadowImage(ucmensh0.spr)
+    AddPart {
+    SetRotationRate(30)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(uocspst0.spr)
+    SetMoveAnimation(0)
+  }
+}
+
+
+;
+;ş CIVILIAN : Unarmed Male Prisoner
+
+DefineUnitType(Prisoner)
+{
+  SetDescription(Prisoner)
+  SetMenuImage(uocvmmn0.spr)
+  SetSelectSounds(gvcivsl0.wav gvcivsl1.wav gvcivsl2.wav)
+  SetResponseSounds(gvcivrl0.wav gvcivrl1.wav gvcivrl2.wav)
+  SetSide(2)
+  SetCost(0 1)
+  UseEffects(Foot)
+  SetMoveMode(Ground)
+  SetStrength(30)
+  SetPhysics(1 10)
+  SetHitSize(5)
+  SetSeeingRange(4)
+  SetIdleAnimation(150 300 1 2)
+  SetVulnerability(ToughHumanWet 100)
+  IsHuman()
+  SetRequirements {
+    SetType(3018)
+    SetPrereqs()
+    SetMaker()
+  }
+  SetShadowImage(ucmensh0.spr)
+  SetRundownInfo {
+    SetAttack(0)
+    SetDefence(20)
+    SetSquishSound("gxscmdc0.wav")
+  }
+  AddPart {
+    SetRotationRate(30)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(uocvmst0.spr)
+    SetMoveAnimation(0)
+    SetStandingAnimation(3)
+  }
+}
+
+
+;
+;ş CIVILIAN: Wheeled Transporter
+
+DefineUnitType(CivWheelTransporter)
+{
+  SetDescription(Civilian_Convoy)
+  SetMenuImage(uowtrmn0.spr)
+  SetSelectSounds()
+  SetSelectSounds(gvfg2sl0.wav gvfg2sl1.wav gvfg2sl2.wav gvfg2sl3.wav)
+  SetResponseSounds(gvfg2rl0.wav gvfg2rl1.wav gvfg2rl2.wav gvfg2rl4.wav)
+  SetSide(2)
+  SetCost(450 14)
+  UseEffects(Wheel)
+  SetMoveMode(Ground)
+  SetStrength(150)
+  SetPhysics(10 6)
+  SetHitSize(18)
+  SetSeeingRange(9)
+  SetVulnerability(TankPlatingWet 100)
+  SetCarry(5 4)
+  SetRequirements {
+    SetType(3019)
+    SetPrereqs()
+    SetMaker()
+  }
+  SetRundownInfo {
+    SetAttack(0)
+    SetDefence(100)
+    SetSquishSound("gxscmdc0.wav")
+  }
+  SetShadowImage(ufratst0.spr)
+  AddPart {
+    SetRotationRate(12)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(uowtrst0.spr)
+    SetMoveAnimation(0)
+    SetHealthExplosion(0 death_with_sparks_explosion unattached)
+  }
+}
+
+
+;
+;ş CIVILIAN: Jeb Radec 
+;
+
+DefineUnitType(JebRadec)
+{
+  SetDescription(Jeb_Radec)
+  SetMenuImage(uorcmmn0.spr)
+  SetSelectSounds(GVMTRRL0.wav GVMTRRL1.wav)
+  SetResponseSounds(GVMTRRL2.wav GVMTRRL3.wav GVMTRRL4.wav)
+  SetSide(2)
+  SetCost(2000 21)
+  UseEffects(Foot)
+  SetMoveMode(Ground)
+  SetStrength(500)
+  SetPhysics(1 12)
+  SetHitSize(5)
+  SetSeeingRange(12)
+  SetVulnerability(ToughHumanWet 100)
+  IsHuman()
+  CanBeMorphedInto()
+  SetRequirements {
+    SetType(3116)
+    SetPrereqs()
+    SetMaker()
+
+  }
+  SetRundownInfo {
+    SetAttack(0)
+    SetDefence(20)
+    SetSquishSound("gxscmdc0.wav")
+  }
+  SetShadowImage(ucmensh0.spr)
+  AddPart {
+    SetRotationRate(30)
+    SetRotationalArc(180)
+    SetScanDelay(1000)
+    SetImage(uorcmst0.spr)
+    SetMoveAnimation(0)
+    AddWeapon(Radec 1 0)
+  }
+}
+
+
+;
+;ş CIVILIAN: Desiccator transport
+
+DefineUnitType(CIVHoverTransporter)
+{
+  SetDescription(Desiccator_Transport)
+  SetMenuImage(uohtrmn0.spr)
+  SetSelectSounds()
+  SetSelectSounds(gvig1sl0.wav gvig1sl1.wav gvig1sl2.wav gvig1sl3.wav)
+  SetResponseSounds(gvig1rl0.wav gvig1rl1.wav gvig1rl2.wav gvig1rl6.wav)
+  SetSide(2)
+  SetCost(600 18)
+  UseEffects(Hover)
+  SetMoveMode(Hover)
+  SetStrength(100)
+  SetPhysics(10 10)
+  SetHitSize(10)
+  SetSeeingRange(9)
+  SetVulnerability(PowerHuman 100)
+  ;SetHealthExplosion(0 eodeblg3_explosion)
+  SetRequirements {
+    SetType(3012)
+    SetPrereqs()
+    SetMaker()
+  }
+  SetRundownInfo {
+    SetAttack(0)
+    SetDefence(100)
+    SetSquishSound("gxscmdc0.wav")
+  }
+  ;SetShadowImage(uiittst0.spr)
+  AddPart {
+    SetRotationRate(10)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(uohtrst0.spr)
+    SetMoveAnimation(0)
+    SetHealthExplosion(0 death_with_sparks_explosion unattached)
+  }
+}
+
+
+;
+;ş CIVILIAN : Colonel Martel
+
+DefineUnitType(ColonelMartel)
+{
+  SetDescription(Colonel_Martel)
+  SetMenuImage(uocvmmn0.spr)
+  SetSelectSounds(gvcivsl0.wav gvcivsl1.wav gvcivsl2.wav)
+  SetResponseSounds(gvcivrl0.wav gvcivrl1.wav gvcivrl2.wav)
+  SetSide(2)
+  SetCost(0 1)
+  UseEffects(Foot)
+  SetMoveMode(Ground)
+  SetStrength(100)
+  SetPhysics(1 10)
+  SetHitSize(5)
+  SetSeeingRange(4)
+  SetIdleAnimation(150 300 1 2)
+  SetVulnerability(ToughHumanWet 100)
+  IsHuman()
+  SetRequirements {
+    SetType(3120)
+    SetPrereqs()
+    SetMaker()
+  }
+  SetShadowImage(ucmensh0.spr)
+  SetRundownInfo {
+    SetAttack(0)
+    SetDefence(20)
+    SetSquishSound("gxscmdc0.wav")
+  }
+  AddPart {
+    SetRotationRate(30)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(uocvmst0.spr)
+    SetMoveAnimation(0)
+    SetStandingAnimation(3)
+  }
+}
+
+
+;ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿
+;³ UNITED FORCES & OSIRIS MISSION CRITICAL UNITS ³
+;ÀÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ
+
+
+;
+;ş UNITED FORCES & OSIRIS : Construction Rig - needed to make some of the buildings build
+;
+
+DefineUnitType(FGXConstructionCrew)
+{
+  SetDescription(Construction_Rig)
+  SetMenuImage(ucfcnmn0.spr)
+  SetSelectSounds(gvfg1sl0.wav gvfg1sl1.wav gvfg1sl2.wav)
+  SetResponseSounds(gvfg1rl0.wav gvfg1rl1.wav gvfg1rl2.wav)
+  SetDefaultUnit(3)
+  SetEquivalentUnit(IMPConstructionCrew)
+  SetSide(4)
+  SetCost(300 9)
+  UseEffects(Foot)
+  SetMoveMode(Ground)
+  SetStrength(100)
+  SetPhysics(1 6)
+  SetHitSize(5)
+  SetSeeingRange(9)
+  SetVulnerability(TankPlatingWet 100)
+  SetShadowImage(ucfcnsh0.spr)
+ ;SetHealthExplosion(0 eodeblg3_explosion attached)
+  SetRequirements {
+    SetType(21011)
+    SetPrereqs(20001)
+    SetMaker(20001 20002 20003)
+    SetEquivalence(1)
+    SetTechLevel(40)
+  }
+  SetRundownInfo {
+    SetAttack(0)
+    SetDefence(100)
+    SetSquishSound("gxscmdc0.wav")
+  }
+  AddPart {
+    SetRotationRate(30)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(ucfcnst0.spr)
+    SetMoveAnimation(0)
+    SetStandingAnimation(1)
+    SetHealthExplosion(0 splatd_explosion unattached)
+  }
+}
+
+;Made by Firelion
+;ş UNITED FORCES & OSIRIS : Heavy Napalm Launcher - Used by Osiris in this mission  
+;Modified by Powa
+
+DefineUnitType(Blazer)
+{
+  SetDescription(Blazer)
+  SetMenuImage(uiiarmn0.spr)
+  SetSelectSounds(gvig1sl0.wav gvig1sl1.wav gvig1sl2.wav gvig1sl3.wav)
+  SetResponseSounds(gvig1rl0.wav gvig1rl1.wav gvig1rl2.wav gvig1rl3.wav)
+;  SetEquivalentUnit(FGSPA)
+  SetSide(4)
+  SetCost(2600 40)
+  UseEffects(Hover)
+  SetMoveMode(Hover)
+  SetStrength(133)
+  SetPhysics(10 6)
+  SetHitSize(15)
+  SetSeeingRange(9)
+  ChargeWeapon(750)
+  SetVulnerability(TankPlating 100)
+  SetSelfHeal(30 1400)
+  ;SetHealthExplosion(0 eodeblg3_explosion)
+  SetRequirements {
+    SetType(12155)
+    SetPrereqs(11007)
+    SetMaker(11006 11007)
+    SetTechLevel(50)
+  }
+  SetRundownInfo {
+    SetAttack(0)
+    SetDefence(100)
+    SetSquishSound("gxscmdc0.wav")
+  }
+  SetShadowImage(uiiarst0.spr)
+  AddPart {
+    SetRotationRate(10)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(uiiarst0.spr)
+    SetMoveAnimation(0)
+    SetHealthExplosion(60 smor_explosion attached)
+    SetHealthExplosion(30 smallfired_explosion attached)
+    SetHealthExplosion(0 eobpfsm4_explosion unattached)
+    AddWeapon(Napalm 1 0)
+  }
+}
+
+;
+;ş UNITED FORCES & OSIRIS : Infiltrator - Not needed in this mission I don't think
+;
+
+DefineUnitType(FGXSpy)
+{
+  SetDescription(Infiltrator)
+  SetMenuImage(ucinfmn0.spr)
+  SetSelectSounds(gvfinsl0.wav gvfinsl1.wav gvfinsl2.wav)
+  SetResponseSounds(gvfinrl0.wav gvfinrl1.wav gvfinrl2.wav)
+;  SetEquivalentUnit(IMPSpy)
+  SetSide(4)
+  NoAutoTarget()
+  SetCost(1000 30)
+  UseEffects(Foot)
+  SetMoveMode(Ground)
+  SetStrength(66)
+  SetPhysics(1 12)
+  SetHitSize(5)
+  SetSeeingRange(9)
+  SetVulnerability(ToughHumanWet 100)
+  IsHuman()
+  CanBeMorphedInto()
+  SetIdleAnimation(150 300 1 1)
+  CanMorphIntoUnit(electric_blue_explosion 10)
+  CanSpy(300 1200 500)
+  ;SetHealthExplosion(0 eodeblg3_explosion)
+  SetRequirements {
+    SetType(21004)
+    SetPrereqs(20005)
+    SetMaker(20004 20005)
+    SetEquivalence(4)
+    SetTechLevel(90)
+  }
+  SetRundownInfo {
+    SetAttack(0)
+    SetDefence(20)
+    SetSquishSound("gxscmdc0.wav")
+  }
+  SetShadowImage(ucmensh0.spr)
+    AddPart {
+    SetRotationRate(30)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(ucinfst0.spr)
+    SetMoveAnimation(0)
+    SetHealthExplosion(0 splata_explosion unattached)
+  }
+}
+
+;
+;ş UNITED FORCES & OSIRIS : Marsh Terraformer - Not needed in A.N.T - would make the mission too easy :P
+;
+
+DefineUnitType(FGXTerraformMarsh)
+{
+  SetDescription(TerraformMarsh)
+  SetMenuImage(uitermn1.spr)
+  SetSelectSounds(gxtersc0.wav gxtersc0.wav gxtersc0.wav gxtersc0.wav)
+  SetResponseSounds(gxterrc1.wav gxterrc1.wav gxterrc1.wav gxterrc1.wav)
+  SetSide(4)
+  SetCost(600 18)
+  UseEffects(Foot)
+  SetMoveMode(Ground)
+  SetStrength(100)
+  SetPhysics(100 8)
+  SetHitSize(5)
+  SetSeeingRange(9)
+  SetVulnerability(TankPlatingWet 100)
+  SetShadowImage(uitersh0.spr)
+; SetHealthExplosion(0 eodeblg3_explosion attached)
+  SetRequirements {
+    SetType(21901)
+    SetPrereqs(20002)
+    SetMaker(20006 20007)
+ ;   SetEquivalence(1)
+    SetTechLevel(50)
+  }
+  SetRundownInfo {
+    SetAttack(0)
+    SetDefence(100)
+    SetSquishSound("gxscmdc0.wav")
+  }
+  AddPart {
+    SetRotationRate(30)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(uiterst1.spr)
+    SetMoveAnimation(0)
+ ;  SetStandingAnimation(1)
+    SetHealthExplosion(0 splatd_explosion unattached)
+  }
+  CanTerraform {
+    SetAnimSection (1)            ; firing frame number
+    SetSound (gvfg1sl0.wav)       ; sound effect played
+    SetExplosion (death_with_sparks_explosion) ; the explosion to play
+    SetTile (6)                   ; tilenumber to terraform to
+    SetRadius (5)                 ; radius in tiles of the terraform.
+  }
+}
+
+;
+;ş UNITED FORCES & OSIRIS : Contaminator - Why would you want this? You need your water in this mission :P
+;
+
+DefineUnitType(FGXContaminator)
+{
+  SetDescription(FG_Contaminator)
+  SetMenuImage(ucwcomn0.spr)
+  SetSelectSounds(gvfg2sl0.wav gvfg2sl1.wav gvfg2sl2.wav gvfg2sl3.wav)
+  SetResponseSounds(gvfg2rl0.wav gvfg2rl1.wav gvfg2rl2.wav gvfg2rl4.wav)
+;  SetEquivalentUnit(FGShockWave)
+  SetSide(4)
+  SetCost(10000 150)
+  UseEffects(Track)
+  SetMoveMode(Ground)
+  SetStrength(166)
+  SetPhysics(10 4)
+  SetHitSize(8)
+  SetSeeingRange(9)
+  NoAutoTarget()
+  SetVulnerability(TankPlatingWet 100)
+  ;SetHealthExplosion(0 eodeblg3_explosion)
+  SetRequirements {
+    SetType(21030)
+    SetPrereqs(20007 20003)
+    SetMaker(20006 20007)
+    SetTechLevel(90)
+  }
+  SetRundownInfo {
+    SetAttack(0)
+    SetDefence(100)
+    SetSquishSound("gxscmdc0.wav")
+  }
+  SetShadowImage(ucwcost0.spr)
+  AddPart {
+    SetRotationRate(5)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(ucwcost0.spr)
+    SetMoveAnimation(0)
+    SetHealthExplosion(60 smor_explosion attached)
+    SetHealthExplosion(30 smallfired_explosion attached)
+    SetHealthExplosion(0 death_with_sparks_explosion unattached)
+    AddWeapon(Contaminator 1 0)
+  }
+}
+
+;
+;ş UNITED FORCES & OSIRIS : Units to be attached to buildings
+;
+
+;
+;ş UNITED FORCES & OSIRIS : Guard Tower
+;
+
+DefineUnitType(FGXGuardTower)
+{
+  SetDescription(GuardTower)
+  SetMenuImage(bc000000.spr)
+  SetSide(4)
+  SetCost(500 15)
+  SetMoveMode(Fixed)
+  UseEffects(Fixed)
+  SetStrength(300)
+  SetPhysics(20 0)
+  SetSeeingRange(9)
+  SetVulnerability(TankPlating 100)
+  ;SetHealthExplosion(0 eodeblg3_explosion)
+  NoEdit()
+  SetRequirements {
+    SetType(14101)
+    SetPrereqs()
+    SetMaker()
+  }
+  SetShadowImage(bfgdtsp0.spr)
+  AddPart {
+    SetRotationRate(10)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(bfgdtsp0.spr)
+    SetMoveAnimation(0)
+    AddWeapon(GatLaser 1 0)
+  }
+}
+
+;
+;ş UNITED FORCES & OSIRIS : Advanced Guard Tower
+;
+
+DefineUnitType(FGXAdvancedGuardTower)
+{
+  SetDescription(AdvancedGuardTower)
+  SetMenuImage(bc000000.spr)
+  SetSide(4)
+  SetCost(1000 30)
+  SetMoveMode(Fixed)
+  UseEffects(Fixed)
+  SetStrength(550)
+  SetPhysics(20 0)
+  SetSeeingRange(12)
+  SetVulnerability(TankPlating 100)
+  ;SetHealthExplosion(0 eodeblg3_explosion)
+  NoEdit()
+  SetRequirements {
+    SetType(14102)
+    SetPrereqs()
+    SetMaker()
+  }
+  AddPart {
+    SetRotationRate(10)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(bfagtsp0.spr)
+    SetMoveAnimation(0)
+    AddWeapon(FixedLaserPlat 1 0)
+  }
+}
+
+;
+;ş UNITED FORCES & OSIRIS : Base Mover
+;
+
+DefineUnitType(FGXBaseMover)
+{
+  SetDescription(Base_Mover)
+  SetMenuImage(ufbammn0.spr)
+  SetSelectSounds()
+  SetSelectSounds(gvfg2sl0.wav gvfg2sl1.wav gvfg2sl2.wav gvfg2sl3.wav)
+  SetResponseSounds(gvfg2rl0.wav gvfg2rl1.wav gvfg2rl2.wav gvfg2rl4.wav)
+  SetSide(4)
+  SetCost(5 5)
+  UseEffects(Track)
+  SetMoveMode(Ground)
+  SetStrength(500)
+  SetPhysics(100 6)
+  SetHitSize(15)
+  SetSeeingRange(9)
+  SetVulnerability(TankPlatingWet 100)
+  SetRequirements {
+    SetType(21025)
+    SetPrereqs()
+    SetMaker()
+  }
+  SetRundownInfo {
+    SetAttack(0)
+    SetDefence(100)
+    SetSquishSound("gxscmdc0.wav")
+  }
+  SetShadowImage(ufbamst0.spr)
+  AddPart {
+    SetRotationRate(5)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(ufbamst0.spr)
+    SetMoveAnimation(0)
+    SetHealthExplosion(60 smor_explosion attached)
+    SetHealthExplosion(30 smallfired_explosion attached)
+    SetHealthExplosion(0 death_with_sparks_explosion unattached)
+  }
+}
+
+;
+;ş UNITED FORCES & OSIRIS : Karoch
+;
+
+DefineUnitType(Karoch)
+{
+  SetDescription(Karoch)
+  SetMenuImage(uocspmn0.spr;)
+  SetSelectSounds(gvmedsl0.wav gvmedsl1.wav gvmedsl2.wav gvmedsl3.wav)
+  SetResponseSounds(gvmedrl0.wav gvmedrl1.wav gvmedrl2.wav)
+  SetSide(4)
+  SetCost(500 15)
+  UseEffects(Foot)
+  SetMoveMode(Ground)
+  SetStrength(250)
+  SetPhysics(1 8)
+  SetHitSize(5)
+  SetSeeingRange(8)
+  SetVulnerability(ToughHumanWet 100)
+  IsHuman()
+  CanBeMorphedInto()
+  ;SetIdleAnimation(150 300 2 2)
+  SetRequirements {
+    SetType(3117)
+    SetPrereqs()
+    SetMaker()
+  }
+  SetRundownInfo {
+    SetAttack(0)
+    SetDefence(20)
+    SetSquishSound("gxscmdc0.wav")
+  }
+  SetShadowImage(ucmensh0.spr)
+  AddPart {
+    SetRotationRate(30)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(uocspst0.spr)
+    SetMoveAnimation(0)
+  }
+}
+
+;
+;ş UNITED FORCES & OSIRIS : Construction Rig - needed to make some of the shad buildings
+;
+
+DefineUnitType(SHConstructionCrew)
+{
+  SetDescription(Construction_Rig)
+  SetMenuImage(ucfcnmn0.spr)
+  SetSelectSounds(gvicnsl0.wav gvicnsl1.wav gvicnsl2.wav)
+  SetResponseSounds(gvicnrl0.wav gvicnrl1.wav gvicnrl2.wav)
+  SetEquivalentUnit(FGXConstructionCrew)
+  SetSide(4)
+  SetCost(300 9)
+  UseEffects(Foot)
+  SetMoveMode(Ground)
+  SetStrength(100)
+  SetPhysics(1 6)
+  SetHitSize(5)
+  SetSeeingRange(9)
+  SetVulnerability(TankPlatingWet 100)
+ ;SetHealthExplosion(0 eodeblg3_explosion)
+ SetRequirements {
+    SetType(31005)
+    SetPrereqs(30001)
+    SetMaker(30001 30002 30003)
+    SetEquivalence(1)
+    SetTechLevel(40)
+  }
+  SetRundownInfo {
+    SetAttack(0)
+    SetDefence(100)
+    SetSquishSound("gxscmdc0.wav")
+  }
+  SetShadowImage(ucfcnsh0.spr)
+  AddPart {
+    SetRotationRate(30)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(ucfcnst0.spr)
+    SetMoveAnimation(0)
+    SetStandingAnimation(1)
+    SetHealthExplosion(0 splatd_explosion unattached)
+  }
+}
+
+;
+;ş UNITED FORCES & OSIRIS : SCARAB Shield - Here in case I need it again
+;
+
+DefineUnitType(XFGShieldedSPA)
+{
+  SetDescription(S_C_A_R_A_B_Shield)
+  SetMenuImage(uiiarmn0.spr)
+  SetSelectSounds(gvig1sl0.wav gvig1sl1.wav gvig1sl2.wav gvig1sl3.wav)
+  SetResponseSounds(gvig1rl0.wav gvig1rl1.wav gvig1rl2.wav gvig1rl6.wav)
+  SetSide(4)
+  SetCost(800 24)
+  UseEffects(Fixed)
+  SetMoveMode(Ground)
+  SetStrength(133)
+  SetPhysics(10 12)
+  SetHitSize(15)
+  NoEdit()
+  SetSeeingRange(6)
+  SetVulnerability(TankPlating 10)
+  ;SetHealthExplosion(0 eodeblg3_explosion)
+  SetRequirements {
+    SetType(51258)
+    SetPrereqs()
+    SetMaker()
+  }
+  SetShadowImage(uiiarac0.spr)
+  AddPart {
+    SetRotationRate(10)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(uiiarac0.spr)
+    SetMoveAnimation(0)
+    SetHealthExplosion(60 smor_explosion attached)
+    SetHealthExplosion(30 smallfired_explosion attached)
+    SetHealthExplosion(0 death_with_sparks_explosion unattached)
+  }
+}
+
+
+;ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ
+;³ UNITED FORCES & OSIRIS Building addons ³
+;ÀÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ
+
+;
+;ş COMMON: Camera Tower
+;
+
+DefineUnitType(CameraTower)
+{
+  SetDescription(Camera_Tower)
+  SetMenuImage(bc000000.spr)
+  SetSide(-1)
+  SetCost(750 22)
+  SetMoveMode(Fixed)
+  UseEffects(Fixed)
+  SetStrength(400)
+  SetPhysics(20 0)
+  SetSeeingRange(0)
+  SetVulnerability(TankPlating 100)
+  ;SetHealthExplosion(0 eodeblg3_explosion)
+  SetRequirements {
+    SetType(3006)
+    SetPrereqs()
+    SetMaker()
+  }
+;  SetShadowImage(bigdtsp0.spr)
+  AddPart {
+    SetRotationRate(10)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(bccamsp0.spr)
+    SetMoveAnimation(0)
+;    AddWeapon(NoWeapon 1 0)
+  }
+}
+
+;
+;ş UNITED FORCES & OSIRIS : Anti Air Site
+;
+
+DefineUnitType(SHAntiAirSite)
+{
+  SetDescription(Imp_Anti_Air_Site)
+  SetMenuImage(bc000000.spr)
+  SetSelectSounds()
+  SetResponseSounds()
+  SetSide(4)
+  SetCost(600 18)
+  SetMoveMode(Fixed)
+  UseEffects(Fixed)
+  SetStrength(300)
+  SetPhysics(20 0)
+  SetSeeingRange(12)
+  SetVulnerability(TankPlating 100)
+  ;SetHealthExplosion(0 eodeblg3_explosion)
+  SetRequirements {
+    SetType(105100)
+    SetPrereqs()
+    SetMaker()
+  }
+  NoEdit()
+  SetShadowImage(biaarsp0.spr)
+  AddPart {
+    SetRotationRate(10)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(biaarsp0.spr)
+    SetMoveAnimation(0)
+    AddWeapon(IMPFixedGroundToAirLaser 0 0)
+  }
+}
+
+;
+;ş UNITED FORCES & OSIRIS : Guard Tower
+;
+
+DefineUnitType(SHGuardTower)
+{
+  SetDescription(Guard_Tower)
+  SetMenuImage(bc000000.spr)
+  SetSide(4)
+  SetCost(750 22)
+  SetMoveMode(Fixed)
+  UseEffects(Fixed)
+  SetStrength(400)
+  SetPhysics(20 0)
+  SetSeeingRange(9)
+  SetVulnerability(TankPlating 100)
+  ;SetHealthExplosion(0 eodeblg3_explosion)
+  SetRequirements {
+    SetType(10101)
+    SetPrereqs()
+    SetMaker()
+  }
+  NoEdit()
+  SetShadowImage(bigdtsp0.spr)
+  AddPart {
+    SetRotationRate(10)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(bigdtsp0.spr)
+    SetMoveAnimation(0)
+    AddWeapon(GatPlasma 1 0)
+  }
+}
+
+;
+;ş UNITED FORCES & OSIRIS : Advanced Guard Tower
+;
+
+DefineUnitType(SHAdvancedGuardTower)
+{
+  SetDescription(Advanced_Guard_Tower)
+  SetMenuImage(bc000000.spr)
+  SetSide(4)
+  SetCost(1500 45)
+  SetMoveMode(Fixed)
+  UseEffects(Fixed)
+  SetStrength(750)
+  SetPhysics(20 0)
+  SetSeeingRange(12)
+  SetVulnerability(TankPlating 100)
+  SetShadowImage(biagtsp0.spr)
+  ;SetHealthExplosion(0 eodeblg3_explosion)
+  SetRequirements {
+    SetType(10889)
+    SetPrereqs()
+    SetMaker()
+  }
+  NoEdit()
+  AddPart {
+    SetRotationRate(10)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(biagtsp0.spr)
+    SetMoveAnimation(0)
+    AddWeapon(NeutronAss 1 4)
+  }
+}
+
+;
+;ş UNITED FORCES & OSIRIS : Temporal Rift Creator
+;
+
+DefineUnitType(SHriftCreator)
+{
+  SetDescription(Rift_Creator)
+  SetMenuImage(bitrcmn0.spr)
+  SetSide(4)
+  SetCost(750 22)
+  SetMoveMode(Fixed)
+  UseEffects(Fixed)
+  SetStrength(400)
+  SetPhysics(20 0)
+  SetSeeingRange(8)
+  NoAutoTarget()
+  ChargeWeapon(5000)
+  SetVulnerability(TankPlating 100)
+  ;SetHealthExplosion(0 eodeblg3_explosion)
+  SetRequirements {
+    SetType(111103) ;this could be a problem
+    SetPrereqs()
+    SetMaker()
+  }
+  SetShadowImage(bitrcsp0.spr)
+  NoEdit()
+  AddPart {
+    SetRotationRate(10)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(bitrcsp0.spr)
+    SetMoveAnimation(0)
+    AddWeapon(TemporalRift 0 0)
+  }
+}
+
+;ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ
+;³ UNITED FORCES & OSIRIS - Special Building addons ³
+;ÀÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ
+
+;
+;ş UNITED FORCES : Guard Tower
+;
+
+DefineUnitType(PowerTurret)
+{
+  SetDescription(GuardTower)
+  SetMenuImage(bc000000.spr)
+  SetSide(0)
+  SetCost(3500 23)
+  SetMoveMode(Fixed)
+  UseEffects(Fixed)
+  SetStrength(300)
+  SetPhysics(20 0)
+  SetSeeingRange(9)
+  SetVulnerability(TankPlating 100)
+  ;SetHealthExplosion(0 eodeblg3_explosion)
+  NoEdit()
+  SetRequirements {
+    SetType(15415)
+    SetPrereqs()
+    SetMaker()
+  }
+  SetShadowImage(bfgdtsp0.spr)
+  AddPart {
+    SetRotationRate(10)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(bfgdtsp0.spr)
+    SetMoveAnimation(0)
+    AddWeapon(LaserGun 1 0)
+  }
+}
+
+;
+;ş UNITED FORCES : Advanced Guard Tower
+;
+
+DefineUnitType(MissileTurret)
+{
+  SetDescription(AdvancedGuardTower)
+  SetMenuImage(bc000000.spr)
+  SetSide(3)
+  SetCost(1000 30)
+  SetMoveMode(Fixed)
+  UseEffects(Fixed)
+  SetStrength(550)
+  SetPhysics(20 0)
+  SetSeeingRange(14)
+  SetVulnerability(TankPlating 100)
+  ;SetHealthExplosion(0 eodeblg3_explosion)
+  NoEdit()
+  SetRequirements {
+    SetType(15154)
+    SetPrereqs()
+    SetMaker()
+  }
+  AddPart {
+    SetRotationRate(10)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(bfagtsp0.spr)
+    SetMoveAnimation(0)
+    AddWeapon(Electric3 1 0)
+    AddWeapon(Whirl3 1 0)
+    AddWeapon(Powder3 1 0)
+    AddWeapon(Acid3 1 0)
+  }
+}
+
+;
+;ş OSIRIS : Advanced Guard Tower
+;
+
+DefineUnitType(PsionicUnit)
+{
+  SetDescription(PsionicBlaster)
+  SetMenuImage(bc000000.spr)
+  SetSide(1)
+  SetCost(3700 60)
+  SetMoveMode(Fixed)
+  UseEffects(Fixed)
+  SetStrength(750)
+  SetPhysics(20 0)
+  SetSeeingRange(12)
+  ChargeWeapon(30)
+  SetVulnerability(TankPlating 100)
+  SetShadowImage(biagtsp0.spr)
+  ;SetHealthExplosion(0 eodeblg3_explosion)
+  SetRequirements {
+    SetType(15532)
+    SetPrereqs()
+    SetMaker()
+  }
+  NoEdit()
+  AddPart {
+    SetRotationRate(10)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(biagtsp0.spr)
+    SetMoveAnimation(0)
+    AddWeapon(PsionicBlast2 1 4)
+  }
+}
+
+;
+;ş UNITED FORCES : Nuclear Silo Addon
+;
+
+DefineUnitType(NukeSilo1)
+{
+  SetDescription(Nuke_Silo)
+  SetMenuImage(bc000000.spr)
+  SetSelectSounds()
+  SetResponseSounds()
+  SetSide(0)
+  SetCost(600 18)
+  SetMoveMode(Fixed)
+  UseEffects(Fixed)
+  SetStrength(300)
+  SetPhysics(20 0)
+  SetSeeingRange(15)
+  ChargeWeapon(3500)
+  SetVulnerability(TankPlating 100)
+  SetRequirements {
+    SetType(15488)
+    SetPrereqs()
+    SetMaker()
+  }
+  NoEdit()
+  SetShadowImage(bfaarsp0.spr)
+  ;SetHealthExplosion(0 eodeblg3_explosion)
+  AddPart {
+    SetRotationRate(10)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(bfaarsp0.spr)
+    SetMoveAnimation(0)
+    AddWeapon(Nuke 1 0)
+  }
+}

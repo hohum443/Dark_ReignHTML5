@@ -1,0 +1,21 @@
+DefineEndCondTree( 0 )
+{
+  ; State 1 - fgx wins if all three Imp/Sh halls are destroyed or kill all 
+  DefineCondState()
+  {
+    DefineCondition( 0 0 0 0 FileName  )
+    {
+      CritDestroyBuilding()
+      {
+        59 
+        60 
+        61 
+        ;; Building_ID
+      }
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ;; State
+}

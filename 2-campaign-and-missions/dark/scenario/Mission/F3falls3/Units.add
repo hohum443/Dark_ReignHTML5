@@ -1,0 +1,153 @@
+
+
+
+;ออออออออออออออออออออออออออออออออออออออออออออออออ
+;START OF FOOOOS ADDITIONS FOR THE MISSION
+;
+;
+;
+;
+;
+;þ FREEDOM GUARD: SPA
+
+
+DefineUnitType(FGSPA)
+{
+  SetDescription(Hellstorm_Artillery)
+  SetMenuImage(uffarmn0.spr)
+  SetSelectSounds(gvfarsl0.wav gvfarsl1.wav gvfarsl2.wav gvfarsl3.wav)
+  SetResponseSounds(gvfarrl0.wav gvfarrl1.wav gvfarrl2.wav gvfarrl3.wav)
+;  SetEquivalentUnit(IMPSPA)
+  SetSide(0)
+  SetCost(1100 33)
+  UseEffects(Track)
+  SetMoveMode(Ground)
+  SetStrength(133)
+  SetPhysics(10 8)
+  SetHitSize(15)
+  SetSeeingRange(9)
+  SetVulnerability(TankPlatingWet 100)
+  ;SetHealthExplosion(0 eodeblg3_explosion)
+  SetRequirements {
+    SetType(19)
+    SetPrereqs(10007)
+    SetMaker()
+    SetTechLevel(50)
+  }
+  SetRundownInfo {
+    SetAttack(0)
+    SetDefence(100)
+    SetSquishSound("gxscmdc0.wav")
+  }
+  SetShadowImage(uffarst0.spr)
+  AddPart {
+    SetRotationRate(10)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(uffarst0.spr)
+    SetMoveAnimation(0)
+    SetHealthExplosion(60 smor_explosion attached)
+    SetHealthExplosion(30 smallfired_explosion attached)
+    SetHealthExplosion(0 death_with_sparks_explosion unattached)
+    AddWeapon(ArtilleryShell 1 0)
+  }
+}
+
+;ออออออออออออออออออออออออออออออออออออออออออออออออ
+;þ FREEDOM GUARD: Shock Wave
+
+DefineUnitType(FGShockWave)
+{
+  SetDescription(Shock_Wave)
+  SetMenuImage(ufswvmn0.spr)
+  SetSelectSounds(gvswvsl1.wav gvswvsl1.wav gvswvsl2.wav gvswvsl3.wav)
+  SetResponseSounds(gvswvrl0.wav gvswvrl1.wav gvswvrl3.wav gvswvrl4.wav)
+;  ;SetEquivalentUnit(IMPRiftProjector)
+  SetSide(0)
+  SetCost(4000 120)
+  UseEffects(Wheel)
+  SetMoveMode(Ground)
+  SetStrength(166)
+  SetPhysics(100 8)
+  SetHitSize(10)
+  SetSeeingRange(9)
+  SetVulnerability(TankPlatingWet 100)
+  NoAutoTarget()
+  ;SetHealthExplosion(0 eodeblg3_explosion)
+  SetRequirements {
+    SetType(18)
+    SetPrereqs(10006 10003 10016)
+    SetMaker(10006 10007)
+    SetTechLevel(85)
+  }
+  SetRundownInfo {
+    SetAttack(0)
+    SetDefence(100)
+    SetSquishSound("gxscmdc0.wav")
+  }
+  SetShadowImage(ufswvst0.spr)
+  AddPart {
+    SetRotationRate(10)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(ufswvst0.spr)
+    SetMoveAnimation(0)
+    SetHealthExplosion(60 smor_explosion attached)
+    SetHealthExplosion(30 smallfired_explosion attached)
+    SetHealthExplosion(0 eobpfsm3_explosion unattached)
+  }
+  AddPart {
+    SetRotationRate(10)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(ufswvac0.spr)
+    SetMoveAnimation(0)
+    AddWeapon(SeismicWave 1 18)
+  }
+}
+
+;ออออออออออออออออออออออออออออออออออออออออออออออออ
+;þ FREEDOM GUARD : Sniper
+
+DefineUnitType(FGSniper)
+{
+  SetDescription(Sniper)
+  SetMenuImage(ufsnpmn0.spr)
+  SetSelectSounds(gvfg4sl0.wav gvfg4sl1.wav gvfg4sl2.wav gvsnpsl0.wav)
+  SetResponseSounds(gvfg4rl0.wav gvfg4rl1.wav gvfg4rl2.wav gvsnprl0.wav)
+  SetSide(0)
+  NoAutoTarget()
+  SetCost(400 10)
+  UseEffects(Foot)
+  SetMoveMode(Ground)
+  SetStrength(100)
+  SetPhysics(1 16)
+  SetHitSize(5)
+  SetSeeingRange(13)
+  SetVulnerability(ToughHumanWet 100)
+  IsHuman()
+  CanBeMorphedInto()
+  CanMorphIntoOverlay(electric_blue_explosion 10)
+  ;SetHealthExplosion(0 eodeblg3_explosion)
+  SetRequirements {
+    SetType(8)
+    SetPrereqs(10005)
+    SetMaker(10004 10005)
+    SetTechLevel(6)
+  }
+  SetRundownInfo {
+    SetAttack(0)
+    SetDefence(20)
+    SetSquishSound("gxscmdc0.wav")
+  }
+  SetShadowImage(ucmensh0.spr)
+  AddPart {
+    SetRotationRate(30)
+    SetRotationalArc(240)
+    SetScanDelay(500)
+    SetImage(ufsnpst0.spr)
+    SetMoveAnimation(0)
+    AddWeapon(SniperRifle 1 0)
+    SetHealthExplosion(0 splata_explosion unattached)
+  }
+}

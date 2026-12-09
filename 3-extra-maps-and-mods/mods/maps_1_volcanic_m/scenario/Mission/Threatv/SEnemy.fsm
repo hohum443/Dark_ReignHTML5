@@ -1,0 +1,10 @@
+DefineAICondTree()
+{
+  DefineCondState()
+  {
+    SetAIPFile( SAtt.aip )
+    ;; State_Actions
+  }
+
+  ;; State
+}

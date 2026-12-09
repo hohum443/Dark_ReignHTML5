@@ -1,0 +1,846 @@
+
+                   Little Manual
+                   -------------
+
+Here is explained how to do missions. If you're 
+interested in making your own missions, it's for you.
+
+It isn't a real manual. I tried to explain all which
+isn't explained in the official manuals.
+ 
+So, let's go !
+
+The function and the syntax of all the commands which are
+needed for the endcondition files are in the
+c:\...\dark\scenario\Aidocs~1.doc file. Use wordpad to
+read it.
+
+
+SOME DEFINITIONS :
+----------------
+
+I begin with some definitions, so I won't have to explain
+these words later.
+
+- Identification number : Each thing in the game has an
+  identification number (ID). The units, the buildings, the
+  trees, the regions and the special forces. EACH ID MUST
+  BE DIFFERENT. You can't have a unit and a region with the ID
+  number 459, for instance. I don't know if there is an upper
+  limit for the IDs, but you can number up to 15000 without 
+  problem. You can find all the IDs in the .scn file of
+  the mission directory (use wordpad to read it).
+
+- Endcondition file : The endcondition file (EF) is a file
+  which specify different states, the conditions to reach
+  them and the action to do when a state occurs. You can 
+  do EFs with the safeedit editor, but take care, it's full
+  of bugs. If the editor doesn't work, use a text editor 
+  to do your EFs. They have the extention *.end. 
+
+- Region : A region is a part of the map. There are two 
+  shapes for a region : rectangular and circular. I advise
+  you to use only rectangular region, because the circular
+  ones aren't always efficient. They are defined in the 
+  .scn file of your mission directory. You can draw them 
+  in the construction kit. In the endcondition menu, near
+  the little map, there is a button called "new region".
+  Click on it and draw your region. They have all an ID. 
+
+- Special Forces : The special forces(SF) are all the units
+  which you don't want the AI to lead them. The units 
+  are gathered in SF groups. In an endcondition file, you can
+  force a SF to go to a certain region or give a SF to a 
+  specific team.
+
+
+THE MAP :
+-------
+
+You must have a precise idea of the objectives and all the states
+of your mission before you begin to create it. 
+
+Draw a little sketch of the map with the bases, the hills, the 
+roads and the regions you will need. Think also how large the
+map will have to be.
+
+Then, draw the map with the construction kit. For further instructions
+about how to create a map, read the Readme.doc file of the 
+game directory.
+
+After having done your map, put the units, the regions and the
+buildings. Just under the "draw region" button, there is another
+called "show IDs". Click on it, it will show you the ID of any
+selected unit or building. Then note carefully all the IDs you
+will need (thoses of the units you want to join a SF, of the
+building which will trigger off a state when destroyed, of the
+regions, ...). Now go out of DR.
+
+
+SF, REGIONS AND ENDCONDITION FILES :
+----------------------------------
+
+VERY IMPORTANT :
+PAY ATTENTION !  THE TEAM ARE NUMBERED FROM 1 TO 8 IN THE 
+EDITOR, BUT FROM 0 TO 7 IN THE FILES(*.SCN AND *.END). So
+the team 1 in the editor (the player's team) is team 0 in the
+*.scn and *.end file. When I say "team 3", I mean the team 3 in the
+*.end and *.scn file(so team 4 in the construction kit). The team 8
+(team called "N" in the construction kit) is a team which is neutral 
+to all the other teams (it is used for the civilians and the water 
+wells).
+
+Open the .scn file of your mission's directory and define the 
+special forces you need like this :
+
+DefineSpecialForces([ID of the SF]  [team of the SF])
+{
+  [unit1 ID]  [unit2 ID] ...
+}
+
+Define them at the end of the text, after the regions. 
+
+The last thing to do is to make the endcondition files (EF). Begin 
+with defining all the states and the condition that will 
+trigger off the states (read Aidocs~1.doc). Then copy this file
+several times. You must have as many copies of the file as you 
+have teams in your mission. Then, add the actions in each state
+for each team. I advise you to do so because of some commandes
+like GiveSpecialForces. This command order the computer to give 
+a SF to another team. But if you have a SF belonging to the team
+1 and you want to give it to team 2, you will be obliged to set 
+the command either in the EF of the team 1 or in the EF of the 
+team 2. If you set it in the EF of the team 0, it won't work.
+Don't be afraid if you have several useless states for a team.
+
+
+MESSAGES :
+--------
+
+To configure the messages, copy the Mlstring.cfg (c:\...\dark\local)
+file in the mission directory, define your messages at its end, make
+a *.txt file called Gamemsg, define them into it (read the 
+c:\...\dark\local\Gamemsg.txt file for further informations), and
+use the command TriggerMessage in the *.end file of team 0. If your 
+message is too long (wider than the screen), make several messages 
+which will be shown together.
+In the Mlstring, you can also change the names of the buildings, 
+the units, ...
+
+
+BRIEFING :
+--------
+To make your briefings, copy the 1.brf file in my mission's directory,
+open it with a text editor and delet all the text exept the three first
+lines. Write your briefing under these lines (don't worry if it's wider
+than the screen). If you want to make a paragraph, write "\n" at the end 
+of the line. Then move the file to your mission directory and name it as
+the directory (and the *.scn file). You should be able to see your 
+briefing while playing.  
+
+Now all should work perfectly.
+
+-------------------------------------------------------------------------
+
+If you find all that a bit abstract, I explain here how I did the first 
+mission.
+
+
+First I draw the map. I advise you to put the overlays (trees, craters,
+rocks, ...) after you have set the units, the regions and the SF, so their
+IDs won't be too big (It's painful to write all the IDs of the units of a 
+SF when you have about a hundred units). I myself think that a map looks
+much nicer if there are many trees. To set them, select all the trees
+and the plants (with CTRL). They will be set randomly and the map will 
+look more natural. 
+
+Here are all the teams and their function in my mission :
+  
+   Team    ¦   Side    ¦  Function
+--------------------------------------------------------
+    0      ¦  Togran   ¦ The player's team
+--------------------------------------------------------
+    1      ¦ Imperium  ¦ All the units and structures of the Imperium
+--------------------------------------------------------
+    2      ¦  Civil    ¦ The hostages
+--------------------------------------------------------
+    3      ¦  Togran   ¦ Togran units which are waiting, will help the player
+           ¦           ¦ or the units he will be given.
+--------------------------------------------------------
+    4      ¦  Togran   ¦ The Togran invasion forces
+--------------------------------------------------------
+    5      ¦  Togran   ¦ Observation towers
+--------------------------------------------------------
+    6      ¦   F.G.    ¦ The old base
+--------------------------------------------------------
+
+I was forced to use many teams, because some units must be allied to the 
+player (the observation towers, for instance) while other must be neutral
+(the invasion troops, which aren't on the planet at the beginning of the
+story). One more thing : It's impossible for units to enter or to leave the
+map (as in Red Alert), so all the units you need must be on the map at the
+beginning of the mission, and you have to hide them if you don't want the 
+player to see them.
+ 
+Then I defined the SF. Here are all the SFs I used in my mission (the 
+teams are named from 0 to 7):
+
+   ID      ¦ Team ¦         Function
+--------------------------------------------------------
+ 13000     ¦  0   ¦ Units the player begin with. It will be given to team 2
+           ¦      ¦ when the prisonners are brought near the observation 
+           ¦      ¦ tower. Then it will be given back to the player to 
+           ¦      ¦ search for the old FG base.
+--------------------------------------------------------
+ 13001     ¦  3   ¦ The outriders which will have to destroy the neutron 
+           ¦      ¦ accelerator to allow the Dark Knights to destroy 
+           ¦      ¦ the matrix.
+--------------------------------------------------------
+ 13002     ¦  3   ¦ The Dark Knights which will be given after the 
+           ¦      ¦ prisonners are brought near the observation tower.
+--------------------------------------------------------
+ 13003     ¦  4   ¦ The Togran invasion troops.
+--------------------------------------------------------
+ 13004     ¦  -   ¦ Nothing
+--------------------------------------------------------
+ 13005     ¦  1   ¦ All the Imperium units which I don't want to move
+           ¦      ¦ (the guards). No orders for these units.
+--------------------------------------------------------
+ 13006     ¦  1   ¦ Imperium units which go to the space basewhen the 
+           ¦      ¦ guards are killed.
+--------------------------------------------------------
+ 13007     ¦  2   ¦ The prisonners
+--------------------------------------------------------
+ 13008     ¦  3   ¦ The troop transporters for the Dark Knights (don't move).
+--------------------------------------------------------
+ 13009     ¦  1   ¦ Imperium units which will attack the Dark Knights 
+           ¦      ¦ when they approach the matrix.
+--------------------------------------------------------
+ 13010     ¦  3   ¦ The transport for the prisonners.
+--------------------------------------------------------      
+ 13011     ¦  1   ¦ The prisonner's guards (don't move). I could have set
+           ¦      ¦ them with the other guards.
+--------------------------------------------------------
+
+As you can see, each units in this mission is defined in one SF.
+If you let units to the AI, they will attack units that are waiting
+(as the Togran invasion troops in this mission), go where you don't 
+want them to go and cause you many problems. So, in this kind of 
+mission, set the credits to 0 and don't let free units.  
+
+
+Now the *.end files ! (Open them with a text editor, it's probable that
+the safeedit editor won't be able to read them)
+
+Here is the content of the *.end files of team 0, 2, 3, 4, and 6. I put all
+the commands here, even if they are in different files. So it will be much
+easier to understand. After each command, there is the number of the team
+which will recieve the order (it means that the command is in its *.end 
+file). The programm don't consider all which follow the ";" symbol.
+The *.end file of team 1 is a bit different, so it's apart.
+
+
+DefineEndCondTree( Time_Limit )                ; All the *.end files begin
+{                                              ; so.
+  ; State 1 
+  DefineCondState()                            ;Define a new state(state 1)
+  {
+    DefineCondition( 2 0 0 0 FileName  )       ;Define a condition to go to 
+    {                                          ;state 2.
+      CritMoveUnitsToRegion( 555 1 )           ;When the player comes near 
+      {                                        ;the observation tower, the
+        686                                    ;transition occurs.
+        688                                    ;These numbers are the player 
+        690                                    ;'s units IDs.  
+        692 
+        694 
+        696 
+        698 
+        684 
+        ;; Unit_ID
+      }
+      ;; Criteria
+    }
+    TriggerMessage(begin) ;0  Message when the mission begins.
+    BonusCredits( 6 100 ) ;6  Give 100 credits to team 6 (explained later)
+    ;; State_Actions
+  }
+
+  ; State 2 
+  ; Units near the observation tower 
+  DefineCondState()       ;new state (state 2)           
+  {
+    DefineCondition( 3 0 0 0 FileName  ) ;condition to go to state 3
+    {
+      CritDestroyUnit()   ; All the guards must be destroyed               
+      {
+        942               ; IDs of the guards
+        944 
+        948 
+        950 
+        952 
+        954 
+        956 
+        958 
+        ;; Unit_ID
+      }
+      ;; Criteria
+    }
+    TriggerMessage(trans1a) ;0  Message when the units come near the obser-  
+    ;; State_Actions        ;   vation tower.   
+  }
+
+  ; State 3 
+  ; Guards killed 
+  DefineCondState()  ;new state (state 3)(you haven't to tell the computer 
+  {                  ;that this state is state 3 : the first state defined
+                     ;is state 1, the second state 2, etc...)
+    DefineCondition( 4 0 0 0 FileName  )  ;condition to go to state 4
+    {
+      CritMoveUnitsToRegion( 552 9 )      ; The prisonners must be near the
+      {                                   ; other observation tower.
+        605                               ; Prisonners IDs
+        607 
+        609 
+        611 
+        613 
+        615 
+        617 
+        619 
+        621 
+        ;; Unit_ID
+      }
+      ;; Criteria
+    }
+    TriggerMessage(trans2a);0  Message when all the guards are killed (My            
+    TriggerMessage(trans2b);0  message was too long, so I set it in three
+    TriggerMessage(trans2c);0  messages. It will appear on three lines.)
+    GiveSpecialForces( 13007 0 );0  Give the prisonners to the player's
+    ;; State_Actions            ;   team (now the player can lead them). 
+  }
+
+  ; State 4 
+  ; Units near the observation tower 
+  DefineCondState()
+  {
+    DefineCondition( 5 0 0 0 FileName  )
+    {
+      CritDestroyBuilding() ;The state 5 occurs when the outriders have       
+      {                     ;destroyed the neutron accelerator.
+        51                  ;neutron accelerator's ID
+        ;; Building_ID
+      }
+      ;; Criteria
+    }
+    TriggerMessage(trans3a);0  Message when the prisonners comes near the 
+    TriggerMessage(trans3b);0  observation tower.
+    GiveSpecialForces( 13002 0 );0  Give the Dark Knights to the player. 
+    GiveSpecialForces( 13007 2 ) ;2  Give the prisonners to team 2.
+    TriggerSpecialForces( 13007 13014 ) ;2 The prisonners go to the top left
+                                        ;  corner of the map (I wanted to 
+                                        ;  hide them).
+    SetAlliance( 1 0 2 1 1 1 1 0 ) ;2   ;  Team 2 is neutral toward the 
+                                        ;  player, so he can no longer see
+                                        ;  the prisonners.                 
+    GiveSpecialForces( 13010 2 ) ;2 Give the transport to team 2    
+    TriggerSpecialForces( 13010 13014 ) ;2  The transport go to the top left
+                                        ;   corner of the map.
+    GiveSpecialForces( 13000 2 ) ;2  ; Give the snipers, the mercenaries and
+                                     ; the medic (SMM) to team 2. The player 
+                                     ; can no longer see them.
+    TriggerSpecialForces( 13001 554 ) ;3 The outriders go into a region near 
+                                      ;  the neutron accelerator and they will
+                                      ;  attack it.
+    ;; State_Actions
+  }
+
+  ; State 5 
+  ; Turret destroyed 
+  DefineCondState()
+  {
+    DefineCondition( 6 0 0 0 FileName  ) 
+    {
+      CritDestroyBuilding()  ; When the matrix is destroyed, the transition to 
+      {                      ; state 6 occurs.
+        0                    ; Matrix ID 
+        ;; Building_ID
+      }
+      ;; Criteria
+    }
+    TriggerMessage(trans4a) ;0 Message when the state 5 occurs (on two lines)
+    TriggerMessage(trans4b) ;0
+    TriggerSpecialForces( 13001 13014 ) ;3 The outriders go to the top left corner.
+    ;; State_Actions
+  }
+
+  ; State 6 
+  ; Matrix destroyed 
+  DefineCondState()
+  {
+    DefineCondition( 7 0 0 0 FileName  )
+    {
+      CritMoveUnitsToRegion( 679 5 ) ; Five of the ten Dark Knights must be in the
+      {                              ; region 679 (near the transports).
+        639                          ; Dark Knights IDs
+        641 
+        643 
+        645 
+        647 
+        649 
+        651 
+        653 
+        655 
+        657 
+        ;; Unit_ID
+      }
+      ;; Criteria
+    }
+    TriggerMessage(trans5a);0  Message when state 6 occurs.
+    TriggerMessage(trans5b);0  
+    ;; State_Actions
+  }
+
+  ; State 7 
+  ; Units near the transports 
+  DefineCondState()
+  {
+    DefineCondition( 8 0 0 0 FileName  )
+    {
+      CritMoveUnitsToRegion( 551 1 ) ; One of the player units must be near 
+      {                              ; the entry of the old F.G. base.
+        686                          ; Player's units IDs
+        688 
+        690 
+        692 
+        694 
+        696 
+        698 
+        684 
+        ;; Unit_ID
+      }
+      ;; Criteria
+    }
+    TriggerMessage(trans6a);0 Message when state 7 occurs
+    TriggerMessage(trans6b);0
+    TriggerMessage(trans6c);0
+    GiveSpecialForces( 13000 0 ) ;0 The SMM are given back to the player.
+    GiveSpecialForces( 13002 3 ) ;3 The Dark Knights are given back to team 4.
+                                 ;  The player can no longer see them.
+    ;; State_Actions
+  }
+
+  ; State 8 
+  ; Units near the old F.G. base 
+  DefineCondState()
+  {
+    DefineCondition( 9 0 0 0 FileName  )
+    {
+      CritMoveUnitsToRegion( 550 1 ) ; One of the units below must enter the old 
+      {                              ; F.G. base.
+        771   ; Here are the IDs of the slowest units of the Togran invasion troops
+        890   ; (Scarabs and bions). I should have entered the IDs of all the units 
+        892   ; and set the "number of units in region" to the numder of units in  
+        896   ; the Togran invasion troops, but it would have been a bit too long 
+        898   ; ( see the definition of SF 13003 !).
+        ;; Unit_ID
+      }
+      ;; Criteria
+    }
+    TriggerMessage(trans7a) ;0  Message when State 8 occurs
+    TriggerSpecialForces( 13003 550 ) ;4 The Togran invasion troops go the the old 
+                                      ;  F.G. base.
+    SetAlliance( 2 0 1 1 1 1 1 1 ) ;6 The team 6 (old base) is now allied to the 
+                                   ;  player, so the buildings show him the map 
+                                   ;  around them.
+    ;; State_Actions
+  }
+
+  ; State 9 
+  ; Togran units in the old F.G. base 
+  DefineCondState()
+  {
+    DefineCondition( 0 0 0 0 FileName  ) ; THIS CONDITION IS ONLY IN THE *:END FILE
+    {                                    ; OF TEAM 0. A transition to state 0 (the 
+      CritDestroyEnemyBuildings(100)     ; team win) will occur if all the buildings
+      ;; Criteria                        ; of team 1 (Imperium) are destroyed. 
+    }
+    TriggerMessage(trans8a);0 Message when state 9 occurs.
+    GiveSpecialForces( 13003 0 );0  Give the Togran invasion troops to the player.
+    ;; State_Actions
+  }
+
+  ;; State
+}
+
+If you are shrewd, you should have noticed that there was a scout alone near the 
+Imperium base. When I give the player's units to another team and then I give him
+new units, he has temporarily no units and when team 0 has no units left, it lose.
+It's why I was forced to give the player a unit which he will keep during the whole
+mission. I tried to hide it.
+ 
+Well, you have seen that to make a team win, you have just to define a transition 
+to state 0. To make a team lose, you have to make an ennemy team win. It's why 
+the *.end file of team 1 (Imperium) is a bit different (to make the player lose, 
+team 1 must win). 
+
+DefineEndCondTree( Time_Limit )
+{
+  ; State 1 
+  DefineCondState()
+  {
+    DefineCondition( 2 0 0 0 FileName  )
+    {
+      CritMoveUnitsToRegion( 555 1 )
+      {
+        686 
+        688 
+        690 
+        692 
+        694 
+        696 
+        698 
+        684 
+        ;; Unit_ID
+      }
+      ;; Criteria
+    }
+    DefineCondition( 0 0 0 0 FileName ) ; Team 1 will win if it manage to destroy
+    {                                   ; all the mercenaries and the snipers of  
+      CritDestroyUnit()                 ; player.
+      {
+        686 
+        688 
+        690 
+        692 
+        694 
+        696 
+        698 
+        ;; Unit_ID
+      }
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 2 
+  ; Units near the observation tower 
+  DefineCondState()
+  {
+    DefineCondition( 3 0 0 0 FileName  )
+    {
+      CritDestroyUnit()
+      {
+        942 
+        944 
+        948 
+        950 
+        952 
+        954 
+        956 
+        958 
+        ;; Unit_ID
+      }
+      ;; Criteria
+    }
+    DefineCondition( 0 0 0 0 FileName ) ; same condition in state 1
+    {
+      CritDestroyUnit()
+      {
+        686 
+        688 
+        690 
+        692 
+        694 
+        696 
+        698 
+        ;; Unit_ID
+      }
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 3 
+  ; Guards killed 
+  DefineCondState()
+  {
+    DefineCondition( 4 0 0 0 FileName  )
+    {
+      CritMoveUnitsToRegion( 552 9 )
+      {
+        605 
+        607 
+        609 
+        611 
+        613 
+        615 
+        617 
+        619 
+        621 
+        ;; Unit_ID
+      }
+      ;; Criteria
+    }
+    DefineCondition( 0 0 0 0 FileName ) ; Team 1 will win if it manage to destroy 
+    {                                   ; only ONE of the prisonners.
+      CritOR()                          ; In the manual, it was said that the CritOR
+      {                                 ; command could have only two condition below,
+        CritDestroyUnit()               ; but it work perfectly with more than two.
+        {
+          605 
+          ;; Unit_ID
+        }
+        CritDestroyUnit()
+        {
+          607 
+          ;; Unit_ID
+        }
+        CritDestroyUnit()
+        {
+          609 
+          ;; Unit_ID
+        }
+        CritDestroyUnit()
+        {
+          611 
+          ;; Unit_ID
+        }
+        CritDestroyUnit()
+        {
+          613 
+          ;; Unit_ID
+        }
+        CritDestroyUnit()
+        {
+          615 
+          ;; Unit_ID
+        }
+        CritDestroyUnit()
+        {
+          617 
+          ;; Unit_ID
+        }
+        CritDestroyUnit()
+        {
+          619 
+          ;; Unit_ID
+        }
+        CritDestroyUnit()
+        {
+          621 
+          ;; Unit_ID
+        }
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    ;; State_Actions
+    TriggerSpecialForces( 13006 683 ); Some units go into the space base.
+  }
+
+  ; State 4 
+  ; Units near the observation tower 
+  DefineCondState()
+  {
+    DefineCondition( 5 0 0 0 FileName  )
+    {
+      CritDestroyBuilding()
+      {
+        51 
+        ;; Building_ID
+      }
+      ;; Criteria
+    }
+    DefineCondition( 0 0 0 0 FileName ) 
+    {                           ; team 1 will win if it manage to destroy 59 percent
+      CritKillTeamUnits( 0 59 ) ; of the player team. I wanted the team 1 to win when
+                                ; more than five Dark Knights are destroyed. So I should  
+                                ; have made team 1 win when 51% of team 0 is destroyed.
+                                ; But don't forget my little hidden scout. It belong
+                                ; to team 0, too. So the player has actually 11 units.
+                                ; I want the transition to ocurs when 6 units are destroyed.
+                                ; 6/11=~0.55. It's why I set 59%.
+                                  
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 5 
+  ; Turret destroyed 
+  DefineCondState()
+  {
+    DefineCondition( 6 0 0 0 FileName  ); Here there is one state more (state 
+    {                                   ; 6).
+      CritEnemyInRegion(938)            ; When the ennemy approach the matrix, 
+      ;; Criteria                       ; go to state 6.
+    }
+    DefineCondition( Next_State 0 0 0 FileName ) ; Same condition in state 4
+    {
+      CritKillTeamUnits( 0 59 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ;State 6
+  DefineCondState()
+  {
+    DefineCondition( 7 0 0 0 FileName  ) ; matrix destroyed
+    { 
+      CritDestroyBuilding()
+      {
+        0
+      }
+    }
+    DefineCondition( Next_State 0 0 0 FileName ) ; Same condition in state 4
+    {
+      CritKillTeamUnits( 0 59 )
+      ;; Criteria
+    }
+    TriggerSpecialForces( 13009 938 ) ; The guards of the matrix go near it.
+  }
+  ; State 7 
+  ; Matrix destroyed 
+  DefineCondState()
+  {
+    DefineCondition( 8 0 0 0 FileName  )
+    {
+      CritMoveUnitsToRegion( 679 5 )
+      {
+        639 
+        641 
+        643 
+        645 
+        647 
+        649 
+        651 
+        653 
+        655 
+        657 
+        ID_Number 
+        ;; Unit_ID
+      }
+      ;; Criteria
+    }
+    DefineCondition( 0 0 0 0 FileName ) ;Same condition in state 4
+    {
+      CritKillTeamUnits( 0 59 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 8 
+  ; Units near the transports 
+  DefineCondState()
+  {
+    DefineCondition( 9 0 0 0 FileName  )
+    {
+      CritMoveUnitsToRegion( 551 1 ) ; Here, there is no risk for the player to have 
+      {                              ; his units destroyed. There is no way for team 
+        686                          ; 1 to win(exept destroying all the units.
+        688 
+        690 
+        692 
+        694 
+        696 
+        698 
+        684 
+        ;; Unit_ID
+      }
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 9 
+  ; Units near the old F.G. base 
+  DefineCondState()
+  {
+    DefineCondition( 10 0 0 0 FileName  )
+    {
+      CritMoveUnitsToRegion( 550 1 )
+      {
+        888
+        886
+        874
+        880
+        868
+        ;; Unit_ID
+      }
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 10 
+  ; Togran units in the old F.G. base 
+  DefineCondState()
+  {
+    ;; State_Actions
+  }
+
+  ;; State
+}
+
+Well, that's all for the endconditions.
+
+
+To do the old destroyed F.G. base :
+--------------------------------- 
+If you open the .scn file of a mission (with a text editor), you'll see
+that the buildings are defined so : AddBuildingAt(...). To set a destroyed 
+building, replace AddBuildingAt(...) with AddDamagedBuildingAt(... 
+[percentage] ). [percentage] is the percentage of the health remaining to
+the building. It works exactly the same with the units. (The information 
+about the percentage and the units was discovered by Lionroad, thanks to
+him !).
+
+But there is still a problem. The damaged buildings will probably burnt
+and smoke. If the base was attacked lately, it's perfect, but if there
+are decay, as in my mission, it isn't very realistic. It's why I give 
+100 credits to team 6 at the beginning of the mission. The computer will
+spend it's money repairing the buildings. They will be repaired enough
+to give up burning, but not enough to look undamaged.
+
+
+About Mission 2 :
+---------------
+The only particularity of this mission is I used the TriggerSpecialForces
+command with the player's unit. First, the transport was given to team 2, 
+went to the jail and then was given back to the player, and all worked 
+perfectly. But after I had installed the patch, the M.K. was really mad 
+when he went out of the transport, attacking any enemy units. It's why 
+I changed that a bit.
+
+About Mission 3 :
+---------------
+Nothing new in this mission.
+
+About Mission 4 :
+---------------
+It's the first mission in which I used FSM files. I used those of the
+13# and changed them a bit. You can find all the details about how to create
+an FSM in Aidocs~1.doc. The end file of the player is very complicated.
+It's used to prejudice the player against any attack (because of the map 
+larger than the radar).
+
+  
+Study also the official missions ( they're in the 
+c\...\dark\scenario\fixed directory ). If you want to open a mission with 
+the editor, copy it's directory to the "single" directory. Then launch the
+editor and load the mission.
+ 
+I hope all this will help you a little. I couldn't all explain, so if you 
+have a question, a problem or a tip, e-mail me at monnierjcco@swissonline.ch.
+
+Good luck ! 
+
+
+Samuel
+
+
+
+
+  

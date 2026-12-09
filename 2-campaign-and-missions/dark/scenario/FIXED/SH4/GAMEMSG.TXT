@@ -1,0 +1,46 @@
+; Sh4
+
+
+
+CreateMsg("CRAZYLAF.WAV")
+{
+  SetSound("CRAZYLAF.WAV")
+  QueueSound()  
+}
+CreateMsg("MSG_DEADDOCS")
+{
+  GetMLString(0)
+}
+CreateMsg("MSG_BRIEFING")
+{
+  GetMLString(0)
+}
+CreateMsg("MSG_RECONMSG")
+{
+  GetMLString(0)
+}
+CreateMsg("MSG_AIRSTRIKE")
+{
+  GetMLString(0)
+}
+CreateMsg("GXCRDOC0.WAV")
+{
+  SetSound("GXCRDOC0.WAV")
+  QueueSound()
+}  
+CreateMsg("MSG_2NDBRIEF")
+{
+  GetMLString(0)
+}
+CreateMsg("MSG_3RDBRIEF")
+{
+  GetMLString(0)
+}
+CreateMsg("MSG_4THBRIEF")
+{
+  GetMLString(0)
+}
+CreateMsg("MSG_MINDCONTROL")
+{
+  GetMLString(0)
+}

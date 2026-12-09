@@ -1,0 +1,142 @@
+DefineEndCondTree( 0 )
+{
+  ; State 1 - win if kill all, go to state 2 if EMP in HQ region. 
+  DefineCondState()
+  {
+    DefineCondition( 2 0 0 0 FileName  )
+    {
+      CritMoveUnitsToRegion( 391 1 )
+      {
+        358 
+        ;; Unit_ID
+      }
+      ;; Criteria
+    }
+    ; win if EMP is destroyed outside of HQ region 
+    DefineCondition( 0 0 0 0 FileName  )
+    {
+      CritOR()
+      {
+        CritDestroyUnit()
+        {
+          358 
+          ;; Unit_ID
+        }
+        CritDestroyBuilding()
+        {
+          222 
+          ;; Building_ID
+        }
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 2 - win if kill all. 
+  DefineCondState()
+  {
+    DefineCondition( 0 0 0 0 FileName  )
+    {
+      CritOR()
+      {
+        CritKillAll()
+        CritDestroyBuilding()
+        {
+          222 
+          ;; Building_ID
+        }
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    ; go to three if EMP exits HQ region. 
+    DefineCondition( 3 0 0 0 FileName  )
+    {
+      CritOR()
+      {
+        CritMoveUnitsToRegion( 10387 1 )
+        {
+          358 
+          ;; Unit_ID
+        }
+        CritMoveUnitsToRegion( 10388 1 )
+        {
+          358 
+          ;; Unit_ID
+        }
+        CritMoveUnitsToRegion( 10389 1 )
+        {
+          358 
+          ;; Unit_ID
+        }
+        CritMoveUnitsToRegion( 10390 1 )
+        {
+          358 
+          ;; Unit_ID
+        }
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 3 - win if EMP is destroyed, go to 4 if enters HQ region again. 
+  DefineCondState()
+  {
+    ; go to 4 if EMP in HQ region 
+    DefineCondition( 4 0 0 0 FileName  )
+    {
+      CritMoveUnitsToRegion( 391 1 )
+      {
+        358 
+        ;; Unit_ID
+      }
+      ;; Criteria
+    }
+    ; win if destroy EMP 
+    DefineCondition( 0 0 0 0 FileName  )
+    {
+      CritOR()
+      {
+        CritDestroyUnit()
+        {
+          358 
+          ;; Unit_ID
+        }
+        CritDestroyBuilding()
+        {
+          222 
+          ;; Building_ID
+        }
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 4 - win if kill all only 
+  DefineCondState()
+  {
+    DefineCondition( 0 0 0 0 FileName  )
+    {
+      CritOR()
+      {
+        CritKillAll()
+        CritDestroyBuilding()
+        {
+          222 
+          ;; Building_ID
+        }
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ;; State
+}

@@ -1,0 +1,11 @@
+DefineAICondTree()
+{
+  ; State 1 - trigger basic aip 
+  DefineCondState()
+  {
+    SetAIPFile( fgx1shfu.aip  )
+    ;; State_Actions
+  }
+
+  ;; State
+}

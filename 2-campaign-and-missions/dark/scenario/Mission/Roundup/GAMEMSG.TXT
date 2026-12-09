@@ -1,0 +1,29 @@
+; Roundup
+
+
+CreateMsg("MSG_BIOCOMUP")
+{
+  GetMLString(0)
+}
+
+CreateMsg("MSG_BIOCOM2")
+{
+  GetMLString(0)
+}
+
+CreateMsg("MSG_CRAP")
+{
+  GetMLString(0)
+}
+
+CreateMsg("MSG_CRAP2")
+{
+  SetSound("GXEVAOC0.WAV")
+  QueueSound()
+}
+
+CreateMsg("MSG_CRAP3")
+{
+  SetSound("gxheaoc0.WAV")
+  QueueSound()
+}

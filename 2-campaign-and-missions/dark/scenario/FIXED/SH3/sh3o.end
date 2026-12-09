@@ -1,0 +1,79 @@
+DefineEndCondTree( 0 )
+{
+  DefineCondState()
+  {
+    ; Win if kill everything or android enters region 
+    DefineCondition( 0 0 0 0 FileName  )
+    {
+      CritOR()
+      {
+        CritMoveUnitsToRegion( 579 1 )
+        {
+          586 
+          588 
+          590 
+          592 
+          594 
+          596 
+          ;; Unit_ID
+        }
+        CritMoveUnitsToRegion( 581 1 )
+        {
+          586 
+          588 
+          590 
+          592 
+          594 
+          596 
+          ;; Unit_ID
+        }
+        CritMoveUnitsToRegion( 582 1 )
+        {
+          586 
+          588 
+          590 
+          592 
+          594 
+          596 
+          ;; Unit_ID
+        }
+        CritMoveUnitsToRegion( 583 1 )
+        {
+          586 
+          588 
+          590 
+          592 
+          594 
+          596 
+          ;; Unit_ID
+        }
+        CritMoveUnitsToRegion( 584 1 )
+        {
+          586 
+          588 
+          590 
+          592 
+          594 
+          596 
+          ;; Unit_ID
+        }
+        CritMoveUnitsToRegion( 585 1 )
+        {
+          586 
+          588 
+          590 
+          592 
+          594 
+          596 
+          ;; Unit_ID
+        }
+        CritKillAll()
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ;; State
+}

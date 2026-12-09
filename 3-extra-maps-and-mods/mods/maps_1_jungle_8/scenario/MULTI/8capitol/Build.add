@@ -1,0 +1,53 @@
+; Large Wall
+
+DefineBuildingType(LargeWall1)
+{
+  SetBuildingImages(ncbwl1l0.spr tcbwl1l0.spr bcbwmmn0.spr)
+  SetDescription(Large_Wall_1)
+  SetRequirements {
+    SetType(11046)
+    SetPrereqs()
+    SetMaker()
+  }
+  SetSide(2)
+  SetBay(0 0)
+;  SetRepairCost(10 8)
+  SetHitpoints(2000 1)
+  SetSeeingRange(0)
+  SetSeeingHeight(1)
+  SetShadowImage(ncbwlsh0.spr)
+  SetCost(100 3)
+  SetSell(50 2)
+  MakesCrater(0)
+  IsNotBuilderEater()
+  SetVulnerability(BuildingArmour 100)
+  SetHealthExplosion(0 building_0_explosion)
+  SetForbiddenException()
+}
+
+; Large Wall
+
+DefineBuildingType(LargeWall2)
+{
+  SetBuildingImages(ncbwm1l0.spr tcbwm1l0.spr bcbwlmn0.spr)
+  SetDescription(Large_Wall_1)
+  SetRequirements {
+    SetType(11047)
+    SetPrereqs()
+    SetMaker()
+  }
+  SetSide(2)
+  SetBay(0 0)
+;  SetRepairCost(10 8)
+  SetHitpoints(2000 1)
+  SetSeeingRange(0)
+  SetSeeingHeight(1)
+  SetShadowImage(ncbwmsh0.spr)
+  SetCost(100 3)
+  SetSell(50 2)
+  MakesCrater(0)
+  IsNotBuilderEater()
+  SetVulnerability(BuildingArmour 100)
+  SetHealthExplosion(0 building_0_explosion)
+  SetForbiddenException()
+}

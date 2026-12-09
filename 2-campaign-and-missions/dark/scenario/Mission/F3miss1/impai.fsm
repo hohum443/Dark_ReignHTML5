@@ -1,0 +1,114 @@
+DefineAICondTree()
+{
+  ; STATE 2 
+  DefineCondState()
+  {
+    DefineCondition( 2 0 0 0 FileName  )
+    {
+      CritONCE()
+      {
+        CritTimerGame( 1000 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    SetAIPFile( impai.aip  )
+    DefineCondition( 0 0 0 0 FileName  )
+    {
+      CritOR()
+      {
+        CritKillAll()
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    DefineCondition( 3 0 0 0 FileName  )
+    {
+      CritOR()
+      {
+        CritTimer( 20000 )
+        CritEnemyInRegion( 3956 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    DefineCondition( 4 0 0 0 FileName  )
+    {
+      CritONCE()
+      {
+        CritTimerGame( 25000 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    DefineCondition( 5 0 0 0 FileName  )
+    {
+      CritOR()
+      {
+        CritHarassRegion( 3953 60 0 )
+        CritHarassRegion( 3955 60 0 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    AdjustRegionPri( 3953 200 10 20 )
+    AdjustRegionPri( 3956 200 10 20 )
+    AdjustRegionPri( 3954 150 50 80 )
+    AdjustRegionPri( 3957 150 50 80 )
+    ;; State_Actions
+  }
+
+  ; STATE 2 
+  DefineCondState()
+  {
+    AdjustRegionPri( 3953 100 80 80 )
+    AdjustRegionPri( 3954 0 0 0 )
+    AdjustRegionPri( 3955 0 0 0 )
+    AdjustRegionPri( 3956 50 50 50 )
+    ;; State_Actions
+  }
+
+  ; STATE 3 LATE GAME, PLAYER SHOULD HAVE RIGS AND BASE BY NOW, SEND IN THE AIS ATTACK 
+  DefineCondState()
+  {
+    AdjustRegionPri( 3955 200 100 200 )
+    AdjustRegionPri( 3957 200 100 200 )
+    AdjustRegionPri( 3954 180 100 200 )
+    AdjustRegionPri( 3953 180 100 200 )
+    DefineCondition( 1 0 0 0 FileName )
+    {
+      CritTimer( 5000 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; STATE 4 GET THE IMP AI TO BUILD A AIRDOME SO TO BUILD FORTS/CYCLONES 
+  DefineCondState()
+  {
+    TriggerSpecialForces( 9999 3957 )
+    DefineCondition( 1 0 0 0 FileName  )
+    {
+      CritTimer( 1000 )
+      ;; Criteria
+    }
+    SetAIPFile( impair.aip  )
+    ;; State_Actions
+  }
+
+  ; STATE 5 MAKE THE IMP AI GOTO A DEFENSIVE STATE TO GIVE PLAYER TIME TO BUILD, (Slackstate) 
+  DefineCondState()
+  {
+    DefineCondition( 1 0 0 0 FileName  )
+    {
+      CritTimer( 10000 )
+      ;; Criteria
+    }
+    SetAIPFile( impaidef.aip  )
+    AdjustRegionPri( 3957 5 5 20 )
+    AdjustRegionPri( 3955 5 5 20 )
+    ;; State_Actions
+  }
+
+  ;; State
+}

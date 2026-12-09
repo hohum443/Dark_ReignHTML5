@@ -1,0 +1,10 @@
+DefineAICondTree()
+{
+  DefineCondState()
+  {
+    SetAIPFile( TogComp.aip )
+    ;; State_Actions
+  }
+
+  ;; State
+}

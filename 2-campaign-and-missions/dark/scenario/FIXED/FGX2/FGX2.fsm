@@ -1,0 +1,105 @@
+DefineAICondTree()
+{
+  DefineCondState()
+  {
+    SetAIPFile( FGX2.AIP  )
+    DefineCondition( 2 0 0 0 FileName  )
+    {
+      CritTimer( 300 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 2 
+  DefineCondState()
+  {
+    TriggerSpecialForces( 100 898 )
+    DefineCondition( 3 0 0 0 FileName  )
+    {
+      CritTimerGame( 1000 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 3 
+  DefineCondState()
+  {
+    ReleaseSpecialForces( 100 )
+    DefineCondition( 4 0 0 0 FileName  )
+    {
+      CritOR()
+      {
+        CritTimerGame( 15000 )
+        CritEnemyInRegion( 1692 )
+        CritEnemyInRegion( 1693 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 4 
+  DefineCondState()
+  {
+    TriggerSpecialForces( 200 428 )
+    DefineCondition( 5 0 0 0 FileName  )
+    {
+      CritTimer( 300 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 5 
+  DefineCondState()
+  {
+    TriggerSpecialForces( 200 429 )
+    DefineCondition( 6 0 0 0 FileName  )
+    {
+      CritTimer( 300 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 6 
+  DefineCondState()
+  {
+    ReleaseSpecialForces( 200 )
+    DefineCondition( 7 0 0 0 FileName )
+    {
+      CritEnemyInRegion( 2572 )
+      ;; Criteria
+    }
+    DefineCondition( 8 0 0 0 FileName )
+    {
+      CritEnemyInRegion( 2571 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 7 
+  DefineCondState()
+  {
+    TriggerSpecialForces( 300 2572 )
+    DefineCondition( 8 0 0 0 FileName )
+    {
+      CritTimer( 3000 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 8 
+  DefineCondState()
+  {
+    ReleaseSpecialForces( 300 )
+    ;; State_Actions
+  }
+
+  ;; State
+}

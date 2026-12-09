@@ -1,0 +1,18 @@
+;========== WEAPON.ADD 27th of june 2001 © Sifuni Hoeve A.K.A. =§¡tH= ==========
+;========== It gives Togran side Shadowhand and Xenite combined       ==========
+DefineWeapon(burner)
+{
+  SetMovement(Linear)
+  SetAnimation(eoiarpr1_animation)
+  SetAttributes(0 7 9 15 2000)
+  SetSpeed(13.0 0.0 13.0 1)
+  SetOffense(K2 70 100)
+  SetHitExplosion(eoiarex3_explosion)
+  PersistentDamage(5 10 E3 2 90)
+  SetHitSound(gxnpbdc0.wav 127)
+  CanShootGround()
+  CanShootIndirect()
+  CanShootGroundUnit()
+  SetFireSound(gxnpbwc0.wav 127)
+  CanShootBuilding()
+}

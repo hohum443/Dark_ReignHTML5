@@ -1,0 +1,13 @@
+; Sh5
+
+CreateMsg("MSG_FINALMATRIX")
+{
+  GetMLString(0)
+}
+
+CreateMsg("GXCRDOC0.WAV")
+{
+  SetSound("GXCRDOC0.WAV")
+  QueueSound()
+}
+

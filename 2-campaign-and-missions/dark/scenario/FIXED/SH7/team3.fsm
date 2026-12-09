@@ -1,0 +1,27 @@
+DefineAICondTree()
+{
+  ; STATE 1 IS THE WAITING STATE 
+  DefineCondState()
+  {
+    DefineCondition( 2 0 0 0 FileName  )
+    {
+      CritTimerGame( 22000 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 2 is the war state 
+  DefineCondState()
+  {
+    SetAlliance( 0 0 1 0 0 1 2 0 )
+    BonusCredits( 2 25000 )
+    TriggerSpecialForces( 300 3092 )
+    AdjustRegionPri( 3092 8000 50 300 )
+    SetAIPFile( team3.aip  )
+    BonusCredits( 6 45000 )
+    ;; State_Actions
+  }
+
+  ;; State
+}

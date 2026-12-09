@@ -1,0 +1,277 @@
+; ->> ARTILLERY & SUPERWEAPON DISABLER ADDON <<-
+; Idea ©2001 by PôWâ.
+
+; We all know how annoying, boring and stupid artillery and superweapon wars can be, so why not get rid of them!? Now we can have fun building large armies without worrying about our base being obliterated or our units annihilated by artillery! Basically what this file does is it disables the artillery and superweapons in each team ONLY IF TECH LEVEL 5 is selected. The artillery and superweapons remain in if tech level 6 is selected. The prerequisites for building artillery in techlvl6 have not been altered so everything is normal. Togran artillery have also been altered. If you want to use this file thats no problem - just insert it into the map folder u want and its ready to use. Enjoy! 
+
+; ---------------------SOURCE------------------------
+; ----------------------CODE-------------------------
+
+; FREEDOM GUARD: SPA
+
+DefineUnitType(FGSPA)
+{
+  SetDescription(Hellstorm_Artillery)
+  SetMenuImage(uffarmn0.spr)
+  SetSelectSounds(gvfarsl0.wav gvfarsl1.wav gvfarsl2.wav gvfarsl3.wav)
+  SetResponseSounds(gvfarrl0.wav gvfarrl1.wav gvfarrl2.wav gvfarrl3.wav)
+;  SetEquivalentUnit(IMPSPA)
+  SetSide(0)
+  SetCost(1100 33)
+  UseEffects(Track)
+  SetMoveMode(Ground)
+  SetStrength(133)
+  SetPhysics(10 8)
+  SetHitSize(15)
+  SetSeeingRange(9)
+  SetVulnerability(TankPlatingWet 100)
+  ;SetHealthExplosion(0 eodeblg3_explosion)
+  SetRequirements {
+    SetType(19)
+    SetPrereqs(10007)
+    SetMaker(10006 10007)
+    SetTechLevel(85)
+  }
+  SetRundownInfo {
+    SetAttack(0)
+    SetDefence(100)
+    SetSquishSound("gxscmdc0.wav")
+  }
+  SetShadowImage(uffarst0.spr)
+  AddPart {
+    SetRotationRate(10)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(uffarst0.spr)
+    SetMoveAnimation(0)
+    SetHealthExplosion(60 smor_explosion attached)
+    SetHealthExplosion(30 smallfired_explosion attached)
+    SetHealthExplosion(0 death_with_sparks_explosion unattached)
+    AddWeapon(ArtilleryShell 1 0)
+  }
+}
+
+; IMPERIUM: SCARAB
+
+DefineUnitType(IMPSPA)
+{
+  SetDescription(S_C_A_R_A_B)
+  SetMenuImage(uiiarmn0.spr)
+  SetSelectSounds(gvig1sl0.wav gvig1sl1.wav gvig1sl2.wav gvig1sl3.wav)
+  SetResponseSounds(gvig1rl0.wav gvig1rl1.wav gvig1rl2.wav gvig1rl6.wav)
+;  SetEquivalentUnit(FGSPA)
+  SetSide(1)
+  SetCost(1300 39)
+  UseEffects(Hover)
+  SetMoveMode(Hover)
+  SetStrength(133)
+  SetPhysics(10 6)
+  SetHitSize(15)
+  SetSeeingRange(9)
+  SetVulnerability(TankPlating 100)
+  CanAlternate(ImpShieldedSPA 2)
+  ;SetHealthExplosion(0 eodeblg3_explosion)
+  ;©2001 by PôWâ
+  SetRequirements {
+    SetType(1017)
+    SetPrereqs(11007)
+    SetMaker(11006 11007)
+    SetTechLevel(85)
+  }
+  SetRundownInfo {
+    SetAttack(0)
+    SetDefence(100)
+    SetSquishSound("gxscmdc0.wav")
+  }
+  SetShadowImage(uiiarst0.spr)
+  AddPart {
+    SetRotationRate(10)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(uiiarst0.spr)
+    SetMoveAnimation(0)
+    SetHealthExplosion(60 smor_explosion attached)
+    SetHealthExplosion(30 smallfired_explosion attached)
+    SetHealthExplosion(0 death_with_sparks_explosion unattached)
+    AddWeapon(IMPArtilleryShell 1 0)
+  }
+}
+
+; TOGRAN FREEDOM GUARD: SPA
+
+DefineUnitType(TFGSPA)
+{
+  SetDescription(Hellstorm_Artillery)
+  SetMenuImage(uffarmn0.spr)
+  SetSelectSounds(gvfarsl0.wav gvfarsl1.wav gvfarsl2.wav gvfarsl3.wav)
+  SetResponseSounds(gvfarrl0.wav gvfarrl1.wav gvfarrl2.wav gvfarrl3.wav)
+;  SetEquivalentUnit(IMPSPA)
+  SetSide(3)
+  SetCost(1100 33)
+  UseEffects(Track)
+  SetMoveMode(Ground)
+  SetStrength(133)
+  SetPhysics(10 8)
+  SetHitSize(15)
+  SetSeeingRange(9)
+  SetVulnerability(TankPlatingWet 100)
+  ;SetHealthExplosion(0 eodeblg3_explosion)
+  SetRequirements {
+    SetType(40527)
+    SetPrereqs(40014)
+    SetMaker(40013 40014)
+    SetTechLevel(85)
+  }
+  SetRundownInfo {
+    SetAttack(0)
+    SetDefence(100)
+    SetSquishSound("gxscmdc0.wav")
+  }
+  SetShadowImage(uffarst0.spr)
+  AddPart {
+    SetRotationRate(10)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(uffarst0.spr)
+    SetMoveAnimation(0)
+    SetHealthExplosion(60 smor_explosion attached)
+    SetHealthExplosion(30 smallfired_explosion attached)
+    SetHealthExplosion(0 death_with_sparks_explosion unattached)
+    AddWeapon(ArtilleryShell 1 0)
+  }
+}
+
+; TOGRAN IMPERIUM: SCARAB
+
+DefineUnitType(TIMPSPA)
+{
+  SetDescription(S_C_A_R_A_B)
+  SetMenuImage(uiiarmn0.spr)
+  SetSelectSounds(gvig1sl0.wav gvig1sl1.wav gvig1sl2.wav gvig1sl3.wav)
+  SetResponseSounds(gvig1rl0.wav gvig1rl1.wav gvig1rl2.wav gvig1rl3.wav)
+;  SetEquivalentUnit(FGSPA)
+  SetSide(3)
+  SetCost(1300 39)
+  UseEffects(Hover)
+  SetMoveMode(Hover)
+  SetStrength(133)
+  SetPhysics(10 6)
+  SetHitSize(15)
+  SetSeeingRange(9)
+  SetVulnerability(TankPlating 100)
+  CanAlternate(ImpShieldedSPA 0)
+  ;SetHealthExplosion(0 eodeblg3_explosion)
+  SetRequirements {
+    SetType(40631)
+    SetPrereqs(40012)
+    SetMaker(40011 40012)
+    SetTechLevel(85)
+  }
+  SetRundownInfo {
+    SetAttack(0)
+    SetDefence(100)
+    SetSquishSound("gxscmdc0.wav")
+  }
+  SetShadowImage(uiiarst0.spr)
+  AddPart {
+    SetRotationRate(10)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(uiiarst0.spr)
+    SetMoveAnimation(0)
+    SetHealthExplosion(60 smor_explosion attached)
+    SetHealthExplosion(30 smallfired_explosion attached)
+    SetHealthExplosion(0 eobpfsm4_explosion unattached)
+    AddWeapon(IMPArtilleryShell 1 0)
+  }
+}
+
+; FREEDOM GUARD: SPA
+
+DefineUnitType(FGXSPA)
+{
+  SetDescription(Hellstorm_Artillery)
+  SetMenuImage(uffarmn0.spr)
+  SetSelectSounds(gvfarsl0.wav gvfarsl1.wav gvfarsl2.wav gvfarsl3.wav)
+  SetResponseSounds(gvfarrl0.wav gvfarrl1.wav gvfarrl2.wav gvfarrl3.wav)
+;  SetEquivalentUnit(IMPSPA)
+  SetSide(4)
+  SetCost(1100 33)
+  UseEffects(Track)
+  SetMoveMode(Ground)
+  SetStrength(133)
+  SetPhysics(10 8)
+  SetHitSize(15)
+  SetSeeingRange(9)
+  SetVulnerability(TankPlatingWet 100)
+  ;SetHealthExplosion(0 eodeblg3_explosion)
+  SetRequirements {
+    SetType(21019)
+    SetPrereqs(20007)
+    SetMaker(20006 20007)
+    SetTechLevel(85)
+  }
+  SetRundownInfo {
+    SetAttack(0)
+    SetDefence(100)
+    SetSquishSound("gxscmdc0.wav")
+  }
+  SetShadowImage(uffarst0.spr)
+  AddPart {
+    SetRotationRate(10)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(uffarst0.spr)
+    SetMoveAnimation(0)
+    SetHealthExplosion(60 smor_explosion attached)
+    SetHealthExplosion(30 smallfired_explosion attached)
+    SetHealthExplosion(0 death_with_sparks_explosion unattached)
+    AddWeapon(ArtilleryShell 1 0)
+  }
+}
+
+; IMPERIUM: SCARAB
+
+DefineUnitType(SHSPA)
+{
+  SetDescription(S_C_A_R_A_B)
+  SetMenuImage(uiiarmn0.spr)
+  SetSelectSounds(gvig1sl0.wav gvig1sl1.wav gvig1sl2.wav gvig1sl3.wav)
+  SetResponseSounds(gvig1rl0.wav gvig1rl1.wav gvig1rl2.wav gvig1rl6.wav)
+;  SetEquivalentUnit(FGSPA)
+  SetSide(5)
+  SetCost(1300 39)
+  UseEffects(Hover)
+  SetMoveMode(Hover)
+  SetStrength(133)
+  SetPhysics(10 6)
+  SetHitSize(15)
+  SetSeeingRange(9)
+  SetVulnerability(TankPlating 100)
+  CanAlternate(SHShieldedSPA 2)
+  ;SetHealthExplosion(0 eodeblg3_explosion)
+  SetRequirements {
+    SetType(31017)
+    SetPrereqs(30007)
+    SetMaker(30006 30007)
+    SetTechLevel(85)
+  }
+  SetRundownInfo {
+    SetAttack(0)
+    SetDefence(100)
+    SetSquishSound("gxscmdc0.wav")
+  }
+  SetShadowImage(uiiarst0.spr)
+  AddPart {
+    SetRotationRate(10)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(uiiarst0.spr)
+    SetMoveAnimation(0)
+    SetHealthExplosion(60 smor_explosion attached)
+    SetHealthExplosion(30 smallfired_explosion attached)
+    SetHealthExplosion(0 death_with_sparks_explosion unattached)
+    AddWeapon(IMPArtilleryShell 1 0)
+  }
+}
+
+; ©2001 by PôWâ

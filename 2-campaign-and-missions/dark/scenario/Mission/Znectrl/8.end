@@ -1,0 +1,932 @@
+DefineEndCondTree( Time_Limit )
+{
+  ; This allows time to pass :-P 
+  DefineCondState()
+  {
+    DefineCondition( 0 0 0 0 FileName )
+    {
+      CritKillAll()
+      ;; Criteria
+    }
+    DefineCondition( 2 0 0 0 FileName )
+    {
+      CritTimer( 2000 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; This tests the first region 
+  DefineCondState()
+  {
+    DefineCondition( 3 0 0 0 FileName )
+    {
+      CritBuildBuilding( tih3 50 1 )
+      ;; Criteria
+    }
+    DefineCondition( 4 0 0 0 FileName )
+    {
+      CritTimer( 10 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; Gives money and tests the second 
+  DefineCondState()
+  {
+    DefineCondition( 4 0 0 0 FileName )
+    {
+      CritTimer( 10 )
+      ;; Criteria
+    }
+    BonusCredits( 7 10000 )
+    ;; State_Actions
+  }
+
+  ; Doesn't give money and tests the second!! 
+  DefineCondState()
+  {
+    DefineCondition( 5 0 0 0 FileName )
+    {
+      CritBuildBuilding( tih3 51 1 )
+      ;; Criteria
+    }
+    DefineCondition( 6 0 0 0 FileName )
+    {
+      CritTimer( 10 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+  
+  ;5
+  DefineCondState()
+  {
+    DefineCondition( 6 0 0 0 FileName )
+    {
+      CritTimer( 10 )
+      ;; Criteria
+    }
+    BonusCredits( 7 10000 )
+    ;; State_Actions
+  }
+ 
+ ;6 
+ DefineCondState()
+  {
+    DefineCondition( 7 0 0 0 FileName )
+    {
+      CritBuildBuilding( tih3 52 1 )
+      ;; Criteria
+    }
+    DefineCondition( 8 0 0 0 FileName )
+    {
+      CritTimer( 10 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ;7
+  DefineCondState()
+  {
+    DefineCondition( 8 0 0 0 FileName )
+    {
+      CritTimer( 10 )
+      ;; Criteria
+    }
+    BonusCredits( 7 10000 )
+    ;; State_Actions
+  }
+ 
+  ;8
+  DefineCondState()
+  {
+    DefineCondition( 9 0 0 0 FileName )
+    {
+      CritBuildBuilding( tih3 53 1 )
+      ;; Criteria
+    }
+    DefineCondition( 10 0 0 0 FileName )
+    {
+      CritTimer( 10 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ;9
+  DefineCondState()
+  {
+    DefineCondition( 10 0 0 0 FileName )
+    {
+      CritTimer( 10 )
+      ;; Criteria
+    }
+    BonusCredits( 7 10000 )
+    ;; State_Actions
+  }
+ 
+  ;10
+  DefineCondState()
+  {
+    DefineCondition( 11 0 0 0 FileName )
+    {
+      CritBuildBuilding( tih3 54 1 )
+      ;; Criteria
+    }
+    DefineCondition( 12 0 0 0 FileName )
+    {
+      CritTimer( 10 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+  
+  ;11
+  DefineCondState()
+  {
+    DefineCondition( 12 0 0 0 FileName )
+    {
+      CritTimer( 10 )
+      ;; Criteria
+    }
+    BonusCredits( 7 10000 )
+    ;; State_Actions
+  }
+ 
+  ;12
+  DefineCondState()
+  {
+    DefineCondition( 13 0 0 0 FileName )
+    {
+      CritBuildBuilding( tih3 55 1 )
+      ;; Criteria
+    }
+    DefineCondition( 14 0 0 0 FileName )
+    {
+      CritTimer( 10 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+  
+  ;13
+  DefineCondState()
+  {
+    DefineCondition( 14 0 0 0 FileName )
+    {
+      CritTimer( 10 )
+      ;; Criteria
+    }
+    BonusCredits( 7 10000 )
+    ;; State_Actions
+  }
+ 
+  ;14
+  DefineCondState()
+  {
+    DefineCondition( 15 0 0 0 FileName )
+    {
+      CritBuildBuilding( tih3 56 1 )
+      ;; Criteria
+    }
+    DefineCondition( 16 0 0 0 FileName )
+    {
+      CritTimer( 10 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+  
+  ;15
+  DefineCondState()
+  {
+    DefineCondition( 16 0 0 0 FileName )
+    {
+      CritTimer( 10 )
+      ;; Criteria
+    }
+    BonusCredits( 7 10000 )
+    ;; State_Actions
+  }
+ 
+  ;16
+  DefineCondState()
+  {
+    DefineCondition( 17 0 0 0 FileName )
+    {
+      CritBuildBuilding( tih3 57 1 )
+      ;; Criteria
+    }
+    DefineCondition( 18 0 0 0 FileName )
+    {
+      CritTimer( 10 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ;17
+  DefineCondState()
+  {
+    DefineCondition( 18 0 0 0 FileName )
+    {
+      CritTimer( 10 )
+      ;; Criteria
+    }
+    BonusCredits( 7 10000 )
+    ;; State_Actions
+  }
+ 
+  ;18
+  DefineCondState()
+  {
+    DefineCondition( 19 0 0 0 FileName )
+    {
+      CritBuildBuilding( tih3 58 1 )
+      ;; Criteria
+    }
+    DefineCondition( 20 0 0 0 FileName )
+    {
+      CritTimer( 10 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+  ;19
+  DefineCondState()
+  {
+    DefineCondition( 20 0 0 0 FileName )
+    {
+      CritTimer( 10 )
+      ;; Criteria
+    }
+    BonusCredits( 7 10000 )
+    ;; State_Actions
+  }
+ 
+  ;20
+  DefineCondState()
+  {
+    DefineCondition( 21 0 0 0 FileName )
+    {
+      CritBuildBuilding( tih3 59 1 )
+      ;; Criteria
+    }
+    DefineCondition( 22 0 0 0 FileName )
+    {
+      CritTimer( 10 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+  ;21
+  DefineCondState()
+  {
+    DefineCondition( 22 0 0 0 FileName )
+    {
+      CritTimer( 10 )
+      ;; Criteria
+    }
+    BonusCredits( 7 10000 )
+    ;; State_Actions
+  }
+ 
+  ;22
+  DefineCondState()
+  {
+    DefineCondition( 23 0 0 0 FileName )
+    {
+      CritBuildBuilding( tih3 60 1 )
+      ;; Criteria
+    }
+    DefineCondition( 24 0 0 0 FileName )
+    {
+      CritTimer( 10 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+  ;23
+  DefineCondState()
+  {
+    DefineCondition( 24 0 0 0 FileName )
+    {
+      CritTimer( 10 )
+      ;; Criteria
+    }
+    BonusCredits( 7 10000 )
+    ;; State_Actions
+  }
+ 
+  ;24
+  DefineCondState()
+  {
+    DefineCondition( 25 0 0 0 FileName )
+    {
+      CritBuildBuilding( tih3 61 1 )
+      ;; Criteria
+    }
+    DefineCondition( 26 0 0 0 FileName )
+    {
+      CritTimer( 10 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+  ;25
+  DefineCondState()
+  {
+    DefineCondition( 26 0 0 0 FileName )
+    {
+      CritTimer( 10 )
+      ;; Criteria
+    }
+    BonusCredits( 7 10000 )
+    ;; State_Actions
+  }
+ 
+  ;26
+  DefineCondState()
+  {
+    DefineCondition( 27 0 0 0 FileName )
+    {
+      CritBuildBuilding( tih3 62 1 )
+      ;; Criteria
+    }
+    DefineCondition( 28 0 0 0 FileName )
+    {
+      CritTimer( 10 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+  ;27
+  DefineCondState()
+  {
+    DefineCondition( 28 0 0 0 FileName )
+    {
+      CritTimer( 10 )
+      ;; Criteria
+    }
+    BonusCredits( 7 10000 )
+    ;; State_Actions
+  }
+ 
+  ;28
+  DefineCondState()
+  {
+    DefineCondition( 29 0 0 0 FileName )
+    {
+      CritBuildBuilding( tih3 63 1 )
+      ;; Criteria
+    }
+    DefineCondition( 30 0 0 0 FileName )
+    {
+      CritTimer( 10 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+  ;29
+  DefineCondState()
+  {
+    DefineCondition( 30 0 0 0 FileName )
+    {
+      CritTimer( 10 )
+      ;; Criteria
+    }
+    BonusCredits( 7 10000 )
+    ;; State_Actions
+  }
+ 
+  ;30
+  DefineCondState()
+  {
+    DefineCondition( 31 0 0 0 FileName )
+    {
+      CritBuildBuilding( tih3 64 1 )
+      ;; Criteria
+    }
+    DefineCondition( 32 0 0 0 FileName )
+    {
+      CritTimer( 10 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+  
+  ;31
+  DefineCondState()
+  {
+    DefineCondition( 32 0 0 0 FileName )
+    {
+      CritTimer( 10 )
+      ;; Criteria
+    }
+    BonusCredits( 7 10000 )
+    ;; State_Actions
+  }
+ 
+  ;32
+  DefineCondState()
+  {
+    DefineCondition( 33 0 0 0 FileName )
+    {
+      CritBuildBuilding( tih3 65 1 )
+      ;; Criteria
+    }
+    DefineCondition( 34 0 0 0 FileName )
+    {
+      CritTimer( 10 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+  ;33
+  DefineCondState()
+  {
+    DefineCondition( 34 0 0 0 FileName )
+    {
+      CritTimer( 10 )
+      ;; Criteria
+    }
+    BonusCredits( 7 10000 )
+    ;; State_Actions
+  }
+ 
+  ;34
+  DefineCondState()
+  {
+    DefineCondition( 35 0 0 0 FileName )
+    {
+      CritBuildBuilding( tih3 66 1 )
+      ;; Criteria
+    }
+    DefineCondition( 36 0 0 0 FileName )
+    {
+      CritTimer( 10 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+  ;35
+  DefineCondState()
+  {
+    DefineCondition( 36 0 0 0 FileName )
+    {
+      CritTimer( 10 )
+      ;; Criteria
+    }
+    BonusCredits( 7 10000 )
+    ;; State_Actions
+  }
+ 
+  ;36
+  DefineCondState()
+  {
+    DefineCondition( 37 0 0 0 FileName )
+    {
+      CritBuildBuilding( tih3 67 1 )
+      ;; Criteria
+    }
+    DefineCondition( 38 0 0 0 FileName )
+    {
+      CritTimer( 10 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+  ;37
+  DefineCondState()
+  {
+    DefineCondition( 38 0 0 0 FileName )
+    {
+      CritTimer( 10 )
+      ;; Criteria
+    }
+    BonusCredits( 7 10000 )
+    ;; State_Actions
+  }
+ 
+  ;38
+  DefineCondState()
+  {
+    DefineCondition( 39 0 0 0 FileName )
+    {
+      CritBuildBuilding( tih3 68 1 )
+      ;; Criteria
+    }
+    DefineCondition( 40 0 0 0 FileName )
+    {
+      CritTimer( 10 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+  ;39
+  DefineCondState()
+  {
+    DefineCondition( 40 0 0 0 FileName )
+    {
+      CritTimer( 10 )
+      ;; Criteria
+    }
+    BonusCredits( 7 10000 )
+    ;; State_Actions
+  }
+ 
+  ;40
+  DefineCondState()
+  {
+    DefineCondition( 41 0 0 0 FileName )
+    {
+      CritBuildBuilding( tih3 69 1 )
+      ;; Criteria
+    }
+    DefineCondition( 42 0 0 0 FileName )
+    {
+      CritTimer( 10 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+  ;41
+  DefineCondState()
+  {
+    DefineCondition( 42 0 0 0 FileName )
+    {
+      CritTimer( 10 )
+      ;; Criteria
+    }
+    BonusCredits( 7 10000 )
+    ;; State_Actions
+  }
+ 
+  ;42
+  DefineCondState()
+  {
+    DefineCondition( 43 0 0 0 FileName )
+    {
+      CritBuildBuilding( tih3 70 1 )
+      ;; Criteria
+    }
+    DefineCondition( 44 0 0 0 FileName )
+    {
+      CritTimer( 10 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+  ;43
+  DefineCondState()
+  {
+    DefineCondition( 44 0 0 0 FileName )
+    {
+      CritTimer( 10 )
+      ;; Criteria
+    }
+    BonusCredits( 7 10000 )
+    ;; State_Actions
+  }
+ 
+  ;44
+  DefineCondState()
+  {
+    DefineCondition( 45 0 0 0 FileName )
+    {
+      CritBuildBuilding( tih3 71 1 )
+      ;; Criteria
+    }
+    DefineCondition( 46 0 0 0 FileName )
+    {
+      CritTimer( 10 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+  
+  ;45
+  DefineCondState()
+  {
+    DefineCondition( 46 0 0 0 FileName )
+    {
+      CritTimer( 10 )
+      ;; Criteria
+    }
+    BonusCredits( 7 10000 )
+    ;; State_Actions
+  }
+ 
+  ;46
+  DefineCondState()
+  {
+    DefineCondition( 47 0 0 0 FileName )
+    {
+      CritBuildBuilding( tih3 72 1 )
+      ;; Criteria
+    }
+    DefineCondition( 48 0 0 0 FileName )
+    {
+      CritTimer( 10 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ;47
+  DefineCondState()
+  {
+    DefineCondition( 48 0 0 0 FileName )
+    {
+      CritTimer( 10 )
+      ;; Criteria
+    }
+    BonusCredits( 7 10000 )
+    ;; State_Actions
+  }
+ 
+  ;48
+  DefineCondState()
+  {
+    DefineCondition( 49 0 0 0 FileName )
+    {
+      CritBuildBuilding( tih3 73 1 )
+      ;; Criteria
+    }
+    DefineCondition( 50 0 0 0 FileName )
+    {
+      CritTimer( 10 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+  
+  ;49
+  DefineCondState()
+  {
+    DefineCondition( 50 0 0 0 FileName )
+    {
+      CritTimer( 10 )
+      ;; Criteria
+    }
+    BonusCredits( 7 10000 )
+    ;; State_Actions
+  }
+ 
+  ;50
+  DefineCondState()
+  {
+    DefineCondition( 51 0 0 0 FileName )
+    {
+      CritBuildBuilding( tih3 74 1 )
+      ;; Criteria
+    }
+    DefineCondition( 52 0 0 0 FileName )
+    {
+      CritTimer( 10 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+  
+  ;51
+  DefineCondState()
+  {
+    DefineCondition( 52 0 0 0 FileName )
+    {
+      CritTimer( 10 )
+      ;; Criteria
+    }
+    BonusCredits( 7 10000 )
+    ;; State_Actions
+  }
+ 
+  ;52
+  DefineCondState()
+  {
+    DefineCondition( 53 0 0 0 FileName )
+    {
+      CritBuildBuilding( tih3 75 1 )
+      ;; Criteria
+    }
+    DefineCondition( 54 0 0 0 FileName )
+    {
+      CritTimer( 10 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+  
+  ;53
+  DefineCondState()
+  {
+    DefineCondition( 54 0 0 0 FileName )
+    {
+      CritTimer( 10 )
+      ;; Criteria
+    }
+    BonusCredits( 7 10000 )
+    ;; State_Actions
+  }
+ 
+  ;54
+  DefineCondState()
+  {
+    DefineCondition( 55 0 0 0 FileName )
+    {
+      CritBuildBuilding( tih3 76 1 )
+      ;; Criteria
+    }
+    DefineCondition( 56 0 0 0 FileName )
+    {
+      CritTimer( 10 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+  
+  ;55
+  DefineCondState()
+  {
+    DefineCondition( 56 0 0 0 FileName )
+    {
+      CritTimer( 10 )
+      ;; Criteria
+    }
+    BonusCredits( 7 10000 )
+    ;; State_Actions
+  }
+ 
+  ;56
+  DefineCondState()
+  {
+    DefineCondition( 57 0 0 0 FileName )
+    {
+      CritBuildBuilding( tih3 77 1 )
+      ;; Criteria
+    }
+    DefineCondition( 58 0 0 0 FileName )
+    {
+      CritTimer( 10 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+  
+  ;57
+  DefineCondState()
+  {
+    DefineCondition( 58 0 0 0 FileName )
+    {
+      CritTimer( 10 )
+      ;; Criteria
+    }
+    BonusCredits( 7 10000 )
+    ;; State_Actions
+  }
+ 
+  ;58
+  DefineCondState()
+  {
+    DefineCondition( 59 0 0 0 FileName )
+    {
+      CritBuildBuilding( tih3 78 1 )
+      ;; Criteria
+    }
+    DefineCondition( 60 0 0 0 FileName )
+    {
+      CritTimer( 10 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+  
+  ;59
+  DefineCondState()
+  {
+    DefineCondition( 60 0 0 0 FileName )
+    {
+      CritTimer( 10 )
+      ;; Criteria
+    }
+    BonusCredits( 7 10000 )
+    ;; State_Actions
+  }
+ 
+  ;60
+  DefineCondState()
+  {
+    DefineCondition( 61 0 0 0 FileName )
+    {
+      CritBuildBuilding( tih3 79 1 )
+      ;; Criteria
+    }
+    DefineCondition( 62 0 0 0 FileName )
+    {
+      CritTimer( 10 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+  
+  ;61
+  DefineCondState()
+  {
+    DefineCondition( 62 0 0 0 FileName )
+    {
+      CritTimer( 10 )
+      ;; Criteria
+    }
+    BonusCredits( 7 10000 )
+    ;; State_Actions
+  }
+ 
+  ;62
+  DefineCondState()
+  {
+    DefineCondition( 63 0 0 0 FileName )
+    {
+      CritBuildBuilding( tih3 81 1 )
+      ;; Criteria
+    }
+    DefineCondition( 64 0 0 0 FileName )
+    {
+      CritTimer( 10 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+  
+  ;63
+  DefineCondState()
+  {
+    DefineCondition( 64 0 0 0 FileName )
+    {
+      CritTimer( 10 )
+      ;; Criteria
+    }
+    BonusCredits( 7 10000 )
+    ;; State_Actions
+  }
+ 
+  ;64
+  DefineCondState()
+  {
+    DefineCondition( 65 0 0 0 FileName )
+    {
+      CritBuildBuilding( tih3 83 1 )
+      ;; Criteria
+    }
+    DefineCondition( 66 0 0 0 FileName )
+    {
+      CritTimer( 10 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+  
+  ;65
+  DefineCondState()
+  {
+    DefineCondition( 66 0 0 0 FileName )
+    {
+      CritTimer( 10 )
+      ;; Criteria
+    }
+    BonusCredits( 7 10000 )
+    ;; State_Actions
+  }
+
+  ;66
+  DefineCondState()
+  {
+    DefineCondition( 67 0 0 0 FileName )
+    {
+      CritBuildBuilding( tih3 82 1 )
+      ;; Criteria
+    }
+    DefineCondition( 1 0 0 0 FileName )
+    {
+      CritTimer( 10 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+  
+  ;67
+  DefineCondState()
+  {
+    DefineCondition( 1 0 0 0 FileName )
+    {
+      CritTimer( 10 )
+      ;; Criteria
+    }
+    BonusCredits( 7 10000 )
+    ;; State_Actions
+  }
+ 
+  ;; State
+}

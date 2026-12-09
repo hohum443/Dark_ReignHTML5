@@ -1,0 +1,73 @@
+DefineAICondTree()
+{
+  DefineCondState()
+  {
+    DefineCondition( 2 0 0 0 FileName  )
+    {
+      CritOR()
+      {
+        CritEnemyInRegion( 3701 )
+        CritEnemyInRegion( 3700 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    DefineCondition( 3 0 0 0 FileName  )
+    {
+      CritONCE()
+      {
+        CritTimerGame( 50 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    DefineCondition( 4 0 0 0 FileName  )
+    {
+      CritONCE()
+      {
+        CritTimerGame( 6000 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    DefineCondition( 0 0 0 0 FileName  )
+    {
+      CritKillAll()
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  DefineCondState()
+  {
+    AdjustRegionPri( 3700 100 100 300 )
+    AdjustRegionPri( 3702 100 100 300 )
+    AdjustRegionPri( 3701 100 100 300 )
+    AdjustRegionPri( 8740 110 400 2000 )
+    ;; State_Actions
+  }
+
+  DefineCondState()
+  {
+    SetAIPFile( backstart.aip  )
+    DefineCondition( 4 0 0 0 FileName  )
+    {
+      CritTimer( 3000 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  DefineCondState()
+  {
+    SetAIPFile( backAI.aip  )
+    DefineCondition( 1 0 0 0 FileName  )
+    {
+      CritTimer( 100000 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ;; State
+}

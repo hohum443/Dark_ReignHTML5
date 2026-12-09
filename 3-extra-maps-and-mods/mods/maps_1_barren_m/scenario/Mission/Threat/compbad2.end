@@ -1,0 +1,70 @@
+DefineEndCondTree( Time_Limit )
+{
+  DefineCondState()
+  {
+    ;Set Alliances to be ally with other enemy comp, enemy with players, and nuetral to rest
+    SetAlliance( 0 0 2 2 1 1 1 1 )
+    ;If all good guy units die, comp wins untill...
+    DefineCondition( 0 0 0 0 FileName  )
+    {
+      CritKillEnemyUnits( 100 )
+      ;; Criteria
+    }
+    ;Destroy These buildings..
+    DefineCondition( 2 0 0 0 FileName  )
+    {
+      CritDestroyBuilding()
+      {
+        18963 
+        10752 
+        ;; Building_ID
+      }
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+  
+  ;..Release tanks to destroy rigs! Follow path!
+  DefineCondState()
+  { 
+    TriggerSpecialForces( 50 16924 )
+    DefineCondition( 3 0 0 0 FileName  )
+    {  
+	CritMoveUnitsToRegion( 16924 1 )
+	{
+	27331
+	27325
+	27328
+	27322
+	;; Unit_ID
+	}
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ;Continue along path..
+  DefineCondState()
+  {
+    TriggerSpecialForces( 50 27334 )
+    DefineCondition( 4 0 0 0 FileName  )
+    {
+      CritMoveUnitsToRegion( 27334 1 )
+	{
+	27331
+	27325
+	27328
+	27322	
+	;; Unit_ID
+	}
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+  
+  ;Continue along path.. again... This file becomes useless afterwards! =P
+  DefineCondState()
+  {
+    TriggerSpecialForces( 50 27335 )
+    ;; State_Actions
+  }

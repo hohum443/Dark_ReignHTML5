@@ -1,0 +1,159 @@
+DefineAICondTree()
+{
+  DefineCondState()
+  {
+    DefineCondition( 2 0 0 0 FileName  )
+    {
+      CritONCE()
+      {
+        CritDestroyTeamBuildings( 6 25 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    AdjustRegionPri( 3092 5000 1500 3500 )
+    DefineCondition( 3 0 0 0 FileName  )
+    {
+      CritONCE()
+      {
+        CritTeamInRegion( 3095 0 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    DefineCondition( 4 0 0 0 FileName  )
+    {
+      CritONCE()
+      {
+        CritTeamInRegion( 3096 0 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    DefineCondition( 5 0 0 0 FileName  )
+    {
+      CritONCE()
+      {
+        CritTimer( 15 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    AdjustRegionPri( 3196 -2200 1500 2500 )
+    AdjustRegionPri( 3198 -2200 1500 2500 )
+    DefineCondition( 6 0 0 0 FileName  )
+    {
+      CritONCE()
+      {
+        CritTimerGame( 5000 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    DefineCondition( 7 0 0 0 FileName )
+    {
+      CritONCE()
+      {
+        CritTimerGame( 15000 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    DefineCondition( 8 0 0 0 FileName )
+    {
+      CritONCE()
+      {
+        CritTimerGame( 40000 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 2 is a base defense mode 
+  DefineCondState()
+  {
+    SetAIPFile( Sh7defcp.aip  )
+    DefineCondition( 1 0 0 0 FileName  )
+    {
+      CritTimer( 15 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 3 
+  DefineCondState()
+  {
+    AdjustRegionPri( 3099 3000 1500 2500 )
+    DefineCondition( 1 0 0 0 FileName  )
+    {
+      CritTimer( 20 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 4 
+  DefineCondState()
+  {
+    AdjustRegionPri( 3098 3500 1500 2500 )
+    DefineCondition( 1 0 0 0 FileName  )
+    {
+      CritTimer( 20 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 5 sets the first aip 
+  DefineCondState()
+  {
+    SetAIPFile( Sh7comps.aip  )
+    DefineCondition( 1 0 0 0 FileName  )
+    {
+      CritTimer( 15 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 6 launches a special forces attack to keep the player on his toes 
+  DefineCondState()
+  {
+    TriggerSpecialForces( 400 3092 )
+    DefineCondition( 1 0 0 0 FileName  )
+    {
+      CritTimer( 25 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 7 launches another special forces attack 
+  DefineCondState()
+  {
+    TriggerSpecialForces( 500 3092 )
+    DefineCondition( 1 0 0 0 FileName )
+    {
+      CritTimer( 25 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 8 launches the final Special force attack 
+  DefineCondState()
+  {
+    TriggerSpecialForces( 600 3092 )
+    DefineCondition( 1 0 0 0 FileName )
+    {
+      CritTimer( 25 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ;; State
+}

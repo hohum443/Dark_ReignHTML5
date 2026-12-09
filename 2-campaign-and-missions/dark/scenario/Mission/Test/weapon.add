@@ -1,0 +1,168 @@
+; Weapon Definitions File
+;
+;DefineWeapon(RailGun)
+;{
+;  SetMovement(Linear)    		; Linear or Homing
+;  SetAnimation(projectile_animation)   ; animation to show while in flight
+;  SetAttributes(0 5 0 13 2000)    	; minimum range, maximum range, maxammo, firedelay(game cycles), energypershot
+;  SetSpeed(10.0  0.0  1000.0 1)  	; InitialSpeed, acceleration, maxspeed, rotationalspeed
+;  SetOffense(E1 11 8)  		; offense_category, offense_strength , area_effect
+;  SetHitExplosion(explosion) 		; explosion played when the projectile hits
+;  SetFireSound(gfwneutc.wav 127)	; (sound.wav volume_level) 127 is max volume level
+;  CanShootGround() 			; this weapon can attack an empty tile square
+;  CanShootGroundUnit() 		; This weapon can shoot ground units
+;  CanShootBuilding()                 	; This Weapon can attack Buildings
+;  CanShootFlyer()			; This Weapon can attack Flyers
+;  CanOnlyShootHumans()			; This weapon can only attack human units
+;  CanOnlyShootNonHumans()		; This weapon can only attack non-human units
+;  CanCancelBoosting()			; This weapon's attack cancels the boosting effect of a
+;  CanShootIndirect()			; This weapon can shoot at indirect targets
+;  PersistentDamage(10 5 C1 3 50)       ; This Weapon causes persistent damage after its initial
+;					; attack, (number_of_times_to_attack cycles_between_each_attack
+; 					; offense_category offense_strength, area_effect)
+;  SetBooster(200 100 0.5 1)
+;					; SetBooster options:
+;					;-Hitpoint Bonus
+;					; Bonus amount hitpoints are boosted by
+;					;-Time Boosted
+;					; No. cycles which boost is effective (~30 cycles/sec)
+;					;-Fade Speed
+;					; Cycle speed at which boost is decremented, ie.
+;					; 2.0 = boost decremented 2 per cycle (fast fade)
+;					; 0.1 = boost decremented 1/10th per cycle (slow fade)
+;					; Is Deadly
+;					; 1 = Deadly (boost fades to death)
+;					; 0 = NonDeadly (boost fades to previous hitpoints);
+; 					; weapon using the SetBooster option
+;}
+;
+;
+; There are three other weapon types which are classed as special Weapons,
+; Vortex, Wave, and Shredder.
+
+
+; This Weapon is used by the Freedom Guard Shockwave (Computer)
+; FGShockWave fswv
+DefineWeapon(Wave2)
+{
+  SetMovement(Wave)
+  SetAttributes(0 24 0 0 100)
+  SetSpeed(2 25 10 0.0)
+  SetOffense(W1 17 5)
+  CanShootBuilding()
+  CanShootIndirect()
+  CanShootGround()
+}
+
+DefineWeapon(HadesNuke)
+{
+  SetMovement(Linear)
+  SetAnimation(eolaspr0_animation)
+  SetAttributes(3 50 0 450 2000)
+  SetSpeed(100.0 0.0 100.0 10)
+  SetOffense(E3 180 100)
+  SetHitExplosion(ecexpsp1_explosion)
+  CanShootGround()
+  SetFireSound(gxflkwc0.wav 80)
+  CanShootGroundUnit()
+  CanShootBuilding()
+  CanShootFlyer()
+}
+
+
+DefineWeapon(Nuke2)
+{
+   SetMovement(Wave)
+  SetAttributes(0 240 0 0 20000)
+  SetSpeed(2 25 10 0.0)
+  SetOffense(W1 17 5)
+  CanShootBuilding()
+  CanShootIndirect()
+  CanShootGround()
+}
+
+; IMPSkyFortress isky
+DefineWeapon(FortressCannon2)
+{
+  SetMovement(Homing)
+  SetAnimation(eoskypr0_animation)
+  SetAttributes(0 7 1 2 2000)
+  SetSpeed(35.0 0.0 100.0 1)
+  SetOffense(E3 650 36)
+  SetHitExplosion(fortress_hit_explosion)
+  CanShootGround()
+  CanShootGroundUnit()
+  SetFireSound(gxskywc0.wav 80)
+  CanShootBuilding()
+}
+
+
+;This weapon is used by the Freedom Guard Raider, Imperium Guardian ,
+; Imperium Invader Troop Transport
+; FGRaider frad , IMPGuardian igrd , IMPITT iitt
+DefineWeapon(MP5)
+{
+  SetMovement(Linear)
+  SetAnimation(eolaspr2_animation)
+  SetAttributes(0 8 0 8 2000)
+  SetSpeed(40.0 0.0 1000.0 1)
+  SetOffense(E2 11 8)
+  SetHitExplosion(smalllaser_hitpuff_explosion)
+  CanShootGround()
+  CanShootGroundUnit() 
+  CanOnlyShootHumans()	
+;  CanShootFlyer()
+  SetFireSound(gxlgnwc0.wav 80)
+  IsSmartCollateral()
+  PersistentDamage(99 1 C1 3 50)
+}
+
+
+;This Weapon is used by the Freedom Guard Mercenary
+; FGMercenary fmrc
+DefineWeapon(LAW)
+{
+  SetMovement(Homing)
+  SetAnimation(eorgnpr5_animation)
+  SetAttributes(4 12 0 11 2000)
+  SetSpeed(20.0  0.0  1000.0 4)
+  SetOffense(E1 35 8)
+  SetHitExplosion(eorgnex2_explosion)
+  CanShootGroundUnit() 
+  CanOnlyShootNonHumans()
+  CanShootFlyer()
+  SetFireSound(gxmrcwc0.wav 127)
+  CanShootBuilding()
+  IsSmartCollateral()
+  PersistentDamage(30 8 C1 30 90)
+}
+
+; This weapon is used by the Imperium Temporal Rift Creator
+; IMPTemporalRiftCreator itrc
+DefineWeapon(Temporal2)
+{
+  SetMovement(Vortex)
+  SetAttributes(0 2 1 1 2000)
+  SetSpeed(40 0 0 1000.0)
+  SetOffense(V1 4 10.0)
+  CanShootGround()
+  CanShootGroundUnit()
+  CanShootIndirect()
+  CanShootFlyer()
+  CanShootBuilding()
+}
+
+DefineWeapon(Triple2)
+{
+  SetMovement(Linear)
+  SetAnimation(eorgnpr2_animation)
+  SetAttributes(1 8 0 20 2000)    ; range, maxammo, firedelay, energypershot
+  SetSpeed(20.0  0.0  1000.0 1)
+  SetOffense(E1 48 20)
+  SetHitExplosion(eorgnex0_explosion)
+  CanShootGround()
+  CanShootGroundUnit()
+  SetFireSound(gxtrtwc0.wav 127)
+  CanShootBuilding()
+  IsSmartCollateral()
+}

@@ -1,0 +1,32 @@
+DefineEndCondTree( 0 )
+{
+  ; State 1 - go to 2 if you destroy the Com link 
+  DefineCondState()
+  {
+    DefineCondition( 2 0 0 0 FileName )
+    {
+      CritDestroyBuilding()
+      {
+        70 
+        ;; Building_ID
+      }
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; state 2 - trigger messages, then win 
+  DefineCondState()
+  {
+    TriggerMessage( gvcomal6 )
+    TriggerMessage( gvcomal5 )
+    DefineCondition( 0 0 0 0 FileName )
+    {
+      CritTimer( 80 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ;; State
+}

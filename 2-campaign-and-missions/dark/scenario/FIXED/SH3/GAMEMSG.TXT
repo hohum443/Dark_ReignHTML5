@@ -1,0 +1,16 @@
+CreateMsg("GXEVAOC0")
+{
+  SetSound("GXEVAOC0.WAV")
+  QueueSound()
+}
+
+CreateMsg("MSG_FLEEINGANDROID")
+{
+  GetMLString(0)
+}
+
+CreateMsg("gvcomal3")
+{
+  SetSound("gvcomal3.WAV")
+  QueueSound()
+}

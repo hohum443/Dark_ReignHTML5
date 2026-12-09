@@ -1,0 +1,35 @@
+; Fooos sounds / triggers for text
+;
+;
+
+;
+;TEXT TRIGGERS
+;
+;
+CreateMsg("MSG_MISSIONSTART")
+{
+  SetSound("missionstart.WAV")
+  QueueSound()
+  GetMLString(0)
+}
+
+CreateMsg("MSG_TRIGGER2")
+{
+  SetSound("missionstart2.WAV")
+  QueueSound()
+  GetMLString(0)
+}
+
+CreateMsg("MSG_TRIGGER3")
+{
+  SetSound("missionstart2.WAV")
+  QueueSound()
+  GetMLString(0)
+}
+
+CreateMsg("MSG_TRIGGER4")
+{
+  SetSound("missionstart2.WAV")
+  QueueSound()
+  GetMLString(0)
+}

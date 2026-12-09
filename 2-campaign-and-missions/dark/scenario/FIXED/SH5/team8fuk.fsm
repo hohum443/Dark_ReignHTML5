@@ -1,0 +1,22 @@
+DefineAICondTree()
+{
+  ; This baby makes the rearming decks ally with the player (in state 4) 
+  DefineCondState()
+  {
+    DefineCondition( 2 0 0 0 FileName  )
+    {
+      CritTimerGame( 11000 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; 11000 cycles should synch this with the giving of hades bombers and the asssault by team 300 
+  DefineCondState()
+  {
+    SetAlliance( 2 1 1 1 1 1 1 1 )
+    ;; State_Actions
+  }
+
+  ;; State
+}

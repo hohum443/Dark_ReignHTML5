@@ -1,0 +1,27 @@
+DefineEndCondTree( Time_Limit )
+{
+  ; State 1 
+  DefineCondState()
+  {
+    DefineCondition( 2 0 0 0 FileName  )
+    {
+      CritMoveUnitsToRegion( 2427 1 )
+      {
+        2424 
+        ;; Unit_ID
+      }
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 2 
+  DefineCondState()
+  {
+    TriggerSpecialForces( 2012 1615 )
+    GiveSpecialForces( 2015 2 )
+    ;; State_Actions
+  }
+
+  ;; State
+}

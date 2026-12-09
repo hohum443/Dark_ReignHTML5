@@ -1,0 +1,135 @@
+DefineUnitType(Target)
+{
+  SetDescription(Target)
+  SetMenuImage(uocvmmn0.spr)
+  SetSelectSounds(gvcivsl0.wav gvcivsl1.wav gvcivsl2.wav)
+  SetResponseSounds(gvcivrl0.wav gvcivrl1.wav gvcivrl2.wav)
+  SetSide(3)
+  SetCost(5000 90)
+  UseEffects(Foot)
+  SetMoveMode(Ground)
+  SetStrength(999999999)
+  SetSelfHeal(1 1)
+  SetPhysics(1 10)
+  SetHitSize(5)
+  SetSeeingRange(10)
+  ChargeWeapon(50)
+  SetIdleAnimation(150 300 1 2)
+  SetVulnerability(ToughHumanWet 100)
+  IsHuman()
+  SetRequirements {
+    SetType(44332)
+    SetPrereqs(8008 40010)
+    SetMaker(40010 40009)
+  }
+  SetShadowImage(ucmensh0.spr)
+  SetRundownInfo {
+    SetAttack(0)
+    SetDefence(20)
+    SetSquishSound("gxscmdc0.wav")
+  }
+  AddPart {
+    SetRotationRate(30)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(uocvmst0.spr)
+    SetMoveAnimation(0)
+    SetStandingAnimation(3)
+    AddWeapon(TemporalRift 0 0)
+  }
+}
+
+
+DefineUnitType(IMPTachyonTank)
+{
+  SetDescription(Tachyon_Tank)
+  SetMenuImage(uitctmn0.spr)
+  SetResponseSounds(gvtctrl0.wav gvtctal2.wav gvtctrl2.wav gvtctrl3.wav)
+  SetSelectSounds(gvtctsl0.wav gvtctsl1.wav gvtctsl2.wav)
+;  SetEquivalentUnit(FGTripleRailHoverTank)
+  SetSide(1)
+  SetCost(0 1)
+  UseEffects(Hover)
+  SetMoveMode(Hover)
+  SetStrength(410)
+  SetPhysics(10 12)
+  SetHitSize(15)
+  SetSeeingRange(9)
+  SetVulnerability(TankPlating 100)
+  ;SetHealthExplosion(0 eodeblg3_explosion)
+  SetRequirements {
+    SetType(1012)
+    SetPrereqs()
+    SetMaker(11006 11007)
+    SetTechLevel(50)
+  }
+  SetRundownInfo {
+    SetAttack(0)
+    SetDefence(100)
+    SetSquishSound("gxscmdc0.wav")
+  }
+  SetShadowImage(uitctst0.spr)
+  AddPart {
+    SetRotationRate(10)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(uitctst0.spr)
+    SetMoveAnimation(0)
+    SetHealthExplosion(0 eobpfsm4_explosion unattached)
+  }
+  AddPart {
+    SetRotationRate(10)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(uitctac0.spr)
+    SetMoveAnimation(0)
+    AddWeapon(TachyonCannon 1 0 )
+    AddWeapon(SelfDestruct1 1 0)
+  }
+}
+
+
+;ออออออออออออออออออออออออออออออออออออออออออออออออ
+;þ IMPERIUM: Sky Fortress
+
+
+DefineUnitType(IMPSkyFortress)
+{
+  SetDescription(Sky_Fortress)
+  SetMenuImage(uiskymn0.spr)
+  SetResponseSounds(gvskyrl0.wav gvskyrl1.wav gvskyrl2.wav gvskyrl3.wav)
+  SetSelectSounds(gvskysl0.wav gvskysl2.wav gvskyal3.wav gvskyal4.wav)
+;  SetEquivalentUnit(FGDualSkyBike)
+  SetSide(1)
+  NoAutoTarget()
+  SetCost(0 2)
+  UseEffects(Flying)
+  SetMoveMode(Fly)
+  SetStrength(266)
+  SetPhysics(10 10)
+  SetHitSize(10)
+  SetSeeingRange(9)
+  ChargeWeapon(700)
+  SetVulnerability(FlyingArmour 100)
+  ;SetHealthExplosion(0 eodeblg3_explosion)
+  SetRequirements {
+    SetType(1018)
+    SetPrereqs()
+    SetMaker(11006 11007)
+    SetTechLevel(70)
+  }
+  SetShadowImage(uiskyst0.spr)
+  AddPart {
+    SetRotationRate(10)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(uiskyst0.spr)
+    SetMoveAnimation(0)
+    AddWeapon(FortressCannon 1 0)
+    SetHealthExplosion(60 smor_explosion attached)
+    SetHealthExplosion(30 smallfired_explosion attached)
+    SetHealthExplosion(0 death_with_sparks_explosion unattached)
+  }
+}
+
+

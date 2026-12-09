@@ -1,0 +1,219 @@
+;
+;Archimedes' amazingly powerful computer fsm!
+;
+DefineAICondTree()
+{
+  Description("IMP: This attacks with hardcore units including new ones!")
+  ;++++++++++++++++++State 1+++++++++++++++++++
+  ;Wait for the key 'RIG GIVING' units to die
+  ;Players will get rigs before moving to timed state
+  ;If a player attacks the enemy earlier, enemy will go into attack state
+  ;This state uses the, 'do nothing' aip file!
+  DefineCondState()
+  {
+    DefineCondition( 2 0 0 50 "youwin1.txt"  )
+    {
+      CritDestroyUnit()
+      {
+        10955 
+        10953 
+        ;Key units guarding the rigs!
+        ;; Unit_ID
+      }
+      ;; Criteria
+    }
+    DefineCondition( 3 0 0 50 "youwin1.txt"  )
+    {
+      CritOR()
+      {
+        CritTeamInRegion( 11995 0 )
+        CritOR()
+        {
+          CritTeamInRegion( 11995 1 )
+          CritOR()
+          {
+            CritTeamInRegion( 11996 0 )
+            CritOR()
+            {
+              CritTeamInRegion( 11996 1 )
+              CritOR()
+              {
+                CritTeamInRegion( 11997 1 )
+                CritTeamInRegion( 11997 0 )
+		;Enemy Territories, don't go there =)
+                ;; Criteria
+              }
+              ;; Criteria
+            }
+            ;; Criteria
+          }
+          ;; Criteria
+        }
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    SetAIPFile( Stand.aip  )
+    ;Aip file that makes computer sit still!
+    ;; State_Actions
+  }
+
+  ; ++++++++++++++++State 2+++++++++++++++++++
+  ;Wait some time so player can build before attacking
+  ;Or counterstrike if the player attacks!
+  DefineCondState()
+  {
+    DefineCondition( 3 0 0 50 "youwin1.txt"  )
+    {
+      CritOR()
+      {
+        CritTeamInRegion( 11995 0 )
+        CritOR()
+        {
+          CritTeamInRegion( 11995 1 )
+          CritOR()
+          {
+            CritTeamInRegion( 11996 0 )
+            CritOR()
+            {
+              CritTeamInRegion( 11996 1 )
+              CritOR()
+              {
+                CritTeamInRegion( 11997 0 )
+                CritOR()
+                {
+                  CritTeamInRegion( 11997 1 )
+                  CritTimer( 11000 )
+  		  ;!!!!!!!!!!!!!IMPORTANT!!!!!!!!!!!!!!!!
+		  ;THIS IS THE TOTAL TIME AFTER GETTING RIG BEFORE ENEMY ATTACKS
+		  ;!!!!!!!!!!!!!IMPORTANT!!!!!!!!!!!!!!!!
+		  ;Note: This value is entirely different from the message that the enemy is
+		  ;attacking timer, but is evaluated to be close to it from the player1.end file!
+                  ;; Criteria
+                }
+                ;; Criteria
+              }
+              ;; Criteria
+            }
+            ;; Criteria
+          }
+          ;; Criteria
+        }
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    AdjustRegionPri( 11076 100 10 100 )
+    ;This will make sure the enemy focuses generally on the rearm deck!
+    ;; State_Actions
+  }
+
+  ;++++++++++++++++++State 3+++++++++++++++++++++++
+  ;Enemy starts attacking, not in full scale yet!
+  ;Then the state waits for some of the plane reinforcements to move to their location
+  ;Once they do, state will be changed to full scale =D
+  ;It will also change to full scale if one of the arrays are destroyed early!
+  DefineCondState()
+  {
+    SetAIPFile( SAtt.aip  )
+    ;The attack file that controls the comp to attack in moderate amounts!
+    DefineCondition( 4 0 0 50 "youwin1.txt"  )
+    {
+      CritMoveUnitsToRegion( 11142 2 )
+      {
+        25131
+	25135
+	25129
+	25133
+	25117
+	25127
+	25123
+	25125
+	;Unit numbers of the reinforcement planes!
+        ;; Unit_ID
+      }
+      ;; Criteria
+    }
+    DefineCondition( 4 0 0 50 "youwin1.txt"  )
+    {
+      CritOR()
+      {
+        CritDestroyBuilding()
+        {
+          11258 
+	  ;One of the mission critical arrays
+          ;; Building_ID
+        }
+        CritDestroyBuilding()
+        {
+          11259 
+	  ;One of the mission critical arrays
+          ;; Building_ID
+        }
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    AdjustRegionPri( 11076 100 100 5000 )
+    ;Attack the Rearm deck!!
+    ;; State_Actions
+  }
+
+  ;++++++++++++State 4++++++++++++
+  ;The big attack State!!
+  ;Wait untill players kill both arrays before going to state6
+  ;Goto state 5 after some time to give units on enemy team orders to both defend the critical array,
+  ;and to attack the rearm deck! (May not really be necessary, but oh well!)
+  DefineCondState()
+  {
+    SetAIPFile( BigAtt.aip  )
+    AdjustRegionPri( 11996 50 25 5000 )
+    DefineCondition( 5 0 0 50 "youwin1.txt"  )
+    {
+      CritTimer( 1000 )
+      ;; Criteria
+    }
+    DefineCondition( 6 0 0 50 "youwin1.txt"  )
+    {
+      CritAND()
+      {
+        CritDestroyBuilding()
+        {
+          11258 
+          ;; Building_ID
+        }
+        CritDestroyBuilding()
+        {
+          11259 
+          ;; Building_ID
+        }
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ;++++++++++++++++State 5+++++++++++++++
+  ;Branch off of state 4, retutns to it after a short time
+  DefineCondState()
+  {
+    DefineCondition( 4 0 0 50 "youwin1.txt"  )
+    {
+      CritTimer( 1000 )
+      ;; Criteria
+    }
+    AdjustRegionPri( 11076 50 25 5000 )
+    ;; State_Actions
+  }
+  ;++++++++++++++++++State 6++++++++++++++
+  ;Comp loss state, enemy stops attacking so players can get conclusion message!
+  DefineCondState()
+  {
+    SetAIPFile( Stand.aip  )
+    ;Stop attacking!!
+    ;; State_Actions
+  }
+
+  ;; State
+}

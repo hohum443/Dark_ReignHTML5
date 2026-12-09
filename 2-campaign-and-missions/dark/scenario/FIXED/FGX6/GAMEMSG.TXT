@@ -1,0 +1,16 @@
+; FGX6
+
+CreateMsg("MSG_PRISONERS")
+{
+  GetMLString(0)
+}
+CreateMsg("GXCRDOC0.WAV")
+{
+  SetSound("GXCRDOC0.WAV")
+  QueueSound()
+}
+CreateMsg("MSG_SECOND")
+{
+  GetMLString(0)
+}
+

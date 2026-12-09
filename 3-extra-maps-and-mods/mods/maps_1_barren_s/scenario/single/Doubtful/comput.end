@@ -1,0 +1,282 @@
+DefineEndCondTree( Time_Limit )
+{
+  ; Comment 
+  DefineCondState()
+  {
+    TriggerSpecialForces( 10012 10007 )
+    TriggerSpecialForces( 10019 10007 )
+    DefineCondition( 2 0 0 0 FileName )
+    {
+      ; Transports and cargo near the observation tower 
+      CritMoveUnitsToRegion( 10007 8 )
+      {
+        10165 
+        10045 
+        10042 
+        10036 
+        10030 
+        10024 
+        10021 
+        10027 
+      }
+    }
+  }
+  ; Transports and cargos near the observation tower 
+  DefineCondState()
+  {
+    GiveSpecialForces( 10011 1 )
+    TriggerSpecialForces( 10011 10003 )
+    TriggerSpecialForces( 10014 10007 )
+    TriggerSpecialForces( 10013 10001 )
+    DefineCondition( 3 0 0 0 FileName )
+    {
+      CritOR()
+      {
+        ; Cargo in the 10002 region 
+        CritMoveUnitsToRegion( 10002 1 )
+        {
+          10165 
+          ;; Unit_ID
+        }
+        CritMoveUnitsToRegion( 15431 1 )
+        {
+          10165 
+          ;; Unit_ID
+        }
+      }
+        ;; Criteria
+    }
+  }
+
+  ; Cargo in the 10002 region 
+  DefineCondState()
+  {
+    TriggerSpecialForces( 10014 10001 )
+    TriggerSpecialForces( 10013 10007 )
+    SetAlliance(0 2 2 1 0 0 0 1)
+    ; Cargo destroyed 
+    DefineCondition( 4 0 0 0 FileName )
+    {
+      CritDestroyUnit()
+      {
+        10165 
+      }
+    }
+    DefineCondition( 10 0 0 0 FileName )
+    {
+      ; Cargo in the 10005 region 
+      CritMoveUnitsToRegion( 10005 1 )
+      {
+        10165 
+        ;; Unit_ID
+      }
+    }
+  }
+
+  ; Cargo destroyed 
+  DefineCondState()
+  {
+    TriggerSpecialForces( 10019 10008 )
+    DefineCondition( 5 0 0 0 FileName )
+    {
+      ; Space base destroyed 
+      CritDestroyBuilding()
+      {
+        174 
+        175 
+        176 
+        177 
+        178 
+      }
+    }
+    DefineCondition( 0 0 0 0 FileName )
+    {
+       CritDestroyUnit()
+       {
+          11668
+          11670
+          11672
+          11678
+          11680
+          11682
+          11684
+          11686
+          11688
+          11690
+          11692
+          11694
+       }
+    }
+  }
+
+  ; Space base destroyed 
+  DefineCondState()
+  {
+    ; Water transport in the F.G. base 
+    DefineCondition( 6 0 0 0 FileName )
+    {
+      ; Comment 
+      CritMoveUnitsToRegion( 10005 7 )
+      {
+        10045 
+        10042 
+        10036 
+        10030 
+        10027 
+        10024 
+        10021 
+      }
+    }
+    DefineCondition( 0 0 0 0 FileName )
+    {
+       CritOR()
+       {
+         CritOR()
+         {
+           CritOR()
+           {
+             CritDestroyUnit()
+             {
+               10045
+             }
+             CritDestroyUnit()
+             {
+               10042
+             }
+           }
+           CritOR()
+           {
+             CritDestroyUnit()
+             {
+               10036
+             }
+             CritDestroyUnit()
+             {
+               10030
+             }
+           }
+         }
+         CritOR()
+         {
+           CritOR()
+           {
+             CritDestroyUnit()
+             {
+               10027
+             }
+             CritDestroyUnit()
+             {
+               10024
+             }
+           }
+           CritDestroyUnit()
+           {
+             10021
+           }
+         }
+       }
+    }  
+    ;; State_Actions
+  }
+
+  ; Water transport in the F.G. base 
+  DefineCondState()
+  {
+    ; Soldiers near the tachyon tanks 
+    DefineCondition( 7 0 0 0 FileName )
+    {
+      CritMoveUnitsToRegion( 10029 1 )
+      {
+        11983 
+        11987
+        11991
+        11993
+        11995
+        11997
+      }
+      ;; Criteria
+    }
+    DefineCondition( 0 0 0 0 FileName )
+    {
+       CritDestroyUnit()
+       {
+          11983
+       }
+    }
+    ;; State_Actions
+  }
+
+  ; Soldiers near the tachyon tanks 
+  DefineCondState()
+  {
+    DefineCondition(8 0 0 0 FileName)
+    {
+      ; Tachyon tanks destroyed
+      CritDestroyUnit()
+      {
+        13184
+        13187
+      }
+    }
+    DefineCondition(0 0 0 0 FileName)
+    {
+      CritDestroyUnit()
+      {
+        11983
+      }
+    }
+  }
+
+
+  ; Tachyon tanks destroyed
+  DefineCondState()
+  {
+    ; Spy near the bridge
+    DefineCondition(9 0 0 0 FileName)
+    {
+       CritMoveUnitsToRegion(10009 1)
+       {
+          11983
+       }
+    }
+    DefineCondition(0 0 0 0 FileName)
+    {
+      CritDestroyUnit()
+      {
+        11983
+      }
+    }
+  }
+ 
+   ; Spy near the bridge
+   DefineCondState()
+   {
+      TriggerSpecialForces( 10025 10009 )
+      ; Construction rigs near the bridge
+      DefineCondition(0 0 0 0 FileName)
+      {
+        CritDestroyUnit()
+        {
+          11983
+        }
+      }
+   }   
+   
+  ; cargo saved 
+  DefineCondState()
+  {
+    TriggerSpecialForces( 10019 10008 )
+    DefineCondition( 5 0 0 0 FileName )
+    {
+      ; Space base destroyed 
+      CritDestroyBuilding()
+      {
+        174 
+        175 
+        176 
+        177 
+        178 
+      }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+The Imperium forces are advancing through this river area. While their attacking forces can 
+easily traverse the region, their supply lines and construction rigs are restricted to the 
+fortified bridges that have been constructed across the river. If those bridges are destroyed, 
+their advance along this front will be halted, and they will be forced to move elsewhere. 
+Your job is to destroy all bridges you find across the river.
+
+OBJECTIVES
+--> Destroy all bridges
+
+NEED TO KNOW
+--> There are other operations being carried out in the vicinity. Should you encounter any 
+of our forces not under your command, do not interfere with them in any way.
+
+

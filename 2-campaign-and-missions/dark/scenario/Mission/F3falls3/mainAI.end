@@ -1,0 +1,123 @@
+DefineEndCondTree( Time_Limit )
+{
+  DefineCondState()
+  {
+    DefineCondition( 2 0 0 0 FileName  )
+    {
+      CritONCE()
+      {
+        CritOR()
+        {
+          CritEnemyInRegion( 3704 )
+          CritEnemyInRegion( 3703 )
+          ;; Criteria
+        }
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    DefineCondition( 0 0 0 0 FileName  )
+    {
+      CritTimerGame( 100000 )
+      ;; Criteria
+    }
+    ; TOP RIG PRISON 
+    DefineCondition( 4 0 0 0 FileName  )
+    {
+      CritONCE()
+      {
+        CritEnemyInRegion( 3701 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    ; MIDDLE RIG PRISON 
+    DefineCondition( 5 0 0 0 FileName  )
+    {
+      CritONCE()
+      {
+        CritEnemyInRegion( 3702 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    ; BOTTOM RIG PRISON REGION TRIGGER 
+    DefineCondition( 6 0 0 0 FileName  )
+    {
+      CritONCE()
+      {
+        CritEnemyInRegion( 3700 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; STATE2 TRIGGER FORTS TO ATTACK SELECTED REGIONS 
+  DefineCondState()
+  {
+    TriggerSpecialForces( 7777 3701 )
+    TriggerSpecialForces( 7776 3700 )
+    DefineCondition( 3 0 0 0 FileName  )
+    {
+      CritTimer( 1000 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; STATE3 RELEASE FORTS TO THE AI 
+  DefineCondState()
+  {
+    ReleaseSpecialForces( 7777 )
+    DefineCondition( 1 0 0 0 FileName  )
+    {
+      CritTimer( 50 )
+      ;; Criteria
+    }
+    ReleaseSpecialForces( 7776 )
+    ;; State_Actions
+  }
+
+  ; 4 trigger top rig GUARDS 
+  DefineCondState()
+  {
+    DefineCondition( 1 0 0 0 FileName  )
+    {
+      CritTimer( 50 )
+      ;; Criteria
+    }
+    GiveSpecialForces( 1111 4 )
+    ReleaseSpecialForces( 1111 )
+    ;; State_Actions
+  }
+
+  ; 5 trigger middlerig GUARDS 
+  DefineCondState()
+  {
+    DefineCondition( 1 0 0 0 FileName  )
+    {
+      CritTimer( 50 )
+      ;; Criteria
+    }
+    GiveSpecialForces( 2222 4 )
+    ReleaseSpecialForces( 2222 )
+    ;; State_Actions
+  }
+
+  ; 6 trigger lower rig GUARDS 
+  DefineCondState()
+  {
+    DefineCondition( 1 0 0 0 FileName  )
+    {
+      CritTimer( 50 )
+      ;; Criteria
+    }
+    GiveSpecialForces( 3333 4 )
+    ReleaseSpecialForces( 3333 )
+    ;; State_Actions
+  }
+
+  ;; State
+}

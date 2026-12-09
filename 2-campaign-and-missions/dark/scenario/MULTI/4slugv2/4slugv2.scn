@@ -1,0 +1,291 @@
+; SCENARIO .\dark\scenario\MULTI\4slugv2\4slugv2.scn
+; Built at 10:11:14, on Jun 29 1998;
+SetVersion(2)
+;
+;
+; *** The Terrain type
+;
+SetDefaultTerrain(Alien)
+;
+; *** Tech-level
+;
+SetTechLevel(100)
+;
+;Team information for team 0
+;
+SetTeam(0)
+{
+  SetTeamSide(1)    ; (0=FreedomGuard, 1=Imperium, 2=Togran)
+  SetGroup(0)
+  SetCredit(15000)
+  SetCPULoad(0)
+  SetStartLocation(254 254)
+  SetAlliance(2 0 0 0 0 0 0 0)
+}
+
+;
+;Team information for team 1
+;
+SetTeam(1)
+{
+  SetTeamSide(1)    ; (0=FreedomGuard, 1=Imperium, 2=Togran)
+  SetGroup(1)
+  SetCredit(15000)
+  SetCPULoad(0)
+  SetStartLocation(251 880)
+  SetAlliance(0 2 0 0 0 0 0 0)
+}
+
+;
+;Team information for team 2
+;
+SetTeam(2)
+{
+  SetTeamSide(0)    ; (0=FreedomGuard, 1=Imperium, 2=Togran)
+  SetGroup(2)
+  SetCredit(15000)
+  SetCPULoad(0)
+  SetStartLocation(2897 877)
+  SetAlliance(0 0 2 0 0 0 0 0)
+}
+
+;
+;Team information for team 3
+;
+SetTeam(3)
+{
+  SetTeamSide(1)    ; (0=FreedomGuard, 1=Imperium, 2=Togran)
+  SetGroup(3)
+  SetCredit(15000)
+  SetCPULoad(0)
+  SetStartLocation(2863 246)
+  SetAlliance(0 0 0 2 0 0 0 0)
+}
+
+;
+;Team information for team 4
+;
+SetTeam(4)
+{
+  SetTeamSide(0)    ; (0=FreedomGuard, 1=Imperium, 2=Togran)
+  SetGroup(4)
+  SetCredit(15000)
+  SetCPULoad(0)
+  SetAlliance(0 0 0 0 2 0 0 0)
+}
+
+;
+;Team information for team 5
+;
+SetTeam(5)
+{
+  SetTeamSide(0)    ; (0=FreedomGuard, 1=Imperium, 2=Togran)
+  SetGroup(5)
+  SetCredit(15000)
+  SetCPULoad(0)
+  SetAlliance(0 0 0 0 0 2 0 0)
+}
+
+;
+;Team information for team 6
+;
+SetTeam(6)
+{
+  SetTeamSide(0)    ; (0=FreedomGuard, 1=Imperium, 2=Togran)
+  SetGroup(6)
+  SetCredit(15000)
+  SetCPULoad(0)
+  SetAlliance(0 0 0 0 0 0 2 0)
+}
+
+;
+;Team information for team 7
+;
+SetTeam(7)
+{
+  SetTeamSide(0)    ; (0=FreedomGuard, 1=Imperium, 2=Togran)
+  SetGroup(7)
+  SetCredit(15000)
+  SetCPULoad(0)
+  SetAlliance(0 0 0 0 0 0 0 2)
+}
+
+;
+;Team information for team 8
+;
+SetTeam(8)
+{
+  SetTeamSide(2)    ; (0=FreedomGuard, 1=Imperium, 2=Togran)
+  SetGroup(8)
+  SetCredit(15000)
+  SetCPULoad(0)
+  SetAlliance(1 1 1 1 1 1 1 1)
+}
+
+;
+; *** Unit Declarations
+;
+;
+; Units for Team 0
+;
+SetDefaultTeam(0)
+PutUnitAt(139 IMPConstructionCrew 7 9)
+SetTactAI(139 0 0 2)
+PutUnitAt(137 IMPConstructionCrew 5 11)
+SetTactAI(137 0 0 2)
+PutUnitAt(135 IMPConstructionCrew 7 13)
+SetTactAI(135 0 0 2)
+;
+; Units for Team 1
+;
+SetDefaultTeam(1)
+PutUnitAt(145 FGConstructionCrew 7 35)
+SetTactAI(145 0 0 2)
+PutUnitAt(143 FGConstructionCrew 5 37)
+SetTactAI(143 0 0 2)
+PutUnitAt(141 FGConstructionCrew 7 39)
+SetTactAI(141 0 0 2)
+;
+; Units for Team 2
+;
+SetDefaultTeam(2)
+PutUnitAt(151 FGConstructionCrew 124 35)
+SetTactAI(151 0 0 2)
+PutUnitAt(149 FGConstructionCrew 126 36)
+SetTactAI(149 0 0 2)
+PutUnitAt(147 FGConstructionCrew 124 39)
+SetTactAI(147 0 0 2)
+;
+; Units for Team 3
+;
+SetDefaultTeam(3)
+PutUnitAt(157 FGConstructionCrew 123 8)
+SetTactAI(157 0 0 2)
+PutUnitAt(155 FGConstructionCrew 121 11)
+SetTactAI(155 0 0 2)
+PutUnitAt(153 FGConstructionCrew 123 13)
+SetTactAI(153 0 0 2)
+;
+; Units for Team 4
+;
+SetDefaultTeam(4)
+;
+; Units for Team 5
+;
+SetDefaultTeam(5)
+;
+; Units for Team 6
+;
+SetDefaultTeam(6)
+;
+; Units for Team 7
+;
+SetDefaultTeam(7)
+;
+; Units for Team 8
+;
+SetDefaultTeam(8)
+;
+; *** Building Declarations
+;
+;
+; Buildings for Team 8
+;
+SetDefaultTeam(8)
+
+AddBuildingAt(1117 impww 82 5 dummy_msc)
+AddBuildingAt(1050 impww 6 43 dummy_msc)
+AddBuildingAt(891 impww 123 5 dummy_msc)
+AddBuildingAt(9 impww 123 43 dummy_msc)
+AddBuildingAt(14 impww 82 43 dummy_msc)
+AddBuildingAt(19 impmn 123 17 dummy_msc)
+AddBuildingAt(20 impmn 123 30 dummy_msc)
+AddBuildingAt(21 impmn 6 30 dummy_msc)
+AddBuildingAt(22 impmn 6 17 dummy_msc)
+AddBuildingAt(23 impww 43 43 dummy_msc)
+AddBuildingAt(25 impmn 10 23 dummy_msc)
+AddBuildingAt(26 impmn 117 24 dummy_msc)
+AddBuildingAt(31 impww 62 39 dummy_msc)
+AddBuildingAt(273 impww 6 5 dummy_msc)
+AddBuildingAt(283 impww 43 5 dummy_msc)
+AddBuildingAt(310 impww 6 23 dummy_msc)
+AddBuildingAt(311 impww 123 24 dummy_msc)
+AddBuildingAt(866 impww 62 9 dummy_msc)
+;
+; *** Thing (overlay) Declarations
+;
+;
+; Overlays
+;
+AddThingAt(1135 tree4 126 44)
+AddThingAt(1134 tree4 126 45)
+AddThingAt(1133 tree4 126 46)
+AddThingAt(1132 tree4 125 46)
+AddThingAt(1131 tree4 124 46)
+AddThingAt(1130 tree4 123 46)
+AddThingAt(1129 tree4 122 46)
+AddThingAt(1128 tree4 122 45)
+AddThingAt(1127 tree4 122 44)
+AddThingAt(1126 tree4 126 6)
+AddThingAt(1125 tree4 126 5)
+AddThingAt(1124 tree4 126 4)
+AddThingAt(1123 tree4 125 4)
+AddThingAt(1122 tree4 124 4)
+AddThingAt(1121 tree4 123 4)
+AddThingAt(1120 tree4 122 6)
+AddThingAt(1119 tree4 122 5)
+AddThingAt(1118 tree4 122 4)
+AddThingAt(1115 tree4 85 6)
+AddThingAt(1114 tree4 85 5)
+AddThingAt(1113 tree4 85 4)
+AddThingAt(1112 tree4 84 4)
+AddThingAt(1111 tree4 83 4)
+AddThingAt(1110 tree4 82 4)
+AddThingAt(1109 tree4 81 4)
+AddThingAt(1108 tree4 81 5)
+AddThingAt(1107 tree4 81 6)
+AddThingAt(1105 tree4 85 44)
+AddThingAt(1102 tree4 85 45)
+AddThingAt(1101 tree4 85 46)
+AddThingAt(1100 tree4 84 46)
+AddThingAt(1099 tree4 83 46)
+AddThingAt(1098 tree4 82 46)
+AddThingAt(1097 tree4 81 46)
+AddThingAt(1096 tree4 81 45)
+AddThingAt(1095 tree4 81 44)
+AddThingAt(1093 tree4 46 6)
+AddThingAt(1092 tree4 46 5)
+AddThingAt(1091 tree4 46 4)
+AddThingAt(1090 tree4 45 4)
+AddThingAt(1089 tree4 44 4)
+AddThingAt(1088 tree4 43 4)
+AddThingAt(1087 tree4 42 4)
+AddThingAt(1086 tree4 42 5)
+AddThingAt(1085 tree4 42 6)
+AddThingAt(1083 tree4 46 44)
+AddThingAt(1082 tree4 46 45)
+AddThingAt(1080 tree4 46 46)
+AddThingAt(1079 tree4 45 46)
+AddThingAt(1078 tree4 44 46)
+AddThingAt(1077 tree4 43 46)
+AddThingAt(1076 tree4 42 46)
+AddThingAt(1075 tree4 42 45)
+AddThingAt(1074 tree4 42 44)
+AddThingAt(1071 tree4 9 6)
+AddThingAt(1070 tree4 9 5)
+AddThingAt(1069 tree4 9 4)
+AddThingAt(1068 tree4 8 4)
+AddThingAt(1067 tree4 7 4)
+AddThingAt(1066 tree4 6 4)
+AddThingAt(1065 tree4 5 4)
+AddThingAt(1064 tree4 5 5)
+AddThingAt(1063 tree4 5 6)
+AddThingAt(1060 tree4 9 44)
+AddThingAt(1059 tree4 9 45)
+AddThingAt(1058 tree4 9 46)
+AddThingAt(1057 tree4 8 46)
+AddThingAt(1056 tree4 7 46)
+AddThingAt(1055 tree4 6 46)
+AddThingAt(1054 tree4 5 46)
+AddThingAt(1053 tree4 5 45)
+AddThingAt(1052 tree4 5 44)

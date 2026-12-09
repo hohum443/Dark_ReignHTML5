@@ -1,0 +1,56 @@
+;;
+;; Satz's Animation Types
+;;
+
+;; Devastator Tank
+DefineExplosionType(sztachmix_explosion)
+{
+  PlayAnimation(0 0 0 eotacex0_animation opaque)
+  PlayAnimation(0 0 0 lite3_animation light)
+  PlayAnimation(0 0 0 eodebsp3_animation opaque)
+  PlayAnimation(0 3 3 eoplsex4_animation opaque)
+  PlayAnimation(0 3 3 lite2_animation light)
+  PlayAnimation(0 3 3 eoplsex0_animation opaque)
+  PlayAnimation(0 3 3 eoplsex2_animation opaque)
+
+}
+
+;; Havoc-Missile Tower
+DefineExplosionType(szmissile_explosion)
+{
+  PlayAnimation(0 1 0 eofarex1_animation opaque)
+  PlayAnimation(0 1 0 eofarex0_animation translucentB1)
+  PlayAnimation(0 3 3 lite2_animation light)
+  PlayAnimation(0 3 3 EMPWave_animation translucentB0)
+}
+
+;; Bull Grendal and Bull Rider
+
+DefineExplosionType(graek_explosion)
+{
+  PlayAnimation(0 3 3 eothnex0_animation opaque)
+  PlayAnimation(0 3 3 lite2_animation light)
+  PlayAnimation(0 3 3 EMPWave_animation  translucentB0)
+}
+
+;; Explosion for Blaster Tank
+
+DefineExplosionType(szextremusmix_explosion)
+{
+  PlayAnimation(0 0 100 electric_blue_animation opaque)
+  PlayAnimation(0 5 5 wco3_animation opaque)
+  PlayAnimation(0 3 3 eothnex0_animation opaque)
+  PlayAnimation(0 3 3 lite2_animation light)
+  PlayAnimation(0 3 3 eorgnex0_animation translucentB1)
+  PlayAnimation(0 3 3 EMPWave_animation translucentB0)
+}
+
+;; Explosion for Assult Tank # Copyright Satz 2002 M2406020223P
+
+DefineExplosionType(szassult_explosion)
+{
+  PlayAnimation(0 3 3 tachyon_animation opaque)
+  PlayAnimation(0 3 3 eoiarex5_animation translucenta1)
+  PlayAnimation(0 3 3 eoiarex1_animation translucenta1)
+  PlayAnimation(0 3 3 lite3_animation light)
+}

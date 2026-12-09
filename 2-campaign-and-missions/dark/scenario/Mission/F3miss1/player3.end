@@ -1,0 +1,149 @@
+DefineEndCondTree( 0 )
+{
+  ; INITIAL STATE 
+  ; Comment 
+  DefineCondState()
+  {
+    DefineCondition( 2 0 0 0 FileName  )
+    {
+      CritONCE()
+      {
+        CritTimerGame( 10000 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    DefineCondition( 3 0 0 0 FileName  )
+    {
+      CritAND()
+      {
+        CritTimerGame( 15000 )
+        CritTimer( 7000 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    DefineCondition( 0 0 0 0 FileName  )
+    {
+      CritONCE()
+      {
+        CritKillAll()
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    ; START OF SOUND AND TEXT CONDITIONS 
+    DefineCondition( 4 0 0 0 FileName  )
+    {
+      CritONCE()
+      {
+        CritTimer( 50 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    DefineCondition( 5 0 0 0 FileName  )
+    {
+      CritONCE()
+      {
+        CritTimerGame( 300 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    DefineCondition( 6 0 0 0 FileName  )
+    {
+      CritONCE()
+      {
+        CritTimerGame( 7500 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    DefineCondition( 7 0 0 0 FileName  )
+    {
+      CritONCE()
+      {
+        CritTimerGame( 10000 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; 2nd STATE 
+  DefineCondState()
+  {
+    SetAlliance( 2 2 0 2 0 2 2 0 )
+    BonusCredits( 6 20000 )
+    DefineCondition( 1 0 0 0 FileName  )
+    {
+      CritTimer( 150 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; 3rd STATE 
+  DefineCondState()
+  {
+    BonusCredits( 0 5000 )
+    DefineCondition( 1 0 0 0 FileName  )
+    {
+      CritTimer( 50 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; MISSION START TRIGGER STATE 4 
+  DefineCondState()
+  {
+    TriggerMessage( MSG_MISSIONSTART3  )
+    DefineCondition( 1 0 0 0 FileName  )
+    {
+      CritTimer( 80 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; SAVE THE FG BASE TRIGGER STATE 5 
+  DefineCondState()
+  {
+    TriggerMessage( MSG_TRIGGER8  )
+    DefineCondition( 1 0 0 0 FileName  )
+    {
+      CritTimer( 80 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; FALLBACK TRIGGER STATE 6 
+  DefineCondState()
+  {
+    TriggerMessage( MSG_TRIGGER9  )
+    DefineCondition( 1 0 0 0 FileName  )
+    {
+      CritTimer( 80 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; REBELS ARE REVOLTING TRIGGER STATE 7 
+  DefineCondState()
+  {
+    TriggerMessage( MSG_TRIGGER0  )
+    DefineCondition( 1 0 0 0 FileName  )
+    {
+      CritTimer( 80 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ;; State
+}

@@ -1,0 +1,5 @@
+CreateMsg("gvcomal4")
+{
+  SetSound("gvcomal4.WAV")
+  QueueSound()
+}

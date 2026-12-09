@@ -1,0 +1,58 @@
+CreateMsg("STATEa")
+{
+  SetSound("gxklxoc0.wav")
+  QueueSound()
+  SetSfxType(SFX)
+  GetMLString(1)
+}
+
+CreateMsg("STATEb")
+{
+  GetMLString(0)
+}
+
+CreateMsg("STATEc")
+{
+  GetMLString(0)
+}
+
+CreateMsg("STATEonea")
+{
+  SetSound("gxklxoc0.wav")
+  QueueSound()
+  SetSfxType(SFX)
+  GetMLString(1)
+}
+
+CreateMsg("STATEoneb")
+{
+  GetMLString(0)
+}
+
+CreateMsg("STATEonec")
+{
+  GetMLString(0)
+}
+
+CreateMsg("STATEtwoa")
+{
+  SetSound("gxklxoc0.wav")
+  QueueSound()
+  SetSfxType(SFX)
+  GetMLString(1)
+}
+
+CreateMsg("STATEtwob")
+{
+  GetMLString(0)
+}
+
+CreateMsg("STATEtwoc")
+{
+  GetMLString(0)
+}
+
+CreateMsg("STATEtwod")
+{
+  GetMLString(0)
+}

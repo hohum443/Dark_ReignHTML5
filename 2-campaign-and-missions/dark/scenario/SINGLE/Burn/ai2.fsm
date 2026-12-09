@@ -1,0 +1,24 @@
+DefineAICondTree()
+{
+  DefineCondState()
+  {
+    DefineCondition( 2 0 0 0 "next_goal" )
+    {
+      CritOR()
+       {
+        CritTeamInRegion( 2100 0 )
+        CritTeamInRegion( 2200 0 )
+        CritTeamInRegion( 2300 0 )
+       }
+    }
+    SetAIPFile(purpimp.aip)
+  }
+  DefineCondState()
+  {
+    SetAlliance(0 2 1 0 0 0 0 2)
+    DefineCondition(1 0 0 0 "youwin1.txt")
+    {      
+      CritTimer(14000)
+    }
+  }
+}

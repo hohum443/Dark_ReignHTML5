@@ -1,0 +1,53 @@
+DefineEndCondTree( 0 )
+{
+  DefineCondState()
+  {
+    DefineCondition( 0 0 0 0 FileName )
+    {
+      CritOR()
+      {
+        CritDestroyUnit()
+        {
+          303 
+          980 
+          ;; Unit_ID
+        }
+        CritDestroyUnit()
+        {
+          303 
+          982 
+          ;; Unit_ID
+        }
+        CritDestroyUnit()
+        {
+          303 
+          984 
+          ;; Unit_ID
+        }
+        CritDestroyUnit()
+        {
+          984 
+          982 
+          ;; Unit_ID
+        }
+        CritDestroyUnit()
+        {
+          984 
+          980 
+          ;; Unit_ID
+        }
+        CritDestroyUnit()
+        {
+          982 
+          980 
+          ;; Unit_ID
+        }
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ;; State
+}

@@ -1,0 +1,37 @@
+DefineEndCondTree( 0 )
+{
+  DefineCondState()
+  {
+    TriggerMessage( MSG_MIDDLES2  )
+    DefineCondition( 2 0 0 0 FileName  )
+    {
+      CritTimer( 6000 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  DefineCondState()
+  {
+    BonusCredits( 2 10000 )
+    TriggerMessage( MSG_MIDDLES  )
+    DefineCondition( 3 0 0 0 FileName  )
+    {
+      CritTimer( 5000 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  DefineCondState()
+  {
+    DefineCondition( 2 0 0 0 FileName  )
+    {
+      CritTimer( 1000 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ;; State
+}

@@ -1,0 +1,10 @@
+DefineAICondTree()
+{
+  DefineCondState()
+  {
+    SetAIPFile( fgtower.aip )
+    ;; State_Actions
+  }
+
+  ;; State
+}

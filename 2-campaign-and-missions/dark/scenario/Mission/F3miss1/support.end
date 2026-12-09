@@ -1,0 +1,76 @@
+DefineEndCondTree( 0 )
+{
+  DefineCondState()
+  {
+    DefineCondition( 2 0 0 0 FileName  )
+    {
+      CritONCE()
+      {
+        CritTimerGame( 10000 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    DefineCondition( 1 0 0 0 FileName  )
+    {
+      CritTimer( 1000000 )
+      ;; Criteria
+    }
+    DefineCondition( 3 0 0 0 FileName  )
+    {
+      CritONCE()
+      {
+        CritTeamInRegion( 3957 0 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    DefineCondition( 4 0 0 0 FileName  )
+    {
+      CritONCE()
+      {
+        CritTeamInRegion( 11233 0 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  DefineCondState()
+  {
+    SetAlliance( 2 2 0 2 0 2 2 0 )
+    DefineCondition( 1 0 0 0 FileName  )
+    {
+      CritTimer( 50 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  DefineCondState()
+  {
+    DefineCondition( 1 0 0 0 FileName  )
+    {
+      CritTimer( 100 )
+      ;; Criteria
+    }
+    GiveSpecialForces( 8888 0 )
+    GiveSpecialForces( 8889 5 )
+    ;; State_Actions
+  }
+
+  DefineCondState()
+  {
+    DefineCondition( 1 0 0 0 FileName  )
+    {
+      CritTimer( 50 )
+      ;; Criteria
+    }
+    GiveSpecialForces( 8887 0 )
+    GiveSpecialForces( 8886 5 )
+    ;; State_Actions
+  }
+
+  ;; State
+}

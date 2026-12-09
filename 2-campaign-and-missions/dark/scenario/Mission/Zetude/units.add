@@ -1,0 +1,75 @@
+;컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴?
+;?UNITED FORCES & OSIRIS - Special Building addons ?
+;읕컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴?
+
+;
+;?UNITED FORCES : Guard Tower
+;
+
+DefineUnitType(PowerTurret1)
+{
+  SetDescription(PowerTurret1)
+  SetMenuImage(bc000000.spr)
+  SetSide(0)
+  SetCost(3500 23)
+  SetMoveMode(Fixed)
+  UseEffects(Fixed)
+  SetStrength(300)
+  SetPhysics(20 0)
+  SetSeeingRange(9)
+  SetVulnerability(TankPlating 100)
+  ;SetHealthExplosion(0 eodeblg3_explosion)
+  NoEdit()
+  SetRequirements {
+    SetType(154315)
+    SetPrereqs()
+    SetMaker()
+  }
+  SetShadowImage(bfgdtsp0.spr)
+  AddPart {
+    SetRotationRate(10)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(bfgdtsp0.spr)
+    SetMoveAnimation(0)
+    AddWeapon(TachyonCannon 1 0)
+  }
+}
+
+;컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴?
+;?UNITED FORCES & OSIRIS - Special Building addons ?
+;읕컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴?
+
+;
+;?UNITED FORCES : Guard Tower
+;
+
+DefineUnitType(PowerTurret)
+{
+  SetDescription(PowerTurret)
+  SetMenuImage(bc000000.spr)
+  SetSide(0)
+  SetCost(3500 23)
+  SetMoveMode(Fixed)
+  UseEffects(Fixed)
+  SetStrength(300)
+  SetPhysics(20 0)
+  SetSeeingRange(9)
+  SetVulnerability(TankPlating 100)
+  ;SetHealthExplosion(0 eodeblg3_explosion)
+  NoEdit()
+  SetRequirements {
+    SetType(15411344135)
+    SetPrereqs()
+    SetMaker()
+  }
+  SetShadowImage(bfgdtsp0.spr)
+  AddPart {
+    SetRotationRate(10)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(bfgdtsp0.spr)
+    SetMoveAnimation(0)
+    AddWeapon(LaserGun 1 0)
+  }
+}

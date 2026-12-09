@@ -1,0 +1,85 @@
+; Start 
+DefineAICondTree()
+{
+  ; State 1 
+  DefineCondState()
+  {
+    SetAlliance( 2 2 0 0 0 0 0 0 )
+    SetAIPFile( SH2.AIP  )
+    DefineCondition( 2 0 0 0 FileName  )
+    {
+      CritTimerGame( 300 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 2 
+  DefineCondState()
+  {
+    GiveSpecialForces( 100 1 )
+    DefineCondition( 3 0 0 0 FileName  )
+    {
+      CritTimerGame( 600 )
+      ;; Criteria
+    }
+    SetAlliance( 1 2 0 0 0 0 0 0 )
+    TriggerMessage( MSG_LOOKOUT  )
+    TriggerMessage( MSG_LOOKOUT2  )
+
+    ;; State_Actions
+  }
+
+  ; State 3 
+  DefineCondState()
+  {
+    GiveSpecialForces( 200 1 )
+    SetAlliance( 0 2 0 0 0 0 0 0 )
+    DefineCondition( 4 0 0 0 FileName  )
+    {
+      CritTimerGame( 900 )
+      ;; Criteria
+    }
+    SetAIPFile( SH2.AIP  )
+    ;; State_Actions
+  }
+
+  ; State 4 
+  DefineCondState()
+  {
+    GiveSpecialForces( 300 1 )
+    DefineCondition( 5 0 0 0 FileName  )
+    {
+      CritTimerGame( 1200 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 5 
+  DefineCondState()
+  {
+    GiveSpecialForces( 400 1 )
+    SetAIPFile( SH2.AIP  )
+    DefineCondition( 6 0 0 0 FileName )
+    {
+      CritTimer( 2500 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 6 
+  DefineCondState()
+  {
+    DefineCondition( 5 0 0 0 FileName )
+    {
+      CritTimer( 3000 )
+      ;; Criteria
+    }
+    SetAIPFile( SH2D.aip )
+    ;; State_Actions
+  }
+
+  ;; State
+}

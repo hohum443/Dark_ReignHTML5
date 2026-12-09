@@ -1,0 +1,130 @@
+DefineAICondTree()
+{
+  ; State 1 - go to trigger aips, wait for player to enter base 
+  DefineCondState()
+  {
+    ; go to 2 to trigger basic aip 
+    DefineCondition( 2 0 0 0 FileName )
+    {
+      CritONCE()
+      {
+        CritTimer( 60 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    ; go to 3 to trigger harder aip 
+    DefineCondition( 3 0 0 0 FileName )
+    {
+      CritONCE()
+      {
+        CritTimerGame( 16200 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    ; go to 4 to release 2nd wave of attack 
+    DefineCondition( 4 0 0 0 FileName )
+    {
+      CritONCE()
+      {
+        CritTimerGame( 18000 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    ; go to 5 if player enters shadowhand base  
+    DefineCondition( 5 0 0 0 FileName )
+    {
+      CritTeamInRegion( 2258 0 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 2 - trigger basic aip, then go back to 1. 
+  DefineCondState()
+  {
+    SetAIPFile( f5shhevy.aip )
+    ; go back to 1 
+    DefineCondition( 1 0 0 0 FileName )
+    {
+      CritTimer( 60 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 3 - release harder aip, then go back to 1 
+  DefineCondState()
+  {
+    SetAIPFile( f5shhard.aip )
+    ; go back to 1 
+    DefineCondition( 1 0 0 0 FileName )
+    {
+      CritTimer( 60 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; state 4 - release 2nd wave of atttack, then go back to 1 
+  DefineCondState()
+  {
+    ; 2nd wave of attack 
+    ReleaseSpecialForces( 2222 )
+    ; go back to 1 
+    DefineCondition( 1 0 0 0 FileName )
+    {
+      CritTimer( 60 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; state 5 - if enemy still in base, go to 6, if not go back to 1 
+  DefineCondState()
+  {
+    ; go to 6 if still in region 
+    DefineCondition( 6 0 0 0 FileName )
+    {
+      CritAND()
+      {
+        CritTimer( 150 )
+        CritTeamInRegion( 2258 0 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    ; go to 1 if not in region 
+    DefineCondition( 1 0 0 0 FileName )
+    {
+      CritAND()
+      {
+        CritTimer( 150 )
+        CritNOT()
+        {
+          CritTeamInRegion( 2258 0 )
+          ;; Criteria
+        }
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; state 6 - release base defense, then go back to 1 
+  DefineCondState()
+  {
+    ReleaseSpecialForces( 9999 )
+    DefineCondition( 1 0 0 0 FileName )
+    {
+      CritTimer( 60 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ;; State
+}

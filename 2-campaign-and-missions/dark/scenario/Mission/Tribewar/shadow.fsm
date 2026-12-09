@@ -1,0 +1,12 @@
+DefineAICondTree()
+{
+  DefineCondState()
+  {
+    SetAIPFile( attack.aip  )
+    AdjustRegionPri( 1007 -5000 50 50 )
+    AdjustRegionPri( 1006 -5000 50 50 )
+    ;; State_Actions
+  }
+
+  ;; State
+}

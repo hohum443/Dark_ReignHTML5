@@ -1,0 +1,215 @@
+;;Temporary
+CreateMsg("dienow")
+{
+  GetMLString(0)
+}
+
+
+;;Ping!!!
+CreateMsg("ping")
+{
+  SetSound("gxcrdoc0.wav")
+  SetSfxType(SFX)
+  QueueSound()
+  GetMLString(0)
+}
+
+;;Damn
+CreateMsg("damn")
+{
+  SetSound("GXEVAOC0.WAV")
+  SetSfxType(SFX)
+  QueueSound()
+  GetMLString(0)
+}
+
+
+;;Intro messages
+CreateMsg("1introb")
+{
+  GetMLString(0)
+}
+CreateMsg("1introc")
+{
+  GetMLString(0)
+}
+CreateMsg("1introd")
+{
+  GetMLString(0)
+}
+
+;;Outpost destroyed messages
+CreateMsg("1outpostb")
+{
+  GetMLString(0)
+}
+CreateMsg("1outpostc")
+{
+  GetMLString(0)
+}
+CreateMsg("1outpostd")
+{
+  GetMLString(0)
+}
+
+;;Units gotten messages
+CreateMsg("getunitsa")
+{
+  GetMLString(0)
+}
+CreateMsg("getunitsb")
+{
+  GetMLString(0)
+}
+CreateMsg("getunitsc")
+{
+  GetMLString(0)
+}
+
+;;GET OUT OF THERE!!
+CreateMsg("moveita")
+{
+  GetMLString(0)
+}
+CreateMsg("moveitb")
+{
+  GetMLString(0)
+}
+CreateMsg("moveitc")
+{
+  GetMLString(0)
+}
+
+;;Escaped
+CreateMsg("escapeda")
+{
+  GetMLString(0)
+}
+CreateMsg("escapedb")
+{
+  GetMLString(0)
+}
+
+;;Get Rigs
+CreateMsg("getrigsa")
+{
+  GetMLString(0)
+}
+CreateMsg("getrigsb")
+{
+  GetMLString(0)
+}
+CreateMsg("getrigsc")
+{
+  GetMLString(0)
+}
+
+;;Enemy attacks!
+CreateMsg("enemyattacka")
+{
+  GetMLString(0)
+}
+CreateMsg("enemyattackb")
+{
+  GetMLString(0)
+}
+CreateMsg("enemyattackc")
+{
+  GetMLString(0)
+}
+CreateMsg("enemyattackd")
+{
+  GetMLString(0)
+}
+
+;;Aircraft Ready
+CreateMsg("aircraftrdy")
+{
+  GetMLString(0)
+}
+
+;;Kill Arrays
+CreateMsg("killarraya")
+{
+  GetMLString(0)
+}
+CreateMsg("killarrayb")
+{
+  GetMLString(0)
+}
+CreateMsg("killarrayc")
+{
+  GetMLString(0)
+}
+CreateMsg("killarrayd")
+{
+  GetMLString(0)
+}
+CreateMsg("killarraye")
+{
+  GetMLString(0)
+}
+
+;;Array timeleft
+CreateMsg("arraytimea")
+{
+  GetMLString(0)
+}
+CreateMsg("arraytimeb")
+{
+  GetMLString(0)
+}
+
+;;Mission Successful
+CreateMsg("missionwina")
+{
+  GetMLString(0)
+}
+CreateMsg("missionwinb")
+{
+  GetMLString(0)
+}
+CreateMsg("missionwinc")
+{
+  GetMLString(0)
+}
+
+;;Mission Failure
+CreateMsg("failurea")
+{
+  GetMLString(0)
+}
+CreateMsg("failureb")
+{
+  GetMLString(0)
+}
+CreateMsg("failurec")
+{
+  GetMLString(0)
+}
+CreateMsg("failured")
+{
+  GetMLString(0)
+}
+
+;;Little time left to destroy array
+CreateMsg("arrayfinisha")
+{
+  GetMLString(0)
+}
+CreateMsg("arrayfinishb")
+{
+  GetMLString(0)
+}
+
+;;Final stuff, just for the hell of it. =P
+CreateMsg("credits")
+{
+  GetMLString(0)
+}
+CreateMsg("thanks")
+{
+  GetMLString(0)
+}
+
+

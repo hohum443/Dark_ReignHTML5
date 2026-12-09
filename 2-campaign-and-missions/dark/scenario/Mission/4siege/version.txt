@@ -1,0 +1,13 @@
+1.e
+---
+The computer has 200000 credits against 800000 before.
+The human has 65000 credits against 50000 before.
+Of gates " water " have been added around hills. Exception of every player's corner. 
+
+1.b
+---
+The computer has 800000 credits against 999999999 before.
+
+1.a
+---
+Creation

@@ -1,0 +1,95 @@
+DefineEndCondTree( 0 )
+{
+  DefineCondState() ; #1 (Initial State)
+  {
+    DefineCondition( 2 0 0 0 "found_secret" )
+    {
+      CritInRegion( 2000 )
+    }
+    DefineCondition( 3 0 0 0 "next_goal" )
+    {
+      CritOR()
+       {
+        CritInRegion( 2100 )
+        CritInRegion( 2200 )
+        CritInRegion( 2300 )
+       }
+    }
+  }
+  DefineCondState() ; #2 (found the secret area before changing goals)
+  {
+    TriggerMessage("FOUND_SECRET")
+    BonusCredits( 1 7000 )
+    DefineCondition( 4 0 0 0 "next_goal" )
+    {
+      CritOR()
+       {
+        CritInRegion( 2100 )
+        CritInRegion( 2200 )
+        CritInRegion( 2300 )
+       }
+    }
+  }
+  DefineCondState() ; #3 (changing goals, no secret)
+  {
+    TriggerMessage("NEW_GOAL1")
+    TriggerMessage("NEW_GOAL2")
+    TriggerMessage("NEW_GOAL3")
+    DefineCondition( 8 0 0 0 "get_plan" )
+    {
+      CritTimer( 300 )
+    }
+  }
+  DefineCondState() ; #4 (changing goals, secret)
+  {
+    TriggerMessage("NEW_GOAL1")
+    TriggerMessage("NEW_GOAL2")
+    TriggerMessage("NEW_GOAL3")
+    DefineCondition( 7 0 0 0 "get_plan" )
+    {
+      CritTimer( 300 )
+    }
+  }
+  DefineCondState() ; #5 (getting plan)
+  {
+    DefineCondition( 0 0 0 0 "win" )
+    {
+      CritStealPlan( 0 itrc )
+    }
+  }
+  DefineCondState() ; #6 (secret after goal change)
+  {
+    TriggerMessage("FOUND_SECRET")
+    BonusCredits( 1 9000 )
+    DefineCondition( 5 0 0 0 "get_plan" )
+    {
+      CritTimer( 300 )
+    }
+  }
+  DefineCondState() ; #7 (message part 2, secret)
+  {
+    TriggerMessage("NEW_GOAL4")
+    TriggerMessage("NEW_GOAL5")
+    TriggerMessage("NEW_GOAL6")
+    GiveSpecialForces( 2001 0 )
+    DefineCondition( 5 0 0 0 "get_plan" )
+    {
+      CritTimer( 300 )
+    }
+  }    
+  DefineCondState() ; #8 (message part 2, no secret)
+  {
+    TriggerMessage("NEW_GOAL4")
+    TriggerMessage("NEW_GOAL5")
+    TriggerMessage("NEW_GOAL6")
+    GiveSpecialForces( 2001 0 )
+    DefineCondition( 6 0 0 0 "found_secret" )
+    {
+      CritInRegion( 2000 )
+    }
+    DefineCondition( 0 0 0 0 "win" )
+    {
+      CritStealPlan( 0 itrc )
+    }
+  }    
+}

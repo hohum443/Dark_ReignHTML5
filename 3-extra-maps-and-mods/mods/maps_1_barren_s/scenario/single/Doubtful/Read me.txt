@@ -1,0 +1,18 @@
+  About the "Doubtful Deal" mission :
+  ---------------------------------
+
+Thank you for playing my mission.
+
+I had a little problem with this mission. The messages are 
+long and they disappear quickly. It's impossible to modify
+the time they keep at screen. Perhaps you won't be able to
+read them completely while playing. In this case, save the 
+game, go out of Dark Reign and open the messages.txt
+file. They are all inside in the order they appear.
+  
+If you have any problem, question or suggest, e-mail
+me at monnier@swissonline.ch.
+
+ 
+
+                                      Samuel

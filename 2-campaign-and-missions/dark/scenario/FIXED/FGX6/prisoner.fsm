@@ -1,0 +1,39 @@
+DefineAICondTree()
+{
+  DefineCondState()
+  {
+    DefineCondition( 2 0 0 0 FileName  )
+    {
+      CritTeamInRegion( 1254 0 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  DefineCondState()
+  {
+    GiveSpecialForces( 300 0 )
+    TriggerMessage( MSG_PRISONERS  )
+    TriggerMessage( GXCRDOC0.WAV  )
+    DefineCondition( 3 0 0 0 FileName  )
+    {
+      CritONCE()
+      {
+        CritTimer( 15 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; sTATE 3 PLAYS THE sECOND HALF OF THE PRISONERS' MESSAGE 
+  DefineCondState()
+  {
+    TriggerMessage( MSG_SECOND  )
+    TriggerMessage( GXCRDOC0.WAV  )
+    ;; State_Actions
+  }
+
+  ;; State
+}

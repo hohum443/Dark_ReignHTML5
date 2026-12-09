@@ -1,0 +1,181 @@
+DefineEndCondTree( Time_Limit )
+{
+  ; State 1 
+  DefineCondState()
+  {
+    DefineCondition( 2 0 0 0 FileName )
+    {
+      CritTeamInRegion( 15836 0 )
+      ;; Criteria
+    }
+    DefineCondition( 3 0 0 0 FileName )
+    {
+      CritMoveUnitsToRegion( 15864 1 )
+      {
+        241 
+        243 
+        245 
+        247 
+        249 
+        251 
+        253 
+        255 
+        ;; Unit_ID
+      }
+      ;; Criteria
+    }
+    DefineCondition( 0 0 0 0 FileName )
+    {
+      CritOR()
+      {
+        CritDestroyUnit()
+        {
+          241 
+          243 
+          245 
+          247
+          249 
+          251 
+          253 
+          255 
+          ;; Unit_ID
+        }
+        CritDestroyUnit()
+        {
+          14212
+          14214
+          14216
+          14218
+        }
+      }
+    }
+    ;; State_Actions
+  }
+
+  ; State 2 
+  DefineCondState()
+  {
+    DefineCondition( 3 0 0 0 FileName )
+    {
+      CritMoveUnitsToRegion( 15864 1 )
+      {
+        241 
+        243 
+        245 
+        247 
+        249 
+        251 
+        253 
+        255 
+        ;; Unit_ID
+      }
+      ;; Criteria
+    }
+    DefineCondition( 0 0 0 0 FileName )
+    {
+      CritOR()
+      {
+        CritDestroyUnit()
+        {
+          241 
+          243 
+          245 
+          247
+          249 
+          251 
+          253 
+          255 
+          ;; Unit_ID
+        }
+        CritDestroyUnit()
+        {
+          14212
+          14214
+          14216
+          14218
+        }
+      }
+    }
+    TriggerSpecialForces( 15001 15837 )
+    ;; State_Actions
+  }
+
+  ; State 3 
+  DefineCondState()
+  {
+    DefineCondition( 4 0 0 0 FileName )
+    {
+      CritDestroyBuilding()
+      {
+        5 
+        10 
+        15 
+        20 
+        25 
+        30 
+        35 
+        40 
+        ;; Building_ID
+      }
+      ;; Criteria
+    }
+    DefineCondition( 0 0 0 0 FileName )
+    {
+      CritOR()
+      {
+        CritDestroyUnit()
+        {
+          241 
+          243 
+          245 
+          247
+          249 
+          251 
+          253 
+          255 
+          ;; Unit_ID
+        }
+        CritDestroyUnit()
+        {
+          14212
+          14214
+          14216
+          14218
+        }
+      }
+    }
+    TriggerSpecialForces( 15002 15864 )
+    ;; State_Actions
+  }
+
+  ; State 4 
+  DefineCondState()
+  {
+    DefineCondition( 5 0 0 0 FileName )
+    {
+      CritDestroyBuilding()
+      {
+        74 
+        83 
+        15096 
+        15097 
+        15098 
+        15099 
+        15100 
+        ;; Building_ID
+      }
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 5 
+  DefineCondState()
+  {
+    SetAlliance( 0 1 2 2 0 1 1 1 )
+    BonusCredits( 2 1000000 )
+    ;; State_Actions
+  }
+
+  ;; State
+}

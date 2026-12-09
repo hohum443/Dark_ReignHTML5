@@ -1,0 +1,10 @@
+DefineAICondTree()
+{
+  DefineCondState()
+  {
+    SetAIPFile( circuitb.aip )
+    ;; State_Actions
+  }
+
+  ;; State
+}

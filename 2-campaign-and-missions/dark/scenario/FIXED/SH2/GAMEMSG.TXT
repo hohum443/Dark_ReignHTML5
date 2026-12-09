@@ -1,0 +1,15 @@
+; SH2
+
+
+CreateMsg("MSG_LOOKOUT")
+{
+  GetMLString(0)
+}
+
+
+CreateMsg("MSG_LOOKOUT2")
+{
+  SetSound("gvcomal0.WAV")
+  QueueSound()
+}
+

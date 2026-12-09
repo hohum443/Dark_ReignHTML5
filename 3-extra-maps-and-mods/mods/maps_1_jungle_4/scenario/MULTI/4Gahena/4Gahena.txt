@@ -1,0 +1,43 @@
+Map:			Gahena
+Version: 		1.0
+Players:		4
+Size:			64 x 96
+Tileset:		Jungle
+Built Time:             a few hours
+
+Thumbnail:		
+Map Shot:		
+
+Story:			none
+
+
+Comments:               Two large base areas that are separated by a thin no-man's land 
+        		that is JUST wide enough that you can't see all the way across 
+			with cameras. The game I played on it lasted at least an hour and
+			a half, with the advantage switching back and forth constantly. A
+			very fun teams map to play (and I say that with no humility; the 
+			losing team afterward said they had a great time, and that's an
+			uncommon occurance).
+			To install just place the zip file in your 
+			Dark Reign\dark\scenario\multi  directory and unzip using WinZip,
+			or if you use DOS pkunzip, be sure to use the "-d" option.
+
+Modifications:          none
+
+
+
+About the Author
+----------------
+Name:			Mark Major
+Nick:			Shmitz
+E-mail:			mmajor@zebra.net
+Home Page:		http://www.zebra.net/~kmajor/DR/
+
+
+
+
+
+DARK REIGN: THE FUTURE OF WAR
+Copyright (c) 1997 Activision Studios. All rights reserved.
+Dark Reign is a trademark of Activision Studios.
+

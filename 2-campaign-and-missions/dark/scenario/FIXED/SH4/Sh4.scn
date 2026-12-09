@@ -1,0 +1,722 @@
+; SCENARIO .\dark\scenario\SINGLE\Sh4\Sh4.scn
+; Built at 14:30:09, on Feb 16 1998;
+SetVersion(2)
+;
+;
+; *** The Terrain type
+;
+SetDefaultTerrain(Snow)
+;
+; *** Tech-level
+;
+SetTechLevel(100)
+;
+;Team information for team 0
+;
+SetTeam(0)
+{
+  SetTeamSide(1)    ; (0=FreedomGuard, 1=Imperium, 2=Togran)
+  SetGroup(0)
+  SetCredit(6500)
+  SetCPULoad(0)
+  SetStartLocation(366 2637)
+  SetEnd(Sh4playr.end)
+  SetAlliance(2 0 0 0 0 0 0 2)
+}
+
+;
+;Team information for team 1
+;
+SetTeam(1)
+{
+  SetTeamSide(5)    ; (0=FreedomGuard, 1=Imperium, 2=Togran)
+  SetGroup(1)
+  SetCredit(15000)
+  SetCPULoad(0)
+  SetEnd(Sh4comps.end)
+  SetFSM(Sh4comps.fsm Sh4comps.fsm Sh4comps.fsm)
+  SetAlliance(0 2 1 0 0 0 0 0)
+}
+
+;
+;Team information for team 2
+;
+SetTeam(2)
+{
+  SetTeamSide(1)    ; (0=FreedomGuard, 1=Imperium, 2=Togran)
+  SetGroup(2)
+  SetCredit(15000)
+  SetCPULoad(1000)
+  SetFSM(Crazydoc.fsm Crazydoc.fsm Crazydoc.fsm)
+  SetAlliance(0 1 2 0 0 0 0 0)
+}
+
+;
+;Team information for team 3
+;
+SetTeam(3)
+{
+  SetTeamSide(0)    ; (0=FreedomGuard, 1=Imperium, 2=Togran)
+  SetGroup(3)
+  SetCredit(15000)
+  SetCPULoad(0)
+  SetAlliance(0 0 0 2 0 0 0 0)
+}
+
+;
+;Team information for team 4
+;
+SetTeam(4)
+{
+  SetTeamSide(0)    ; (0=FreedomGuard, 1=Imperium, 2=Togran)
+  SetGroup(4)
+  SetCredit(15000)
+  SetCPULoad(0)
+  SetAlliance(0 0 0 0 2 0 0 0)
+}
+
+;
+;Team information for team 5
+;
+SetTeam(5)
+{
+  SetTeamSide(0)    ; (0=FreedomGuard, 1=Imperium, 2=Togran)
+  SetGroup(5)
+  SetCredit(15000)
+  SetCPULoad(0)
+  SetAlliance(0 0 0 0 0 2 0 0)
+}
+
+;
+;Team information for team 6
+;
+SetTeam(6)
+{
+  SetTeamSide(0)    ; (0=FreedomGuard, 1=Imperium, 2=Togran)
+  SetGroup(6)
+  SetCredit(15000)
+  SetCPULoad(0)
+  SetAlliance(0 0 0 0 0 0 2 0)
+}
+
+;
+;Team information for team 7
+;
+SetTeam(7)
+{
+  SetTeamSide(1)    ; (0=FreedomGuard, 1=Imperium, 2=Togran)
+  SetGroup(7)
+  SetCredit(15000)
+  SetCPULoad(0)
+  SetAlliance(2 0 0 0 0 0 0 2)
+}
+
+;
+;Team information for team 8
+;
+SetTeam(8)
+{
+  SetTeamSide(2)    ; (0=FreedomGuard, 1=Imperium, 2=Togran)
+  SetGroup(8)
+  SetCredit(15000)
+  SetCPULoad(0)
+  SetAlliance(1 1 1 1 1 1 1 1)
+}
+
+;
+; *** Unit Declarations
+;
+;
+; Units for Team 0
+;
+SetDefaultTeam(0)
+;
+; Units for Team 1
+;
+SetDefaultTeam(1)
+PutUnitAt(982 SHVTOL 95 43)
+SetTactAI(982 2 0 2)
+PutUnitAt(984 SHVTOL 95 44)
+SetTactAI(984 2 0 2)
+PutUnitAt(2032 SHVTOL 97 43)
+SetTactAI(2032 2 0 2)
+PutUnitAt(2034 SHVTOL 97 44)
+SetTactAI(2034 2 0 2)
+PutUnitAt(2036 SHVTOL 93 42)
+SetTactAI(2036 2 0 2)
+PutUnitAt(2038 SHVTOL 93 45)
+SetTactAI(2038 2 0 2)
+PutUnitAt(773 SHScoutTank 16 19)
+SetTactAI(773 2 0 2)
+PutUnitAt(777 SHScoutTank 67 44)
+PutUnitAt(1614 SHGemini 17 78)
+SetTactAI(1614 2 0 2)
+PutUnitAt(969 SHGemini 93 60)
+SetTactAI(969 2 0 2)
+PutUnitAt(966 SHGemini 93 59)
+SetTactAI(966 2 0 2)
+PutUnitAt(964 SHShredder 91 60)
+SetTactAI(964 2 0 2)
+PutUnitAt(248 SHGemini 28 50)
+SetTactAI(248 2 0 2)
+PutUnitAt(251 SHGemini 28 51)
+SetTactAI(251 2 0 2)
+PutUnitAt(254 SHGemini 28 52)
+SetTactAI(254 2 0 2)
+PutUnitAt(257 SHGemini 28 53)
+SetTactAI(257 2 0 2)
+PutUnitAt(260 SHGemini 28 54)
+SetTactAI(260 2 0 2)
+PutUnitAt(1199 SHGemini 25 79)
+SetTactAI(1199 2 0 2)
+PutUnitAt(956 SHGemini 15 78)
+SetTactAI(956 2 0 2)
+PutUnitAt(959 SHGemini 18 82)
+SetTactAI(959 2 0 2)
+PutUnitAt(962 SHShredder 35 57)
+SetTactAI(962 2 0 2)
+PutUnitAt(1403 SHGemini 58 7)
+SetTactAI(1403 2 0 2)
+PutUnitAt(1827 SHGemini 95 59)
+SetTactAI(1827 2 0 2)
+PutUnitAt(1830 SHGemini 20 79)
+SetTactAI(1830 2 0 2)
+PutUnitAt(2040 SHGemini 60 7)
+SetTactAI(2040 2 0 2)
+PutUnitAt(2049 SHGemini 72 56)
+SetTactAI(2049 2 0 2)
+AddWaypoint(2049 Move 74 58 0)
+AddWaypoint(2049 Move 71 75 0)
+AddWaypoint(2049 Move 83 71 0)
+AddWaypoint(2049 Move 78 59 0)
+SetSOrderTrail(2049 Local Loop Forward)
+PutUnitAt(2052 SHGemini 74 56)
+SetTactAI(2052 2 0 2)
+AddWaypoint(2052 Move 74 58 0)
+AddWaypoint(2052 Move 71 75 0)
+AddWaypoint(2052 Move 83 71 0)
+AddWaypoint(2052 Move 78 59 0)
+SetSOrderTrail(2052 Local Loop Forward)
+PutUnitAt(2055 SHGemini 73 55)
+SetTactAI(2055 2 0 2)
+AddWaypoint(2055 Move 74 58 0)
+AddWaypoint(2055 Move 71 75 0)
+AddWaypoint(2055 Move 83 71 0)
+AddWaypoint(2055 Move 78 59 0)
+SetSOrderTrail(2055 Local Loop Forward)
+PutUnitAt(775 SHScoutTank 50 3)
+PutUnitAt(409 SHFury 61 35)
+PutUnitAt(405 SHFury 61 32)
+PutUnitAt(413 SHFury 59 35)
+PutUnitAt(401 SHFury 59 32)
+PutUnitAt(369 SHReaper 53 35)
+PutUnitAt(371 SHReaper 54 35)
+PutUnitAt(373 SHReaper 55 35)
+PutUnitAt(375 SHReaper 56 35)
+PutUnitAt(377 SHReaper 56 36)
+PutUnitAt(379 SHReaper 55 36)
+PutUnitAt(381 SHReaper 54 36)
+PutUnitAt(383 SHReaper 53 36)
+PutUnitAt(385 SHReaper 53 37)
+PutUnitAt(387 SHReaper 54 37)
+PutUnitAt(389 SHReaper 55 37)
+PutUnitAt(391 SHReaper 56 37)
+PutUnitAt(433 SHFury 33 40)
+PutUnitAt(437 SHFury 31 40)
+PutUnitAt(441 SHFury 31 37)
+PutUnitAt(445 SHFury 33 37)
+PutUnitAt(449 SHFireSupportMarine 95 38)
+PutUnitAt(451 SHFireSupportMarine 95 39)
+PutUnitAt(453 SHFireSupportMarine 96 39)
+PutUnitAt(455 SHFireSupportMarine 97 39)
+PutUnitAt(457 SHFireSupportMarine 98 39)
+PutUnitAt(459 SHFireSupportMarine 98 38)
+PutUnitAt(461 SHFireSupportMarine 97 38)
+PutUnitAt(463 SHFireSupportMarine 96 38)
+PutUnitAt(465 SHFireSupportMarine 95 40)
+PutUnitAt(467 SHFireSupportMarine 96 40)
+PutUnitAt(469 SHFireSupportMarine 97 40)
+PutUnitAt(471 SHFireSupportMarine 98 40)
+PutUnitAt(473 SHFireSupportMarine 95 41)
+PutUnitAt(475 SHFireSupportMarine 96 41)
+PutUnitAt(477 SHFireSupportMarine 97 41)
+PutUnitAt(479 SHFireSupportMarine 98 41)
+PutUnitAt(481 SHFury 87 37)
+PutUnitAt(485 SHFury 89 37)
+PutUnitAt(497 SHFury 87 35)
+PutUnitAt(501 SHFury 89 35)
+PutUnitAt(367 SHReaper 86 44)
+PutUnitAt(353 SHReaper 86 43)
+PutUnitAt(357 SHReaper 85 43)
+PutUnitAt(345 SHReaper 83 42)
+PutUnitAt(351 SHReaper 86 42)
+PutUnitAt(365 SHReaper 85 44)
+PutUnitAt(355 SHReaper 84 43)
+PutUnitAt(363 SHReaper 84 44)
+PutUnitAt(349 SHReaper 85 42)
+PutUnitAt(359 SHReaper 83 43)
+PutUnitAt(361 SHReaper 83 44)
+PutUnitAt(347 SHReaper 84 42)
+PutUnitAt(2043 SHReaper 84 2)
+PutUnitAt(2045 SHReaper 84 4)
+PutUnitAt(429 SHFury 13 42)
+PutUnitAt(425 SHFury 15 42)
+PutUnitAt(421 SHFury 15 39)
+PutUnitAt(417 SHFury 13 39)
+PutUnitAt(2680 SHFireSupportMarine 7 8)
+PutUnitAt(2686 SHFireSupportMarine 6 8)
+PutUnitAt(2684 SHFireSupportMarine 7 7)
+PutUnitAt(2682 SHFireSupportMarine 6 7)
+PutUnitAt(2700 SHFireSupportMarine 21 3)
+AddWaypoint(2700 Move 23 2 0)
+AddWaypoint(2700 Move 23 8 0)
+AddWaypoint(2700 Move 29 8 0)
+AddWaypoint(2700 Move 30 8 0)
+AddWaypoint(2700 Move 30 1 0)
+AddWaypoint(2700 Move 23 1 0)
+SetSOrderTrail(2700 Local Loop Forward)
+PutUnitAt(2702 SHFireSupportMarine 22 3)
+AddWaypoint(2702 Move 23 2 0)
+AddWaypoint(2702 Move 23 8 0)
+AddWaypoint(2702 Move 29 8 0)
+AddWaypoint(2702 Move 30 8 0)
+AddWaypoint(2702 Move 30 1 0)
+AddWaypoint(2702 Move 23 1 0)
+SetSOrderTrail(2702 Local Loop Forward)
+PutUnitAt(2704 SHFireSupportMarine 31 12)
+AddWaypoint(2704 Move 31 12 0)
+AddWaypoint(2704 Move 17 12 0)
+SetSOrderTrail(2704 Local Loop Forward)
+PutUnitAt(2706 SHFireSupportMarine 32 12)
+AddWaypoint(2706 Move 31 12 0)
+AddWaypoint(2706 Move 17 12 0)
+SetSOrderTrail(2706 Local Loop Forward)
+PutUnitAt(2698 SHFireSupportMarine 22 8)
+PutUnitAt(2694 SHFireSupportMarine 22 7)
+PutUnitAt(2692 SHFireSupportMarine 21 7)
+PutUnitAt(2690 SHFireSupportMarine 20 7)
+PutUnitAt(2688 SHFireSupportMarine 21 8)
+PutUnitAt(2696 SHFireSupportMarine 20 8)
+PutUnitAt(2708 SHFireSupportMarine 61 9)
+PutUnitAt(2710 SHFireSupportMarine 61 5)
+PutUnitAt(2712 SHFireSupportMarine 67 9)
+PutUnitAt(2714 SHFireSupportMarine 67 5)
+PutUnitAt(2047 SHFireSupportMarine 54 12)
+SetTactAI(2047 2 0 2)
+AddWaypoint(2047 Move 55 12 0)
+AddWaypoint(2047 Move 55 2 0)
+AddWaypoint(2047 Move 69 2 0)
+AddWaypoint(2047 Move 69 12 0)
+AddWaypoint(2047 Move 56 12 0)
+SetSOrderTrail(2047 Local Loop Forward)
+PutUnitAt(594 SHFireSupportMarine 53 12)
+SetTactAI(594 2 0 2)
+AddWaypoint(594 Move 55 12 0)
+AddWaypoint(594 Move 55 2 0)
+AddWaypoint(594 Move 69 2 0)
+AddWaypoint(594 Move 69 12 0)
+AddWaypoint(594 Move 56 12 0)
+SetSOrderTrail(594 Local Loop Forward)
+PutUnitAt(590 SHFireSupportMarine 54 11)
+SetTactAI(590 2 0 2)
+AddWaypoint(590 Move 55 12 0)
+AddWaypoint(590 Move 55 2 0)
+AddWaypoint(590 Move 69 2 0)
+AddWaypoint(590 Move 69 12 0)
+AddWaypoint(590 Move 56 12 0)
+SetSOrderTrail(590 Local Loop Forward)
+PutUnitAt(588 SHFireSupportMarine 53 11)
+SetTactAI(588 2 0 2)
+AddWaypoint(588 Move 55 12 0)
+AddWaypoint(588 Move 55 2 0)
+AddWaypoint(588 Move 69 2 0)
+AddWaypoint(588 Move 69 12 0)
+AddWaypoint(588 Move 56 12 0)
+SetSOrderTrail(588 Local Loop Forward)
+PutUnitAt(528 SHFireSupportMarine 25 8)
+SetTactAI(528 2 0 2)
+PutUnitAt(532 SHFireSupportMarine 25 9)
+SetTactAI(532 2 0 2)
+PutUnitAt(526 SHFireSupportMarine 26 8)
+SetTactAI(526 2 0 2)
+PutUnitAt(530 SHFireSupportMarine 26 9)
+SetTactAI(530 2 0 2)
+;
+; Units for Team 2
+;
+SetDefaultTeam(2)
+PutUnitAt(161 RowdyMaleCivilian 80 111)
+SetTactAI(161 0 0 2)
+PutUnitAt(163 RowdyMaleCivilian 80 110)
+SetTactAI(163 0 0 2)
+PutUnitAt(165 RowdyMaleCivilian 79 112)
+SetTactAI(165 0 0 2)
+PutUnitAt(167 RowdyMaleCivilian 78 111)
+SetTactAI(167 0 0 2)
+PutUnitAt(175 RowdyMaleCivilian 80 113)
+SetTactAI(175 0 0 2)
+PutUnitAt(177 MaleCivilian 77 111)
+SetTactAI(177 0 0 2)
+PutUnitAt(179 MaleCivilian 79 111)
+SetTactAI(179 0 0 2)
+PutUnitAt(181 MaleCivilian 80 108)
+SetTactAI(181 0 0 2)
+PutUnitAt(183 MaleCivilian 81 112)
+SetTactAI(183 0 0 2)
+PutUnitAt(219 MaleCivilian 88 99)
+SetTactAI(219 0 0 2)
+PutUnitAt(221 MaleCivilian 90 100)
+SetTactAI(221 0 0 2)
+PutUnitAt(223 MaleCivilian 90 102)
+SetTactAI(223 0 0 2)
+PutUnitAt(225 RowdyMaleCivilian 89 101)
+SetTactAI(225 0 0 2)
+PutUnitAt(227 RowdyMaleCivilian 91 98)
+SetTactAI(227 0 0 2)
+PutUnitAt(229 RowdyMaleCivilian 89 104)
+SetTactAI(229 0 0 2)
+PutUnitAt(231 RowdyMaleCivilian 88 106)
+SetTactAI(231 0 0 2)
+PutUnitAt(233 RowdyMaleCivilian 86 107)
+SetTactAI(233 0 0 2)
+PutUnitAt(235 RowdyMaleCivilian 90 105)
+SetTactAI(235 0 0 2)
+PutUnitAt(237 RowdyMaleCivilian 85 108)
+SetTactAI(237 0 0 2)
+PutUnitAt(173 RowdyMaleCivilian 78 113)
+SetTactAI(173 0 0 2)
+PutUnitAt(2815 IMPAmper 76 113)
+;
+; Units for Team 3
+;
+SetDefaultTeam(3)
+;
+; Units for Team 4
+;
+SetDefaultTeam(4)
+;
+; Units for Team 5
+;
+SetDefaultTeam(5)
+;
+; Units for Team 6
+;
+SetDefaultTeam(6)
+;
+; Units for Team 7
+;
+SetDefaultTeam(7)
+PutUnitAt(2610 IMPAssaultVehicle 22 102)
+PutUnitAt(2296 IMPAssaultVehicle 22 103)
+PutUnitAt(2299 IMPAssaultVehicle 22 104)
+PutUnitAt(2302 IMPTachyonTank 19 107)
+PutUnitAt(2305 IMPTachyonTank 19 109)
+PutUnitAt(2308 IMPTachyonTank 19 111)
+PutUnitAt(2311 IMPMAD 22 113)
+PutUnitAt(2313 IMPMAD 22 115)
+PutUnitAt(2275 IMPStrikeMarine 16 112)
+PutUnitAt(2277 IMPStrikeMarine 15 112)
+PutUnitAt(2279 IMPStrikeMarine 14 112)
+PutUnitAt(2281 IMPStrikeMarine 14 113)
+PutUnitAt(2283 IMPStrikeMarine 15 113)
+PutUnitAt(2285 IMPStrikeMarine 16 113)
+PutUnitAt(2287 IMPStrikeMarine 16 114)
+PutUnitAt(2289 IMPStrikeMarine 15 114)
+PutUnitAt(2291 IMPStrikeMarine 14 114)
+PutUnitAt(2315 IMPSpy 12 111)
+PutUnitAt(2318 IMPStrikeMarine 14 111)
+PutUnitAt(2320 IMPStrikeMarine 15 111)
+PutUnitAt(2322 IMPStrikeMarine 16 111)
+;
+; Units for Team 8
+;
+SetDefaultTeam(8)
+;
+; *** Building Declarations
+;
+;
+; Buildings for Team 0
+;
+SetDefaultTeam(0)
+
+AddBuildingAt(17 imppp 7 111 dummy_msc)
+AddBuildingAt(20 it 15 107 dummy_msc)
+AddBuildingAt(21 ih2 8 104 dummy_msc)
+AddBuildingAt(61 impre 21 107 dummy_msc)
+AddBuildingAt(1568 ig 15 104 dummy_msc)
+;
+; Buildings for Team 1
+;
+SetDefaultTeam(1)
+
+AddBuildingAt(239 shca 22 81 dummy_msc)
+AddBuildingAt(265 shh3 81 35 dummy_msc)
+AddBuildingAt(266 shpp 77 29 dummy_msc)
+AddBuildingAt(269 shpp 88 28 dummy_msc)
+AddBuildingAt(272 shpp 89 47 dummy_msc)
+AddBuildingAt(275 impmn 83 29 dummy_msc)
+AddBuildingAt(277 shc2 66 35 dummy_msc)
+AddBuildingAt(278 shc2 74 35 dummy_msc)
+AddBuildingAt(279 sht 91 37 dummy_msc)
+AddBuildingAt(280 sht 91 43 dummy_msc)
+AddBuildingAt(281 sha 65 32 dummy_msc)
+AddBuildingAt(284 sha 77 42 dummy_msc)
+AddBuildingAt(287 shs 70 40 dummy_msc)
+AddBuildingAt(294 shu2 56 42 dummy_msc)
+AddBuildingAt(295 shca 60 54 dummy_msc)
+AddBuildingAt(298 shca 84 55 dummy_msc)
+AddBuildingAt(301 shca 32 52 dummy_msc)
+AddBuildingAt(304 sha 52 42 dummy_msc)
+AddBuildingAt(307 shre 58 36 dummy_msc)
+AddBuildingAt(308 shpp 1 34 dummy_msc)
+AddBuildingAt(311 shpp 8 32 dummy_msc)
+AddBuildingAt(314 impww 13 39 dummy_msc)
+AddBuildingAt(315 impww 41 41 dummy_msc)
+AddBuildingAt(316 shlp 7 38 dummy_msc)
+AddBuildingAt(319 shlp 46 39 dummy_msc)
+AddBuildingAt(322 sha 38 38 dummy_msc)
+AddBuildingAt(325 sha 80 34 dummy_msc)
+AddBuildingAt(328 sha 13 34 dummy_msc)
+AddBuildingAt(331 sha 2 41 dummy_msc)
+AddBuildingAt(334 shs 17 38 dummy_msc)
+AddBuildingAt(341 sht 42 45 dummy_msc)
+AddBuildingAt(525 shc2 24 2 dummy_msc)
+AddBuildingAt(537 sha 30 6 dummy_msc)
+AddBuildingAt(540 shpp 30 1 dummy_msc)
+AddBuildingAt(548 sha 2 5 dummy_msc)
+AddBuildingAt(551 shu2 62 5 dummy_msc)
+AddBuildingAt(568 shs 27 9 dummy_msc)
+AddBuildingAt(575 shpp 71 5 dummy_msc)
+AddBuildingAt(578 sha 71 11 dummy_msc)
+AddBuildingAt(596 shs 63 12 dummy_msc)
+AddBuildingAt(603 shh3 78 1 dummy_msc)
+AddBuildingAt(605 shnx 56 14 dummy_msc)
+AddBuildingAt(606 shnx 83 45 dummy_msc)
+AddBuildingAt(607 shnx 1 29 dummy_msc)
+AddBuildingAt(1396 shnx 8 1 dummy_msc)
+AddBuildingAt(1397 shpp 15 1 dummy_msc)
+AddBuildingAt(2027 shar 95 46 dummy_msc)
+AddBuildingAt(2028 shpp 25 38 dummy_msc)
+AddBuildingAt(2031 shar 87 26 dummy_msc)
+;
+; Buildings for Team 2
+;
+SetDefaultTeam(2)
+
+AddBuildingAt(2912 imppri 79 113 dummy_msc)
+AddBuildingAt(1393 SmallWall2 85 116 dummy_msc)
+AddBuildingAt(1392 SmallWall2 87 115 dummy_msc)
+AddBuildingAt(1391 SmallWall1 87 113 dummy_msc)
+AddBuildingAt(1390 SmallWall1 78 104 dummy_msc)
+AddBuildingAt(1389 SmallWall1 80 105 dummy_msc)
+AddBuildingAt(1386 tfg 82 107 dummy_msc)
+AddBuildingAt(1383 tfgpp 73 114 dummy_msc)
+AddBuildingAt(109 impmr 74 107 dummy_msc)
+;
+; Buildings for Team 8
+;
+SetDefaultTeam(8)
+
+AddBuildingAt(2262 impmn 76 10 dummy_msc)
+AddBuildingAt(2261 impmn 18 113 dummy_msc)
+;
+; *** Thing (overlay) Declarations
+;
+;
+; Overlays
+;
+AddThingAt(2959 rubble3 19 11)
+AddThingAt(2957 rubble2 30 1)
+AddThingAt(2954 rubble1 8 1)
+AddThingAt(2953 rubble1 2 10)
+AddThingAt(2952 rubble1 2 9)
+AddThingAt(2951 rubble1 8 12)
+AddThingAt(2950 rubble1 7 15)
+AddThingAt(2949 water3 94 10)
+AddThingAt(2948 water2 92 8)
+AddThingAt(2947 water1 96 3)
+AddThingAt(2935 water2 78 93)
+AddThingAt(2934 rubble2 9 118)
+AddThingAt(2933 rubble2 40 119)
+AddThingAt(2932 rubble2 40 118)
+AddThingAt(2931 rubble2 55 117)
+AddThingAt(2930 rubble2 65 118)
+AddThingAt(2929 rubble2 73 101)
+AddThingAt(2928 rubble2 77 87)
+AddThingAt(2927 rubble2 71 92)
+AddThingAt(2926 rubble2 72 89)
+AddThingAt(2925 rubble2 82 88)
+AddThingAt(2924 rubble2 98 73)
+AddThingAt(2923 rubble2 89 77)
+AddThingAt(2922 clif6 91 74)
+AddThingAt(2921 clif6 67 116)
+AddThingAt(2920 rock1 63 118)
+AddThingAt(2919 rock3 62 117)
+AddThingAt(2918 rock2 44 119)
+AddThingAt(2917 tree2 21 119)
+AddThingAt(2916 tree2 22 118)
+AddThingAt(2915 tree2 20 119)
+AddThingAt(2914 rock6 4 115)
+AddThingAt(2913 rock5 8 117)
+AddThingAt(124 wreck1 98 81)
+AddThingAt(125 tree5 96 73)
+AddThingAt(126 tree5 94 74)
+AddThingAt(127 tree5 90 79)
+AddThingAt(128 tree5 90 83)
+AddThingAt(129 rubble1 91 75)
+AddThingAt(130 rubble1 89 80)
+AddThingAt(131 rubble1 91 87)
+AddThingAt(132 rubble2 81 86)
+AddThingAt(133 rubble2 83 98)
+AddThingAt(134 rubble2 84 102)
+AddThingAt(135 tree5 86 103)
+AddThingAt(136 tree5 85 104)
+AddThingAt(137 tree5 81 102)
+AddThingAt(138 tree5 82 100)
+AddThingAt(139 tree5 80 105)
+AddThingAt(142 plnt1 82 104)
+AddThingAt(144 plnt1 83 101)
+AddThingAt(145 plnt1 78 105)
+AddThingAt(146 tree5 84 103)
+AddThingAt(147 tree5 85 103)
+AddThingAt(148 tree5 84 104)
+AddThingAt(149 tree5 83 104)
+AddThingAt(150 tree5 82 105)
+AddThingAt(151 tree5 82 102)
+AddThingAt(152 rock3 80 103)
+AddThingAt(154 tree3 71 95)
+AddThingAt(187 hugecrater1 97 83)
+AddThingAt(188 largercrater 97 80)
+AddThingAt(189 smcrater 96 82)
+AddThingAt(190 smcrater 95 81)
+AddThingAt(191 tree3 86 119)
+AddThingAt(192 tree3 92 114)
+AddThingAt(193 tree5 91 116)
+AddThingAt(194 tree5 91 113)
+AddThingAt(195 tree5 94 112)
+AddThingAt(196 tree5 97 114)
+AddThingAt(197 tree5 96 117)
+AddThingAt(198 tree5 88 118)
+AddThingAt(199 tree5 98 109)
+AddThingAt(200 tree5 99 116)
+AddThingAt(201 tree5 98 106)
+AddThingAt(202 tree5 99 99)
+AddThingAt(203 rubble1 94 110)
+AddThingAt(204 rubble1 96 113)
+AddThingAt(205 rubble1 87 113)
+AddThingAt(206 rubble1 94 118)
+AddThingAt(207 rubble2 99 111)
+AddThingAt(208 rubble2 98 101)
+AddThingAt(209 tree5 43 119)
+AddThingAt(210 tree5 46 119)
+AddThingAt(211 tree5 67 115)
+AddThingAt(213 tree5 59 119)
+AddThingAt(214 tree5 72 90)
+AddThingAt(215 tree5 82 85)
+AddThingAt(242 tree5 25 79)
+AddThingAt(243 tree5 26 78)
+AddThingAt(244 tree4 18 80)
+AddThingAt(245 rubble1 19 80)
+AddThingAt(246 rubble1 27 78)
+AddThingAt(247 rubble3 26 84)
+AddThingAt(555 water2 26 17)
+AddThingAt(556 rubble1 25 10)
+AddThingAt(557 rubble1 21 3)
+AddThingAt(559 tree5 13 5)
+AddThingAt(561 tree5 29 6)
+AddThingAt(562 tree5 25 10)
+AddThingAt(563 tree5 30 10)
+AddThingAt(564 tree5 35 3)
+AddThingAt(566 tree5 2 2)
+AddThingAt(567 tree5 8 5)
+DefineRegion(73 r 158 2517 582 2778)
+DefineRegion(185 r 1786 2548 2005 2818)
+DefineRegion(186 r 2293 1905 2397 2037)
+DefineRegion(218 r 1945 2208 2257 2647)
+DefineRegion(264 r 300 1740 821 2198)
+DefineRegion(770 r 25 10 886 300)
+DefineRegion(771 r 1058 24 1899 583)
+DefineRegion(772 r 11 575 2375 1161)
+DefineRegion(953 r 199 1097 1170 1605)
+DefineRegion(1400 r 0 0 1 1)
+DefineRegion(1401 r 0 0 1 1)
+DefineRegion(1402 r 1812 1751 2276 2192)
+DefineRegion(1613 r 1183 34 1661 350)
+DefineRegion(2058 r 1220 1293 2053 1942)
+DefineRegion(2317 r 1889 2318 2285 2675)
+DefineRegion(2716 r 2050 716 2364 805)
+DefineSpecialForces ( 1500 7 )
+{
+  2610  2313  2311  2296  2299  2302  2305  2308  2315  2279  2281  2287  2322
+}
+
+DefineSpecialForces ( 1400 7 )
+{
+  2291  2283  2277  2318
+}
+
+DefineSpecialForces ( 1300 7 )
+{
+  2289  2285  2275  2320
+}
+
+DefineSpecialForces ( 1100 1 )
+{
+  2034  2032  2038  2036  984  982
+}
+
+DefineSpecialForces ( 1000 1 )
+{
+  1830  959  956  962  1199  1614
+}
+
+DefineSpecialForces ( 1200 1 )
+{
+  2052  2049  2055
+}
+
+DefineSpecialForces ( 900 1 )
+{
+  1827  969  964  966
+}
+
+DefineSpecialForces ( 800 1 )
+{
+  777  775  773
+}
+
+DefineSpecialForces ( 700 1 )
+{
+  497  501  485  481  391  377  375  373  351  353  367  365  379  389  383  369  357  349  347  355  371  385  387  361  363  359  345  433  437  445  441  413  409  405  401  425  429  421  417
+}
+
+DefineSpecialForces ( 600 1 )
+{
+  2712  2714  2710  2708  1403  592  594  590  588  2047  2043  2045  2040
+}
+
+DefineSpecialForces ( 500 1 )
+{
+  2706  2704  2686  2682  2680  2684  2688  2692  2698  2694  2696  2690  2702  2700  530  532  526  528
+}
+
+DefineSpecialForces ( 400 1 )
+{
+  260  257  254  251  248
+}
+
+DefineSpecialForces ( 300 2 )
+{
+  237  233  235  229  223  225  221  227  219
+}
+
+DefineSpecialForces ( 200 2 )
+{
+  181  163  165  175  183  161  179  173  167  177
+}
+
+DefineSpecialForces ( 100 2 )
+{
+  110
+}
+

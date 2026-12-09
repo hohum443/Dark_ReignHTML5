@@ -1,0 +1,138 @@
+DefineAICondTree()
+{
+  ; State 1 is a root state 
+  DefineCondState()
+  {
+    SetAIPFile( attack.aip  )
+    DefineCondition( 2 0 0 0 FileName  )
+    {
+      CritONCE()
+      {
+        CritTeamInRegion( 1429 0 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    DefineCondition( 3 0 0 0 FileName  )
+    {
+      CritONCE()
+      {
+        CritOR()
+        {
+          CritTeamInRegion( 1437 0 )
+          CritTeamInRegion( 1435 0 )
+          ;; Criteria
+        }
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    DefineCondition( 4 0 0 0 FileName  )
+    {
+      CritONCE()
+      {
+        CritTeamInRegion( 1434 0 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    DefineCondition( 5 0 0 0 FileName  )
+    {
+      CritTimerGame( 12500 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 2 destroys the village if the player attacks or does not show up soon enough and begins war production... 
+  DefineCondState()
+  {
+    ReleaseSpecialForces( 300 )
+    SetAlliance( 0 2 0 0 0 0 0 0 )
+    SetAIPFile( fgx3.aip  )
+    DefineCondition( 3 0 0 0 FileName  )
+    {
+      CritONCE()
+      {
+        CritOR()
+        {
+          CritTeamInRegion( 1437 0 )
+          CritTeamInRegion( 1435 0 )
+          ;; Criteria
+        }
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    DefineCondition( 4 0 0 0 FileName  )
+    {
+      CritONCE()
+      {
+        CritTeamInRegion( 1434 0 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    DefineCondition( 6 0 0 0 FileName )
+    {
+      CritONCE()
+      {
+        CritTimer( 5 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 3 is the perimeter security state 
+  DefineCondState()
+  {
+    DefineCondition( 2 0 0 0 FileName  )
+    {
+      CritTimer( 5 )
+      ;; Criteria
+    }
+    TriggerMessage( MSG_DETECTOR  )
+    TriggerMessage( GXCRDOC0.WAV  )
+    ;; State_Actions
+  }
+
+  ; State 4 releases the dogs of base defense 
+  DefineCondState()
+  {
+    ReleaseSpecialForces( 600 )
+    DefineCondition( 2 0 0 0 FileName  )
+    {
+      CritTimer( 5 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 5 activates the Shadowhand attack on the village if theplayer is too slow 
+  DefineCondState()
+  {
+    DefineCondition( 2 0 0 0 FileName  )
+    {
+      CritTimer( 15 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 6 pl;ays the message once 
+  DefineCondState()
+  {
+    TriggerMessage( MSG_VILLAGE )
+    TriggerMessage( GXCRDOC0.WAV )
+    DefineCondition( 2 0 0 0 FileName )
+    {
+      CritTimer( 5 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ;; State
+}

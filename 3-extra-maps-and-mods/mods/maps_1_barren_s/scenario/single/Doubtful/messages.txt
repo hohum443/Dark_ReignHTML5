@@ -1,0 +1,31 @@
+The mission begins : Good luck Commander !
+
+
+The exchange has been done : 
+The exchange has been done, bring the transport back to the base.
+
+The Imperium attacks : 
+Treachery ! The Imperium is attacking our forces, protect the transport at all costs !
+
+The transport is destroyed : 
+Incompetent ! We have lost the antidote. We must at least recover our money. Take the infantry 
+I've given to you. Take them South through the forest until you come to their base. Destroy the 
+five laboratories. And hurry up ! Their ship will soon come to take our freighters.
+
+The transporter is saved : 
+Treachery! The Transport is empty! We must at least recover our money. Take the infantry 
+I've given to you. Take them South through the forest until you come to their base. Destroy the 
+five laboratories. And hurry up ! Their ship will soon come to take our freighters. 
+
+The base (laboratories) are destroyed : 
+Good work. Now take the Freighters, go West, follow the river and bring them back to our base.
+
+The water cargos are in the base : 
+While you were attacking the base, we sent our best spy, Jeb Radec, to the research center on the other bank of the river. He has the antidote. You will have to lead him back to the base. I'll launch an attack from the North to cover you.
+ 
+Wait, we're coming.
+
+Outrider : At your service.
+
+Stay here, I 'm sending you a Construction Rig to rebuild the bridge.
+

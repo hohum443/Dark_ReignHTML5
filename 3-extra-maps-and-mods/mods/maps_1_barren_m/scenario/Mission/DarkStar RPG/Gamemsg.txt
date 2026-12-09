@@ -1,0 +1,446 @@
+CreateMsg("Class4")          
+{
+  SetSound("gxcrdoc0.wav")
+  SetSfxType(SFX)
+  QueueSound()
+  GetMLString(1)
+}
+
+CreateMsg("Class3")
+{
+  SetSound("gxcrdoc0.wav")
+  SetSfxType(SFX)
+  QueueSound()
+  GetMLString(1)
+}
+
+CreateMsg("Class2")
+{
+  SetSound("gxcrdoc0.wav")
+  SetSfxType(SFX)
+  QueueSound()
+  GetMLString(1)
+}
+
+CreateMsg("Class1")
+{
+  SetSound("gxcrdoc0.wav")
+  SetSfxType(SFX)
+  QueueSound()
+  GetMLString(1)
+}
+
+CreateMsg("Class3a")
+{
+  SetSound("gxcrdoc0.wav")
+  SetSfxType(SFX)
+  QueueSound()
+  GetMLString(1)
+}
+
+CreateMsg("Class4a")
+{
+  SetSound("gxcrdoc0.wav")
+  SetSfxType(SFX)
+  QueueSound()
+  GetMLString(1)
+}
+
+CreateMsg("Class1a")
+{
+  SetSound("gxcrdoc0.wav")
+  SetSfxType(SFX)
+  QueueSound()
+  GetMLString(1)
+}
+
+CreateMsg("Welcome")
+{
+  SetSound("gxcrdoc0.wav")
+  SetSfxType(SFX)
+  QueueSound()
+  GetMLString(1)
+}
+
+CreateMsg("Welcomea")
+{
+  GetMLString(0)
+}
+
+CreateMsg("Welcomeb")
+{
+  SetSound("gxcrdoc0.wav")
+  SetSfxType(SFX)
+  QueueSound()
+  GetMLString(1)
+}
+
+CreateMsg("Welcomec")
+{
+  SetSound("gxcrdoc0.wav")
+  SetSfxType(SFX)
+  QueueSound()
+  GetMLString(1)
+}
+
+CreateMsg("Store")
+{
+  SetSound("gxcrdoc0.wav")
+  SetSfxType(SFX)
+  QueueSound()
+  GetMLString(1)
+}
+
+CreateMsg("Storea")
+{
+  SetSound("gxcrdoc0.wav")
+  SetSfxType(SFX)
+  QueueSound()
+  GetMLString(1)
+}
+
+CreateMsg("Eliminate")
+{
+  SetSound("gxcrdoc0.wav")
+  SetSfxType(SFX)
+  QueueSound()
+  GetMLString(1)
+}
+
+CreateMsg("Death")
+{
+  SetSound("gxcrdoc0.wav")
+  SetSfxType(SFX)
+  QueueSound()
+  GetMLString(1)
+}
+
+CreateMsg("Deatha")
+{
+  SetSound("gxcrdoc0.wav")
+  SetSfxType(SFX)
+  QueueSound()
+  GetMLString(1)
+}
+
+CreateMsg("Destroy")
+{
+  SetSound("gxcrdoc0.wav")
+  SetSfxType(SFX)
+  QueueSound()
+  GetMLString(1)
+}
+
+CreateMsg("Warning")
+{
+  SetSound("gxcrdoc0.wav")
+  SetSfxType(SFX)
+  QueueSound()
+  GetMLString(1)
+}
+
+CreateMsg("MSG_UNITRECEIVED")
+{
+  SetSound("gvstsclp.wav")
+  SetTimeLimit(3)
+  GetMLString(0)
+  CreateBlip(CIRCLE)
+  {
+    CircleRGB(0 0 31)
+    CircleLife(150)
+    CircleSpeed(400)
+    CircleRepeats(3)
+  }
+}
+
+;--------------------------------
+;       -Level Up Message-
+;--------------------------------
+
+
+
+CreateMsg("Tankp1")
+{
+  SetSound("gxcrdoc0.wav")
+  SetSfxType(SFX)
+  QueueSound()
+  GetMLString(1)
+}
+
+CreateMsg("Tankp2")
+{
+  SetSound("gxcrdoc0.wav")
+  SetSfxType(SFX)
+  QueueSound()
+  GetMLString(1)
+}
+
+CreateMsg("Tankp3")
+{
+  SetSound("gxcrdoc0.wav")
+  SetSfxType(SFX)
+  QueueSound()
+  GetMLString(1)
+}
+
+CreateMsg("Tankp4")
+{
+  SetSound("gxcrdoc0.wav")
+  SetSfxType(SFX)
+  QueueSound()
+  GetMLString(1)
+}
+
+
+
+
+;--------Soldier--------
+
+
+
+
+CreateMsg("Soldierp1")
+{
+  SetSound("gxcrdoc0.wav")
+  SetSfxType(SFX)
+  QueueSound()
+  GetMLString(1)
+}
+
+CreateMsg("Soldierp2")
+{
+  SetSound("gxcrdoc0.wav")
+  SetSfxType(SFX)
+  QueueSound()
+  GetMLString(1)
+}
+
+CreateMsg("Soldierp3")
+{
+  SetSound("gxcrdoc0.wav")
+  SetSfxType(SFX)
+  QueueSound()
+  GetMLString(1)
+}
+
+CreateMsg("Soldierp4")
+{
+  SetSound("gxcrdoc0.wav")
+  SetSfxType(SFX)
+  QueueSound()
+  GetMLString(1)
+}
+
+
+
+;--------Creature--------
+
+
+
+CreateMsg("Creaturep1")
+{
+  SetSound("gxcrdoc0.wav")
+  SetSfxType(SFX)
+  QueueSound()
+  GetMLString(1)
+}
+
+CreateMsg("Creaturep2")
+{
+  SetSound("gxcrdoc0.wav")
+  SetSfxType(SFX)
+  QueueSound()
+  GetMLString(1)
+}
+
+CreateMsg("Creaturep3")
+{
+  SetSound("gxcrdoc0.wav")
+  SetSfxType(SFX)
+  QueueSound()
+  GetMLString(1)
+}
+
+CreateMsg("Creaturep4")
+{
+  SetSound("gxcrdoc0.wav")
+  SetSfxType(SFX)
+  QueueSound()
+  GetMLString(1)
+}
+
+
+
+;--------Pure--------
+
+
+
+CreateMsg("Purec1")
+{
+  SetSound("gxcrdoc0.wav")
+  SetSfxType(SFX)
+  QueueSound()
+  GetMLString(1)
+}
+
+CreateMsg("Puree1")
+{
+  SetSound("gxcrdoc0.wav")
+  SetSfxType(SFX)
+  QueueSound()
+  GetMLString(1)
+}
+
+CreateMsg("Pures1")
+{
+  SetSound("gxcrdoc0.wav")
+  SetSfxType(SFX)
+  QueueSound()
+  GetMLString(1)
+}
+
+CreateMsg("Puret1")
+{
+  SetSound("gxcrdoc0.wav")
+  SetSfxType(SFX)
+  QueueSound()
+  GetMLString(1)
+}
+
+CreateMsg("Purec2")
+{
+  SetSound("gxcrdoc0.wav")
+  SetSfxType(SFX)
+  QueueSound()
+  GetMLString(1)
+}
+
+CreateMsg("Puree2")
+{
+  SetSound("gxcrdoc0.wav")
+  SetSfxType(SFX)
+  QueueSound()
+  GetMLString(1)
+}
+
+CreateMsg("Pures2")
+{
+  SetSound("gxcrdoc0.wav")
+  SetSfxType(SFX)
+  QueueSound()
+  GetMLString(1)
+}
+
+CreateMsg("Puret2")
+{
+  SetSound("gxcrdoc0.wav")
+  SetSfxType(SFX)
+  QueueSound()
+  GetMLString(1)
+}
+
+CreateMsg("Purec3")
+{
+  SetSound("gxcrdoc0.wav")
+  SetSfxType(SFX)
+  QueueSound()
+  GetMLString(1)
+}
+
+CreateMsg("Puree3")
+{
+  SetSound("gxcrdoc0.wav")
+  SetSfxType(SFX)
+  QueueSound()
+  GetMLString(1)
+}
+
+CreateMsg("Pures3")
+{
+  SetSound("gxcrdoc0.wav")
+  SetSfxType(SFX)
+  QueueSound()
+  GetMLString(1)
+}
+
+CreateMsg("Puret3")
+{
+  SetSound("gxcrdoc0.wav")
+  SetSfxType(SFX)
+  QueueSound()
+  GetMLString(1)
+}
+
+CreateMsg("Purec4")
+{
+  SetSound("gxcrdoc0.wav")
+  SetSfxType(SFX)
+  QueueSound()
+  GetMLString(1)
+}
+
+CreateMsg("Puree4")
+{
+  SetSound("gxcrdoc0.wav")
+  SetSfxType(SFX)
+  QueueSound()
+  GetMLString(1)
+}
+
+CreateMsg("Pures4")
+{
+  SetSound("gxcrdoc0.wav")
+  SetSfxType(SFX)
+  QueueSound()
+  GetMLString(1)
+}
+
+CreateMsg("Puret4")
+{
+  SetSound("gxcrdoc0.wav")
+  SetSfxType(SFX)
+  QueueSound()
+  GetMLString(1)
+}
+
+
+
+;--------Engineer--------
+
+
+
+CreateMsg("Engineerp1")
+{
+  SetSound("gxcrdoc0.wav")
+  SetSfxType(SFX)
+  QueueSound()
+  GetMLString(1)
+}
+
+CreateMsg("Engineerp2")
+{
+  SetSound("gxcrdoc0.wav")
+  SetSfxType(SFX)
+  QueueSound()
+  GetMLString(1)
+}
+
+CreateMsg("Engineerp3")
+{
+  SetSound("gxcrdoc0.wav")
+  SetSfxType(SFX)
+  QueueSound()
+  GetMLString(1)
+}
+
+CreateMsg("Engineerp4")
+{
+  SetSound("gxcrdoc0.wav")
+  SetSfxType(SFX)
+  QueueSound()
+  GetMLString(1)
+}
+
+
+
+

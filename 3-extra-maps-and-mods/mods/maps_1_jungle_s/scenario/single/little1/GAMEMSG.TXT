@@ -1,0 +1,80 @@
+CreateMsg("begin")
+{
+  GetMLString(0)
+}
+
+CreateMsg("trans1a")
+{
+  GetMLString(0)
+}
+
+CreateMsg("trans2a")
+{
+  GetMLString(0)
+}
+
+CreateMsg("trans2b")
+{
+  GetMLString(0)
+}
+
+CreateMsg("trans2c")
+{
+  GetMLString(0)
+}
+
+CreateMsg("trans3a")
+{
+  GetMLString(0)
+}
+
+CreateMsg("trans3b")
+{
+  GetMLString(0)
+}
+
+CreateMsg("trans4a")
+{
+  GetMLString(0)
+}
+
+CreateMsg("trans4b")
+{
+  GetMLString(0)
+}
+
+CreateMsg("trans5a")
+{
+  GetMLString(0)
+}
+
+CreateMsg("trans5b")
+{
+  GetMLString(0)
+}
+
+
+CreateMsg("trans6a")
+{
+  GetMLString(0)
+}
+
+CreateMsg("trans6b")
+{
+  GetMLString(0)
+}
+
+CreateMsg("trans6c")
+{
+  GetMLString(0)
+}
+
+CreateMsg("trans7a")
+{
+  GetMLString(0)
+}
+
+CreateMsg("trans8a")
+{
+  GetMLString(0)
+}

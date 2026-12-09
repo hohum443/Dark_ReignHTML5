@@ -1,0 +1,2590 @@
+;----------------------------------------------------------------------------
+;|  Build.txt ---- This file defines all buildings in the game.             |
+;----------------------------------------------------------------------------
+
+
+;-----------------------------
+;  FREEDOM GUARD BUILDINGS   |
+;-----------------------------
+
+;; Freedom Guard HEADQUARTERS LEVEL 1
+
+DefineBuildingType(fh1)
+{
+  SetBuildingImages(nfhqt1l0.spr tfhqt1l0.spr bfhqtmn0.spr)
+  SetDescription(FG_Headquarters_1)
+  SetRequirements {
+    SetType(10001)
+    SetPrereqs()
+    SetMaker(11)
+    SetEquivalence(1000)
+    SetTechLevel(40)
+  }
+  SetEfficiencyResource {
+    (50 0)
+    (100 90)
+  }
+  SetSpyType(HQ)
+;  SetEquivalentBuilding(ih1)
+  NeedResource(2 100)
+  SetSide(0)
+  SetBay(2 3)
+  SetRepairCost(10 8)
+  SetHitpoints(1200 1)
+  SetSeeingRange(8)
+  SetSeeingHeight(1)
+  SetCost(750 22)
+  SetSell(375 11)
+  CanMake()
+  MakesCrater(4)
+  GivesMiniMap()
+  SetShadowImage(bfhqtsh0.spr)
+  SetTransportUnit(FGBaseMover 15 30)
+  SetVulnerability(BuildingArmour 100)
+  SetHealthExplosion(80 headquarter_80_explosion)
+  SetHealthExplosion(60 headquarter_60_explosion)
+  SetHealthExplosion(33 headquarter_33_explosion)
+  SetHealthExplosion(0 headquarter_0_explosion)
+  SetRepairActionIndicator(repairgraphic)
+  SetDeathSfx(gxexpoc1.wav)
+}
+
+;; FREEDOM GUARD HEADQUARTERS LEVEL 2
+
+DefineBuildingType(fh2)
+{
+  SetBuildingImages(nfhqt2l0.spr tfhqt2l0.spr bfhqtmn1.spr)
+  SetDescription(FG_Headquarters_2)
+  SetRequirements {
+    SetType(10002)
+    SetPrereqs(10004 10006)
+    SetMaker()
+    SetEquivalence(1001)
+    SetTechLevel(50)
+  }
+  SetEfficiencyResource {
+    (50 0)
+    (100 90)
+  }
+  SetSpyType(HQ)
+  NeedResource(2 200)
+  IsUpgradeOf(fh1)
+;  SetEquivalentBuilding(ih2)
+  SetSide(0)
+  SetBay(2 3)
+  SetRepairCost(10 8)
+  SetHitpoints(2400 1)
+  SetSeeingRange(8)
+  SetSeeingHeight(1)
+  SetCost(1000 30)
+  SetSell(500 15)
+  CanMake()
+  MakesCrater(4)
+  GivesMiniMap()
+  SetShadowImage(bfhqtsh1.spr)
+  SetTransportUnit(FGBaseMover 30 60)
+  SetVulnerability(BuildingArmour 100)
+  SetHealthExplosion(80 headquarter_80_explosion)
+  SetHealthExplosion(60 headquarter_60_explosion)
+  SetHealthExplosion(33 headquarter_33_explosion)
+  SetHealthExplosion(0 headquarter_0_explosion)
+  SetRepairActionIndicator(repairgraphic)
+  SetDeathSfx(gxexpoc1.wav)
+}
+
+;; FREEDOM GUARD HEADQUARTERS LEVEL 3
+
+DefineBuildingType(fh3)
+{
+  SetBuildingImages(nfhqt3l0.spr tfhqt3l0.spr bfhqtmn2.spr)
+  SetDescription(FG_Headquarters_3)
+  SetRequirements {
+    SetType(10003)
+    SetPrereqs(10005 10007)
+    SetMaker()
+    SetEquivalence(1002)
+    SetTechLevel(70)
+  }
+  SetEfficiencyResource {
+    (50 0)
+    (100 90)
+  }
+  SetSpyType(HQ)
+  IsUpgradeOf(fh2)
+;  SetEquivalentBuilding(ih3)
+  NeedResource(2 300)
+  SetSide(0)
+  SetBay(2 3)
+  SetRepairCost(10 8)
+  SetHitpoints(3600 1)
+  SetSeeingRange(16)
+  SetSeeingHeight(1)
+  SetCost(1250 37)
+  SetSell(625 19)
+  CanMake()
+  MakesCrater(4)
+  GivesMiniMap()
+  SetShadowImage(bfhqtsh2.spr)
+  SetTransportUnit(FGBaseMover 30 60)
+  SetVulnerability(BuildingArmour 100)
+  SetHealthExplosion(80 headquarter_80_explosion)
+  SetHealthExplosion(60 headquarter_60_explosion)
+  SetHealthExplosion(33 headquarter_33_explosion)
+  SetHealthExplosion(0 headquarter_0_explosion)
+  SetRepairActionIndicator(repairgraphic)
+  SetDeathSfx(gxexpoc1.wav)
+}
+
+
+DefineBuildingType(fh1_decoy)
+{
+  IsDecoyOf(fh1)
+  SetBuildingImages(nfhqt1l0.spr tfhqt1l0.spr dfhqtmn0.spr)
+  SetDescription(Decoy_Headquarters_1)
+  SetHitpoints(200 1)
+  SetSeeingRange(8)
+  SetSeeingHeight(1)
+  SetCost(200 6)
+  SetSell(100 3)
+  IsNotBuilderEater()
+  SetRequirements {
+    SetType(10101)
+    SetPrereqs(10001)
+    SetMaker(11)
+    SetTechLevel(40)
+  }
+  MakesCrater(2)
+  SetShadowImage(bfhqtsh0.spr)
+  SetVulnerability(BuildingArmour 100)
+  SetHealthExplosion(80 building_80_explosion)
+  SetHealthExplosion(60 building_60_explosion)
+  SetHealthExplosion(33 building_33_explosion)
+  SetHealthExplosion(0 building_0_explosion)
+  SetRepairActionIndicator(repairgraphic)
+  SetDeathSfx(gxexpoc1.wav)
+  SetForbiddenException()
+}
+
+
+DefineBuildingType(fh2_decoy)
+{
+  IsDecoyOf(fh2)
+  SetBuildingImages(nfhqt2l0.spr tfhqt2l0.spr dfhqtmn1.spr)
+  SetDescription(Decoy_Headquarters_2)
+  SetHitpoints(200 1)
+  SetSeeingRange(8)
+  SetSeeingHeight(1)
+  SetCost(200 6)
+  SetSell(100 3)
+  IsNotBuilderEater()
+  SetRequirements {
+    SetType(10102)
+    SetPrereqs(10002)
+    SetMaker(11)
+    SetTechLevel(50)
+  }
+  MakesCrater(2)
+  SetShadowImage(bfhqtsh1.spr)
+  SetVulnerability(BuildingArmour 100)
+  SetHealthExplosion(80 building_80_explosion)
+  SetHealthExplosion(60 building_60_explosion)
+  SetHealthExplosion(33 building_33_explosion)
+  SetHealthExplosion(0 building_0_explosion)
+  SetRepairActionIndicator(repairgraphic)
+  SetDeathSfx(gxexpoc1.wav)
+  SetForbiddenException()
+}
+
+
+
+DefineBuildingType(fh3_decoy)
+{
+  IsDecoyOf(fh3)
+  SetBuildingImages(nfhqt3l0.spr tfhqt3l0.spr dfhqtmn2.spr)
+  SetDescription(Decoy_Headquarters_3)
+  SetHitpoints(200 1)
+  SetSeeingRange(8)
+  SetSeeingHeight(1)
+  SetCost(200 6)
+  SetSell(100 3)
+  IsNotBuilderEater()
+  SetRequirements {
+    SetType(10103)
+    SetPrereqs(10003)
+    SetMaker(11)
+    SetTechLevel(70)
+  }
+  MakesCrater(2)
+  SetShadowImage(bfhqtsh2.spr)
+  SetVulnerability(BuildingArmour 100)
+  SetHealthExplosion(80 building_80_explosion)
+  SetHealthExplosion(60 building_60_explosion)
+  SetHealthExplosion(33 building_33_explosion)
+  SetHealthExplosion(0 building_0_explosion)
+  SetRepairActionIndicator(repairgraphic)
+  SetDeathSfx(gxexpoc1.wav)
+  SetForbiddenException()
+}
+
+;; FREEDOM GUARD Water Launch Pad
+
+DefineBuildingType(fglp)
+{
+  SetBuildingImages(nclnc1l0.spr tclnc1l0.spr bclncmn0.spr)
+  SetDescription(Water_Launch_Pad)
+  SetRequirements {
+    SetType(10019)
+    SetPrereqs()
+    SetMaker(11)
+    SetEquivalence(1008)
+    SetTechLevel(40)
+  }
+  SetSpyType(RESOURCE)
+  SetSide(0)
+;  SetEquivalentBuilding(implp)
+  SetBay(3 2)
+  NeedResource(2 100)
+  SetRepairCost(10 8)
+  SetHitpoints(1300 1)
+  SetSeeingRange(8)
+  SetSeeingHeight(1)
+  SetShadowImage(bclncsh0.spr)
+  SetResource(0 0 3000 0)
+  SetResourceSale(0 100 500)
+  SetResourceSaleAnimation(3)
+  SetCost(2500 37)
+  SetSell(1250 18)
+  MakesCrater(1)
+  AssociatedUnit(FGGroundTransporter 0)
+  SetVulnerability(BuildingArmour 100)
+  SetHealthExplosion(80 building_80_explosion)
+  SetHealthExplosion(60 building_60_explosion)
+  SetHealthExplosion(33 building_33_explosion)
+  SetHealthExplosion(0 building_0_explosion)
+  SetRepairActionIndicator(repairgraphic)
+  SetDeathSfx(gxexpoc1.wav)
+}
+
+
+;; FREEDOM GUARD Taelon Power Generator
+
+DefineBuildingType(FR)
+{
+  SetBuildingImages(ncpow1l0.spr tcpow1l0.spr bcpowmn0.spr)
+  SetDescription(Fusion_Reactor)
+  SetRequirements {
+    SetType(25412)
+    SetPrereqs()
+    SetMaker(11)
+    SetEquivalence(1007)
+    SetTechLevel(40)
+  }
+  SetSpyType(RESOURCE)
+  SetResource(1 0 2000 2000)
+  SupplyResource(1 0 2 100)
+  SetSide(0)
+;  SetEquivalentBuilding(imppp)
+  SetBay(1 3)
+  GivesMiniMap()
+  SetRepairCost(15 0)
+  SetHitpoints(1450 1)
+  SetSeeingRange(8)
+  SetShadowImage(bcpowsh0.spr)
+  SetIdleAnimation(3)
+  SetSeeingHeight(1)
+  SetCost(4000 35)
+  SetSell(1000 15)
+  MakesCrater(1)
+  AssociatedUnit(FGGroundTransporter 0)
+  SetVulnerability(BuildingArmour 30)
+  SetHealthExplosion(80 building_80_explosion)
+  SetHealthExplosion(60 building_60_explosion)
+  SetHealthExplosion(33 building_33_explosion)
+  SetHealthExplosion(0 building_0_explosion)
+  SetRepairActionIndicator(repairgraphic)
+  SetDeathSfx(gxexpoc1.wav)
+}
+
+
+;; FREEDOM GUARD Taelon Power Generator
+
+DefineBuildingType(fgpp)
+{
+  SetBuildingImages(ncpow1l0.spr tcpow1l0.spr bcpowmn0.spr)
+  SetDescription(Taelon_Power_Generator)
+  SetRequirements {
+    SetType(10020)
+    SetPrereqs()
+    SetMaker(11)
+    SetEquivalence(1007)
+    SetTechLevel(40)
+  }
+  SetSpyType(RESOURCE)
+  SetResource(1 0 1000 500)
+  SupplyResource(1 0 2 100)
+  SetSide(0)
+;  SetEquivalentBuilding(imppp)
+  SetBay(1 3)
+  SetRepairCost(10 8)
+  SetHitpoints(1450 1)
+  SetSeeingRange(8)
+  SetShadowImage(bcpowsh0.spr)
+  SetIdleAnimation(3)
+  SetSeeingHeight(1)
+  SetCost(2000 30)
+  SetSell(1000 15)
+  MakesCrater(1)
+  AssociatedUnit(FGGroundTransporter 0)
+  SetVulnerability(BuildingArmour 100)
+  SetHealthExplosion(80 building_80_explosion)
+  SetHealthExplosion(60 building_60_explosion)
+  SetHealthExplosion(33 building_33_explosion)
+  SetHealthExplosion(0 building_0_explosion)
+  SetRepairActionIndicator(repairgraphic)
+  SetDeathSfx(gxexpoc1.wav)
+}
+
+
+DefineBuildingType(fgpp_decoy)
+{
+  IsDecoyOf(fgpp)
+  SetBuildingImages(ncpow1l0.spr tcpow1l0.spr dcpowmn0.spr)
+  SetDescription(Decoy_Taelon_Power_Generator)
+  SetHitpoints(200 1)
+  SetSeeingRange(8)
+  SetSeeingHeight(1)
+  SetCost(200 6)
+  SetSell(100 3)
+  IsNotBuilderEater()
+  SetRequirements {
+    SetType(10120)
+    SetPrereqs()
+    SetMaker(11)
+    SetTechLevel(40)
+  }
+  MakesCrater(1)
+  SetShadowImage(bcpowsh0.spr)
+  SetIdleAnimation(3)
+  SetVulnerability(BuildingArmour 100)
+  SetHealthExplosion(80 building_80_explosion)
+  SetHealthExplosion(60 building_60_explosion)
+  SetHealthExplosion(33 building_33_explosion)
+  SetHealthExplosion(0 building_0_explosion)
+  SetRepairActionIndicator(repairgraphic)
+  SetDeathSfx(gxexpoc1.wav)
+  SetForbiddenException()
+}
+;
+; FREEDOM GUARD Training Facility
+
+DefineBuildingType(fu1)
+{
+  SetBuildingImages(nfutf1l0.spr tfutf1l0.spr bfutfmn0.spr)
+  SetDescription(FG_Training_Facility)
+  SetRequirements {
+    SetType(10004)
+    SetPrereqs(10001)
+    SetMaker(11)
+    SetEquivalence(1003)
+    SetTechLevel(40)
+  }
+  SetEfficiencyResource{
+    (10 0)
+    (100 90)
+  }
+  SetSpyType(UNITPLAN)
+  NeedResource(2 100)
+;  SetEquivalentBuilding(iu1)
+  SetSide(0)
+  SetBay(2 2)
+  SetRepairCost(10 8)
+  SetHitpoints(750 1)
+  SetSeeingRange(8)
+  SetSeeingHeight(1)
+  SetShadowImage(bfutfsh0.spr)
+  SetCost(1500 45)
+  SetSell(750 23)
+  CanMake()
+  MakesCrater(3)
+  SetTransportUnit(FGBaseMover 15 30)
+  SetVulnerability(BuildingArmour 100)
+  SetHealthExplosion(80 building_80_explosion)
+  SetHealthExplosion(60 building_60_explosion)
+  SetHealthExplosion(33 building_33_explosion)
+  SetHealthExplosion(0 building_0_explosion)
+  SetRepairActionIndicator(repairgraphic)
+  SetDeathSfx(gxexpoc1.wav)
+  SetForbiddenRange (9)
+}
+
+; FREEDOM GUARD Advanced Training Facility
+
+DefineBuildingType(fu2)
+{
+  SetBuildingImages(nfutf2l0.spr tfutf2l0.spr bfutfmn1.spr)
+  SetDescription(FG_Advanced_Training_Facility)
+  SetRequirements {
+    SetType(10005)
+    SetPrereqs()
+    SetMaker(11)
+    SetEquivalence(1004)
+   SetTechLevel(0)
+  }
+  SetEfficiencyResource{
+    (10 0)
+    (100 90)
+  }
+  SetSpyType(UNITPLAN)
+  NeedResource(2 200)
+  SetEquivalentBuilding(iu2)
+  SetSide(0)
+  SetBay(2 2)
+  SetRepairCost(0 15)
+  SetHitpoints(1500 1)
+  SetSeeingRange(8)
+  SetSeeingHeight(1)
+  SetCost(0 5)
+  SetSell(375 11)
+  CanMake()
+  MakesCrater(2)
+  SetTransportUnit(FGBaseMover 30 60)
+  SetShadowImage(bfutfsh1.spr)
+  SetIdleAnimation(3)
+  SetVulnerability(BuildingArmour 100)
+  SetHealthExplosion(80 building_80_explosion)
+  SetHealthExplosion(60 building_60_explosion)
+  SetHealthExplosion(33 building_33_explosion)
+  SetHealthExplosion(0 building_0_explosion)
+  SetRepairActionIndicator(repairgraphic)
+  SetDeathSfx(gxexpoc1.wav)
+}
+
+
+
+DefineBuildingType(fu1_decoy)
+{
+  IsDecoyOf(fu1)
+  SetBuildingImages(nfutf1l0.spr tfutf1l0.spr dfutfmn0.spr)
+  SetDescription(Decoy_Training_Facility)
+  SetHitpoints(200 1)
+  SetSeeingRange(8)
+  SetSeeingHeight(1)
+  SetCost(200 6)
+  SetSell(100 3)
+  IsNotBuilderEater()
+  SetRequirements {
+    SetType(10121)
+    SetPrereqs(10001)
+    SetMaker(11)
+    SetTechLevel(40)
+  }
+  MakesCrater(1)
+  SetShadowImage(bfutfsh0.spr)
+  SetVulnerability(BuildingArmour 100)
+  SetHealthExplosion(80 building_80_explosion)
+  SetHealthExplosion(60 building_60_explosion)
+  SetHealthExplosion(33 building_33_explosion)
+  SetHealthExplosion(0 building_0_explosion)
+  SetRepairActionIndicator(repairgraphic)
+  SetDeathSfx(gxexpoc1.wav)
+  SetForbiddenException()
+}
+
+
+
+DefineBuildingType(fu2_decoy)
+{
+  IsDecoyOf(fu2)
+  SetBuildingImages(nfutf2l0.spr tfutf2l0.spr dfutfmn1.spr)
+  SetDescription(Decoy_Training_Facility_2)
+  SetHitpoints(200 1)
+  SetSeeingRange(8)
+  SetSeeingHeight(1)
+  SetCost(200 6)
+  SetSell(100 3)
+  IsNotBuilderEater()
+  SetRequirements {
+    SetType(10105)
+    SetPrereqs(10002)
+    SetMaker(11)
+    SetTechLevel(50)
+  }
+  MakesCrater(1)
+  SetShadowImage(bfutfsh1.spr)
+  SetIdleAnimation(3)
+  SetVulnerability(BuildingArmour 100)
+  SetHealthExplosion(80 building_80_explosion)
+  SetHealthExplosion(60 building_60_explosion)
+  SetHealthExplosion(33 building_33_explosion)
+  SetHealthExplosion(0 building_0_explosion)
+  SetRepairActionIndicator(repairgraphic)
+  SetDeathSfx(gxexpoc1.wav)
+  SetForbiddenException()
+}
+
+;; FREEDOM GUARD Assembly Plant
+
+DefineBuildingType(fc1)
+{
+  SetBuildingImages(nfvcy1l0.spr tfvcy1l0.spr bfvcymn0.spr)
+  SetDescription(FG_Assembly_Plant)
+  SetRequirements {
+    SetType(10006)
+    SetPrereqs(10001)
+    SetMaker(11)
+    SetEquivalence(1005)
+    SetTechLevel(40)
+  }
+  SetEfficiencyResource {
+    (10 0)
+    (100 90)
+  }
+  SetSpyType(UNITPLAN)
+  NeedResource(2 100)
+  SetSide(0)
+;  SetEquivalentBuilding(ic1)
+  SetBay(2 2)
+  SetRepairCost(10 8)
+  SetHitpoints(1000 1)
+  SetSeeingRange(8)
+  SetSeeingHeight(1)
+  SetCost(2200 66)
+  SetSell(1100 33)
+  CanMake()
+  MakesCrater(3)
+  SetShadowImage(bfvcysh0.spr)
+  SetTransportUnit(FGBaseMover 15 30)
+  SetShadowImage(bfvcysh0.spr)
+  SetVulnerability(BuildingArmour 100)
+  SetHealthExplosion(80 building_80_explosion)
+  SetHealthExplosion(60 building_60_explosion)
+  SetHealthExplosion(33 building_33_explosion)
+  SetHealthExplosion(0 building_0_explosion)
+  SetRepairActionIndicator(repairgraphic)
+  SetDeathSfx(gxexpoc1.wav)
+  SetForbiddenRange (9)
+}
+
+;; FREEDOM GUARD Advanced Assembly Plant
+
+DefineBuildingType(fc2)
+{
+  SetBuildingImages(nfvcy2l0.spr tfvcy2l0.spr bfvcymn1.spr)
+  SetDescription(FG_Advanced_Assembly_Plant)
+  SetRequirements {
+    SetType(10007)
+    SetPrereqs()
+    SetMaker(11)
+    SetEquivalence(1006)
+    SetTechLevel(0)
+  }
+  SetEfficiencyResource {
+    (10 0)
+    (100 90)
+  }
+  SetSpyType(UNITPLAN)
+  NeedResource(2 200)
+  SetSide(0)
+;  SetEquivalentBuilding(ic2)
+  SetBay(2 2)
+  SetRepairCost(0 15)
+  SetHitpoints(2000 1)
+  SetSeeingRange(8)
+  SetSeeingHeight(1)
+  SetCost(0 5)
+  SetSell(1250 37)
+  CanMake()
+  MakesCrater(4)
+  SetShadowImage(bfvcysh1.spr)
+  SetIdleAnimation(3)
+  SetTransportUnit(FGBaseMover 30 60)
+  SetVulnerability(BuildingArmour 100)
+  SetHealthExplosion(80 building_80_explosion)
+  SetHealthExplosion(60 building_60_explosion)
+  SetHealthExplosion(33 building_33_explosion)
+  SetHealthExplosion(0 building_0_explosion)
+  SetRepairActionIndicator(repairgraphic)
+  SetDeathSfx(gxexpoc1.wav)
+}
+
+DefineBuildingType(fc1_decoy)
+{
+  IsDecoyOf(fc1)
+  SetBuildingImages(nfvcy1l0.spr tfvcy1l0.spr dfvcymn0.spr)
+  SetDescription(Decoy_Assembly_Plant)
+  SetHitpoints(200 1)
+  SetSeeingRange(8)
+  SetSeeingHeight(1)
+  SetCost(200 6)
+  SetSell(100 3)
+  IsNotBuilderEater()
+  SetRequirements {
+    SetType(10021)
+    SetPrereqs()
+    SetMaker(11)
+    SetTechLevel(40)
+  }
+  MakesCrater(2)
+  SetShadowImage(bfvcysh0.spr)
+  SetVulnerability(BuildingArmour 100)
+  SetHealthExplosion(80 building_80_explosion)
+  SetHealthExplosion(60 building_60_explosion)
+  SetHealthExplosion(33 building_33_explosion)
+  SetHealthExplosion(0 building_0_explosion)
+  SetRepairActionIndicator(repairgraphic)
+  SetDeathSfx(gxexpoc1.wav)
+  SetForbiddenException()
+}
+
+
+DefineBuildingType(fc2_decoy)
+{
+  IsDecoyOf(fc2)
+  SetBuildingImages(nfvcy2l0.spr tfvcy2l0.spr dfvcymn1.spr)
+  SetDescription(Decoy_Advanced_Assembly_Plant)
+  SetHitpoints(200 1)
+  SetSeeingRange(8)
+  SetSeeingHeight(1)
+  SetCost(200 6)
+  SetSell(100 3)
+  IsNotBuilderEater()
+  SetRequirements {
+    SetType(10022)
+    SetPrereqs()
+    SetMaker(11)
+    SetTechLevel(50)
+  }
+  MakesCrater(2)
+  SetShadowImage(bfvcysh1.spr)
+  SetIdleAnimation(3)
+  SetVulnerability(BuildingArmour 100)
+  SetHealthExplosion(80 building_80_explosion)
+  SetHealthExplosion(60 building_60_explosion)
+  SetHealthExplosion(33 building_33_explosion)
+  SetHealthExplosion(0 building_0_explosion)
+  SetRepairActionIndicator(repairgraphic)
+  SetDeathSfx(gxexpoc1.wav)
+  SetForbiddenException()
+}
+
+
+;; FREEDOM GUARD Laser Turret
+
+DefineBuildingType(fg)
+{
+  SetBuildingImages(nfgdt1l0.spr tfgdt1l0.spr bfgdtmn0.spr)
+  SetDescription(FG_Laser_Turret)
+  SetRequirements {
+    SetType(10013)
+    SetPrereqs(10001)
+    SetMaker(11)
+    SetEquivalence(1012)
+    SetTechLevel(40)
+  }
+  SetEfficiencyResource{
+    (10 0)
+    (100 90)
+  }
+  NeedResource(2 50)
+  SetSide(0)
+;  SetEquivalentBuilding(ig)
+  SetBay(1 1)
+  SetRepairCost(10 8)
+  SetHitpoints(400 1)
+  SetSeeingRange(8)
+  SetSeeingHeight(1)
+  SetCost(500 22)
+  SetSell(250 7)
+  SetShadowImage(bfgdtsh0.spr)
+  MakesCrater(0)
+  ActivePart(FGGuardTower 25 13 none 0 0 none 0 0 none 0 0)
+  SetTransportUnit(FGBaseMover 15 30)
+  SetVulnerability(BuildingArmour 100)
+  SetHealthExplosion(80 building_80_explosion)
+  SetHealthExplosion(60 building_60_explosion)
+  ;SetHealthExplosion(33 building_33_explosion)
+  SetHealthExplosion(0 building_0_explosion)
+  SetRepairActionIndicator(repairgraphic)
+  SetDeathSfx(gxexpoc1.wav)
+  SetForbiddenRange (8)
+  SetForbiddenException()
+}
+
+
+;; FREEDOM GUARD Laser Turret
+
+DefineBuildingType(Power_Turret)
+{
+  SetBuildingImages(nfgdt1l0.spr tfgdt1l0.spr bfgdtmn0.spr)
+  SetDescription(Power_Turret)
+  SetRequirements {
+    SetType(15195)
+    SetPrereqs(10015)
+    SetMaker(11)
+    SetEquivalence(1012)
+    SetTechLevel(40)
+  }
+  SetEfficiencyResource{
+    (10 0)
+    (100 90)
+  }
+  NeedResource(2 50)
+  SetSide(0)
+;  SetEquivalentBuilding(ig)
+  SetBay(1 1)
+  SetRepairCost(15 0)
+  SetHitpoints(550 1)
+  SetSeeingRange(8)
+  SetSeeingHeight(1)
+  SetCost(1800 33)
+  SetSell(250 7)
+  IsNotBuilderEater()
+
+  SetShadowImage(bfgdtsh0.spr)
+  MakesCrater(0)
+  ActivePart(PowerTurret 25 13 none 0 0 none 0 0 none 0 0)
+  SetTransportUnit(FGBaseMover 15 30)
+  SetVulnerability(BuildingArmour 60)
+  SetHealthExplosion(80 building_80_explosion)
+  SetHealthExplosion(60 building_60_explosion)
+  ;SetHealthExplosion(33 building_33_explosion)
+  SetHealthExplosion(0 building_0_explosion)
+  SetRepairActionIndicator(repairgraphic)
+  SetDeathSfx(gxexpoc1.wav)
+  SetForbiddenRange (8)
+  SetForbiddenException()
+}
+
+
+
+;; FREEDOM GUARD Heavy Rail Platform
+
+DefineBuildingType(fa)
+{
+  SetBuildingImages(nfagt1l0.spr tfagt1l0.spr bfagtmn0.spr)
+  SetDescription(FG_Heavy_Laser_Platform)
+  SetRequirements {
+    SetType(10014)
+    SetPrereqs(10002)
+    SetMaker(11)
+    SetEquivalence(1013)
+    SetTechLevel(60)
+  }
+  SetEfficiencyResource{
+    (10 0)
+    (100 90)
+  }
+  NeedResource(2 100)
+  SetSide(0)
+;  SetEquivalentBuilding(ia)
+  SetBay(1 1)
+  SetRepairCost(15 0)
+  SetHitpoints(550 1)
+  SetSeeingRange(12)
+  SetSeeingHeight(1)
+  SetCost(1700 51)
+  SetSell(850 25)
+  IsNotBuilderEater()
+  SetShadowImage(bfagtsh0.spr)
+  MakesCrater(1)
+  ActivePart(FGAdvancedGuardTower 23 21 FGAdvancedGuardTower 49 21 none 0 0 none 0 0)
+  SetTransportUnit(FGBaseMover 15 30)
+  SetVulnerability(BuildingArmour 100)
+  SetHealthExplosion(80 building_80_explosion)
+  SetHealthExplosion(60 building_60_explosion)
+  SetHealthExplosion(33 building_33_explosion)
+  SetHealthExplosion(0 building_0_explosion)
+  SetRepairActionIndicator(repairgraphic)
+  SetDeathSfx(gxexpoc1.wav)
+  SetForbiddenRange (12)
+  SetForbiddenException()
+
+}
+
+
+;; FREEDOM GUARD Missile Turret
+
+DefineBuildingType(Missile_Turret)
+{
+  SetBuildingImages(nfagt1l0.spr tfagt1l0.spr bfagtmn0.spr)
+  SetDescription(Missile_Turret)
+  SetRequirements {
+    SetType(24242)
+    SetPrereqs(10002)
+    SetMaker(11)
+    SetEquivalence(1013)
+    SetTechLevel(60)
+  }
+  SetEfficiencyResource{
+    (10 0)
+    (100 90)
+  }
+  NeedResource(2 100)
+  SetSide(0)
+;  SetEquivalentBuilding(ia)
+  SetBay(1 1)
+  IsNotBuilderEater()
+  SetRepairCost(15 0)
+  SetHitpoints(550 1)
+  SetSeeingRange(14)
+  SetSeeingHeight(1)
+  SetCost(4700 75)
+  SetSell(3250 30)
+  SetShadowImage(bfagtsh0.spr)
+  MakesCrater(1)
+  ActivePart(MissileTurret 23 21 MissileTurret 49 21 MissileTurret 35 30 MissileTurret 35 10)
+  SetTransportUnit(FGBaseMover 15 30)
+  SetVulnerability(BuildingArmour 100)
+  SetHealthExplosion(80 building_80_explosion)
+  SetHealthExplosion(60 building_60_explosion)
+  SetHealthExplosion(33 building_33_explosion)
+  SetHealthExplosion(0 building_0_explosion)
+  SetRepairActionIndicator(repairgraphic)
+  SetDeathSfx(gxexpoc1.wav)
+  SetForbiddenRange (14)
+  SetForbiddenException()
+
+}
+
+
+
+;; FREEDOM GUARD Air Defense Site
+
+DefineBuildingType(fs)
+{
+  SetBuildingImages(nfaar1l0.spr tfaar1l0.spr bfaarmn0.spr)
+  SetDescription(Air_Defense_Site)
+  SetRequirements {
+    SetType(10012)
+    SetPrereqs(10002)
+    SetMaker(11)
+    SetEquivalence(1014)
+    SetTechLevel(50)
+  }
+  SetEfficiencyResource{
+    (10 0)
+    (100 90)
+  }
+  NeedResource(2 50)
+  SetSide(0)
+;  SetEquivalentBuilding(is)
+  SetBay(1 1)
+  SetRepairCost(10 8)
+  SetHitpoints(600 1)
+  SetSeeingRange(12)
+  SetSeeingHeight(1)
+  SetCost(1000 30)
+  SetSell(500 15)
+  SetShadowImage(bfaarsh0.spr)
+  MakesCrater(1)
+  ActivePart(FGAntiAirSite 22 6 none 0 0 none 0 0 none 0 0)
+  SetTransportUnit(FGBaseMover 15 30)
+  SetVulnerability(BuildingArmour 100)
+  SetHealthExplosion(80 building_80_explosion)
+  SetHealthExplosion(60 building_60_explosion)
+  ;SetHealthExplosion(33 building_33_explosion)
+  SetHealthExplosion(0 building_0_explosion)
+  SetRepairActionIndicator(repairgraphic)
+  SetDeathSfx(gxexpoc1.wav)
+  SetForbiddenRange (12)
+  SetForbiddenException()
+}
+
+
+;; FREEDOM GUARD Air Defense Site
+
+DefineBuildingType(ns)
+{
+  SetBuildingImages(nfaar1l0.spr tfaar1l0.spr bfaarmn0.spr)
+  SetDescription(Nuclear_Silo)
+  SetRequirements {
+    SetType(15165)
+    SetPrereqs(10002)
+    SetMaker(11)
+    SetEquivalence(1014)
+    SetTechLevel(50)
+  }
+  SetEfficiencyResource{
+    (10 0)
+    (100 90)
+  }
+  NeedResource(2 50)
+  SetSide(0)
+;  SetEquivalentBuilding(is)
+  SetBay(1 1)
+  SetRepairCost(10 8)
+  SetHitpoints(600 1)
+  SetSeeingRange(12)
+  SetSeeingHeight(1)
+  SetCost(6500 100)
+  SetSell(500 15)
+  SetShadowImage(bfaarsh0.spr)
+  MakesCrater(1)
+  ActivePart(NukeSilo1 22 6 none 0 0 none 0 0 none 0 0)
+  SetTransportUnit(FGBaseMover 15 30)
+  SetVulnerability(BuildingArmour 100)
+  SetHealthExplosion(80 building_80_explosion)
+  SetHealthExplosion(60 building_60_explosion)
+  ;SetHealthExplosion(33 building_33_explosion)
+  SetHealthExplosion(0 building_0_explosion)
+  SetRepairActionIndicator(repairgraphic)
+  SetDeathSfx(gxexpoc1.wav)
+  SetForbiddenRange (12)
+  SetForbiddenException()
+}
+
+
+;; FREEDOM GUARD Camera Tower
+
+DefineBuildingType(fgca)
+{
+  SetBuildingImages(nccam1l0.spr tccam1l0.spr bccammn0.spr)
+  SetDescription(Camera_Tower)
+  SetRequirements {
+    SetType(10010)
+    SetPrereqs(10002)
+    SetMaker(11)
+    SetEquivalence(1017)
+    SetTechLevel(50)
+  }
+  NeedResource(2 50)
+  SetSide(0)
+;  SetEquivalentBuilding(impca)
+  SetRepairCost(0 15)
+  SetHitpoints(150 1)
+  SetSeeingRange(16)
+  SetSeeingHeight(3)
+  SetCost(200 6)
+  SetSell(100 3)
+  SetShadowImage(bccamsh0.spr)
+  MakesCrater(0)
+  IsNotBuilderEater()
+  IsBuiltFromEdge()
+  SetVulnerability(BuildingArmour 100)
+  ActivePart(CameraTower 14 11 none 0 0 none 0 0 none 0 0)
+  SetHealthExplosion(80 building_80_explosion)
+  SetHealthExplosion(60 building_60_explosion)
+  ;SetHealthExplosion(33 building_33_explosion)
+  SetHealthExplosion(0 building_0_explosion)
+  SetRepairActionIndicator(repairgraphic)
+  SetDeathSfx(gxexpoc2.wav)
+  SetForbiddenException()
+}
+
+
+;; FREEDOM GUARD Field Hospital
+
+DefineBuildingType(fgho)
+{
+  SetBuildingImages(nfhsp1l0.spr tfhsp1l0.spr bfhspmn0.spr)
+  SetDescription(Field_Hospital)
+  SetRequirements {
+    SetType(10008)
+    SetPrereqs(10004)
+    SetMaker(11)
+    SetEquivalence(1015)
+    SetTechLevel(40)
+  }
+  SetEfficiencyResource{
+    (10 0)
+    (100 90)
+  }
+  NeedResource(2 100)
+  SetSide(0)
+;  SetEquivalentBuilding(impho)
+  SetBay(3 2)
+  SetRepairCost(10 8)
+  SetHitpoints(600 1)
+  SetSeeingRange(8)
+  SetSeeingHeight(1)
+  SetCost(500 15)
+  SetSell(250 7)
+  CanHeal()
+  MakesCrater(2)
+  SetShadowImage(bfhspsh0.spr)
+  SetTransportUnit(FGBaseMover 15 30)
+  SetVulnerability(BuildingArmour 100)
+  SetHealthExplosion(80 building_80_explosion)
+  SetHealthExplosion(60 building_60_explosion)
+  SetHealthExplosion(33 building_33_explosion)
+  SetHealthExplosion(0 building_0_explosion)
+  SetRepairActionIndicator(repairgraphic)
+  SetDeathSfx(gxexpoc1.wav)
+}
+
+
+
+
+DefineBuildingType(fgho_decoy)
+{
+  IsDecoyOf(fgho)
+  SetBuildingImages(nfhsp1l0.spr tfhsp1l0.spr dfhspmn0.spr)
+  SetDescription(Decoy_Field_Hospital)
+  SetHitpoints(200 1)
+  SetSeeingRange(8)
+  SetSeeingHeight(1)
+  SetCost(200 6)
+  SetSell(100 3)
+  IsNotBuilderEater()
+  SetRequirements {
+    SetType(10108)
+    SetPrereqs(10004)
+    SetMaker(11)
+    SetTechLevel(40)
+  }
+  MakesCrater(1)
+  SetShadowImage(bfhspsh0.spr)
+  SetVulnerability(BuildingArmour 100)
+  SetHealthExplosion(80 building_80_explosion)
+  SetHealthExplosion(60 building_60_explosion)
+  SetHealthExplosion(33 building_33_explosion)
+  SetHealthExplosion(0 building_0_explosion)
+  SetRepairActionIndicator(repairgraphic)
+  SetDeathSfx(gxexpoc1.wav)
+  SetForbiddenException()
+}
+
+
+;; FREEDOM GUARD Repair Station
+
+DefineBuildingType(fgre)
+{
+  SetBuildingImages(nfrep1l0.spr tfrep1l0.spr bfrepmn0.spr)
+  SetDescription(Repair_Station)
+  SetRequirements {
+    SetType(10009)
+    SetPrereqs(10006)
+    SetMaker(11)
+    SetEquivalence(1016)
+    SetTechLevel(40)
+  }
+  SetEfficiencyResource{
+    (10 0)
+    (100 90)
+  }
+  NeedResource(2 100)
+  SetSide(0)
+;  SetEquivalentBuilding(impre)
+  SetBay(2 2)
+  SetRepairCost(10 8)
+  SetHitpoints(600 1)
+  SetSeeingRange(8)
+  SetSeeingHeight(1)
+  SetCost(800 24)
+  SetSell(400 12)
+  CanRepair()
+  MakesCrater(3)
+  SetShadowImage(bfrepsh0.spr)
+  SetRepairAnimation(3)
+  SetIdleAnimation(4)
+  SetTransportUnit(FGBaseMover 15 30)
+  SetVulnerability(BuildingArmour 100)
+  SetHealthExplosion(80 building_80_explosion)
+  SetHealthExplosion(60 building_60_explosion)
+  SetHealthExplosion(33 building_33_explosion)
+  SetHealthExplosion(0 building_0_explosion)
+  SetRepairActionIndicator(repairgraphic)
+  SetDeathSfx(gxexpoc1.wav)
+}
+
+
+DefineBuildingType(fgre_decoy)
+{
+  IsDecoyOf(fgre)
+  SetBuildingImages(nfrep1l0.spr tfrep1l0.spr dfrepmn0.spr)
+  SetDescription(Decoy_Repair_Station)
+  SetHitpoints(200 1)
+  SetSeeingRange(8)
+  SetSeeingHeight(1)
+  SetCost(200 6)
+  SetSell(100 3)
+  IsNotBuilderEater()
+  SetRequirements {
+    SetType(10109)
+    SetPrereqs(10006)
+    SetMaker(11)
+    SetTechLevel(40)
+  }
+  MakesCrater(1)
+  SetIdleAnimation(4)
+  SetShadowImage(bfrepsh0.spr)
+  SetVulnerability(BuildingArmour 100)
+  SetHealthExplosion(80 building_80_explosion)
+  SetHealthExplosion(60 building_60_explosion)
+  SetHealthExplosion(33 building_33_explosion)
+  SetHealthExplosion(0 building_0_explosion)
+  SetRepairActionIndicator(repairgraphic)
+  SetDeathSfx(gxexpoc1.wav)
+  SetForbiddenException()
+}
+
+
+;; FREEDOM GUARD Phasing Facility
+
+DefineBuildingType(ft1)
+{
+  SetBuildingImages(nfphf1l0.spr tfphf1l0.spr bfphfmn0.spr)
+  SetDescription(FG_Phasing_Facility)
+  SetRequirements {
+    SetType(10015)
+    SetPrereqs(10001)
+    SetMaker(11)
+    SetTechLevel(40)
+  }
+  NeedResource(2 100)
+  SetSide(0)
+  SetHitpoints(1000 1)
+  SetSeeingRange(8)
+  SetSeeingHeight(1)
+  SetRepairCost(10 8)
+  SetCost(1200 36)
+  SetSell(600 18)
+  MakesCrater(3)
+  SetShadowImage(bfphfsh0.spr)
+  SetIdleAnimation(4)
+  SetTransportUnit(FGBaseMover 15 30)
+  SetVulnerability(BuildingArmour 100)
+  SetHealthExplosion(80 building_80_explosion)
+  SetHealthExplosion(60 building_60_explosion)
+  SetHealthExplosion(33 building_33_explosion)
+  SetHealthExplosion(0 building_0_explosion)
+  SetRepairActionIndicator(repairgraphic)
+  SetDeathSfx(gxexpoc1.wav)
+}
+
+;; FREEDOM GUARD Phasing Facilty 2
+
+DefineBuildingType(ft2)
+{
+  SetBuildingImages(nfphf2l0.spr tfphf2l0.spr bfphfmn1.spr)
+  SetDescription(FG_Advanced_Phasing_Facility)
+  SetRequirements {
+    SetType(10016)
+    SetPrereqs(10002)
+    SetMaker()
+    SetTechLevel(50)
+  }
+  NeedResource(2 200)
+  IsUpgradeOf(ft1)
+  SetRooms(5 10)
+  SetBay(2 2)
+  SetSide(0)
+;  SetEquivalentBuilding(it)
+  SetRepairCost(10 8)
+  SetHitpoints(2000 1)
+  SetSeeingRange(8)
+  SetSeeingHeight(1)
+  SetCost(1200 36)
+  SetSell(600 18)
+  AssociatedUnit(FGundergtunnel 1)
+  SetShadowImage(bfphfsh1.spr)
+  MakesCrater(2)
+  SetIdleAnimation(3)
+  SetBoardAnimation(3)
+  SetTransportUnit(FGBaseMover 30 60)
+  SetVulnerability(BuildingArmour 100)
+  SetHealthExplosion(80 building_80_explosion)
+  SetHealthExplosion(60 building_60_explosion)
+  SetHealthExplosion(33 building_33_explosion)
+  SetHealthExplosion(0 building_0_explosion)
+  SetRepairActionIndicator(repairgraphic)
+  SetDeathSfx(gxexpoc1.wav)
+}
+
+
+DefineBuildingType(ft1_decoy)
+{
+  IsDecoyOf(ft1)
+  SetBuildingImages(nfphf1l0.spr tfphf1l0.spr dfphfmn0.spr)
+  SetDescription(Decoy_Phasing_Facility)
+  SetHitpoints(200 1)
+  SetSeeingRange(8)
+  SetSeeingHeight(1)
+  SetCost(200 6)
+  SetSell(100 3)
+  IsNotBuilderEater()
+  SetRequirements {
+    SetType(10023)
+    SetPrereqs(10001)
+    SetMaker(11)
+    SetTechLevel(40)
+  }
+  MakesCrater(1)
+  SetIdleAnimation(4)
+  SetVulnerability(BuildingArmour 100)
+  SetShadowImage(bfphfsh0.spr)
+  SetHealthExplosion(80 building_80_explosion)
+  SetHealthExplosion(60 building_60_explosion)
+  SetHealthExplosion(33 building_33_explosion)
+  SetHealthExplosion(0 building_0_explosion)
+  SetRepairActionIndicator(repairgraphic)
+  SetDeathSfx(gxexpoc1.wav)
+  SetForbiddenException()
+}
+
+DefineBuildingType(ft2_decoy)
+{
+  IsDecoyOf(ft2)
+  SetBuildingImages(nfphf2l0.spr tfphf2l0.spr dfphfmn1.spr)
+  SetDescription(Decoy_Advanced_Phasing_Facility)
+  SetHitpoints(200 1)
+  SetSeeingRange(8)
+  SetSeeingHeight(1)
+  SetCost(200 6)
+  SetSell(100 3)
+  IsNotBuilderEater()
+  SetRequirements {
+    SetType(10024)
+    SetPrereqs(10002)
+    SetMaker(11)
+    SetTechLevel(50)
+  }
+  SetShadowImage(bfphfsh1.spr)
+  SetIdleAnimation(3)
+  MakesCrater(1)
+  SetVulnerability(BuildingArmour 100)
+  SetHealthExplosion(80 building_80_explosion)
+  SetHealthExplosion(60 building_60_explosion)
+  SetHealthExplosion(33 building_33_explosion)
+  SetHealthExplosion(0 building_0_explosion)
+  SetRepairActionIndicator(repairgraphic)
+  SetDeathSfx(gxexpoc1.wav)
+  SetForbiddenException()
+}
+
+;; FREEDOM GUARD Rearming Deck;
+
+DefineBuildingType(fgar)
+{
+  SetBuildingImages(nfrrm1l0.spr tfrrm1l0.spr bfrrmmn0.spr)
+  SetDescription(Rearming_Deck)
+  SetRequirements {
+    SetType(10011)
+    SetPrereqs(10003)
+    SetMaker(11)
+    SetEquivalence(1011)
+    SetTechLevel(70)
+  }
+  SetEfficiencyResource{
+    (10 0)
+    (100 90)
+  }
+  NeedResource(2 120)
+  SetSide(0)
+;  SetEquivalentBuilding(impar)
+  SetBay(1 1)
+  SetRepairCost(10 8)
+  SetHitpoints(800 1)
+  SetSeeingRange(8)
+  SetSeeingHeight(1)
+  SetCost(1000 30)
+  SetSell(500 15)
+  CanRearmFlyer()
+  MakesCrater(1)
+  SetShadowImage(bfrrmsh0.spr)
+  SetRearmAnimation(3)
+  SetIdleAnimation(4)
+  SetTransportUnit(FGBaseMover 15 30)
+  SetVulnerability(BuildingArmour 100)
+  SetHealthExplosion(80 building_80_explosion)
+  SetHealthExplosion(60 building_60_explosion)
+  SetHealthExplosion(33 building_33_explosion)
+  SetHealthExplosion(0 building_0_explosion)
+  SetRepairActionIndicator(repairgraphic)
+  SetDeathSfx(gxexpoc1.wav)
+  SetForbiddenRange (9)
+}
+
+
+DefineBuildingType(fgar_decoy)
+{
+  IsDecoyOf(fgar)
+  SetBuildingImages(nfrrm1l0.spr tfrrm1l0.spr dfrrmmn0.spr)
+  SetDescription(Decoy_Rearming_Deck)
+  SetHitpoints(200 1)
+  SetSeeingRange(8)
+  SetSeeingHeight(1)
+  SetCost(200 6)
+  SetSell(100 3)
+  IsNotBuilderEater()
+  SetRequirements {
+    SetType(10111)
+    SetPrereqs(10003)
+    SetMaker(11)
+    SetTechLevel(70)
+  }
+  MakesCrater(1)
+  SetShadowImage(bfrrmsh0.spr)
+  SetIdleAnimation(4)
+  SetVulnerability(BuildingArmour 100)
+  SetHealthExplosion(80 building_80_explosion)
+  SetHealthExplosion(60 building_60_explosion)
+  SetHealthExplosion(33 building_33_explosion)
+  SetHealthExplosion(0 building_0_explosion)
+  SetRepairActionIndicator(repairgraphic)
+  SetDeathSfx(gxexpoc1.wav)
+  SetForbiddenException()
+}
+
+
+;;; Small Horizontal Bridge
+
+DefineBuildingType(SmallHorizontalBridge1)
+{
+  SetBuildingImages(ncsbh1l0.spr tcsbh1l0.spr bcsbhmn0.spr)
+  SetDescription(Small_Horizontal_Bridge)
+  SetRequirements {
+    SetType(10040)
+    SetPrereqs()
+    SetMaker(11)
+    SetTechLevel(40)
+  }
+  SetSide(0)
+  SetBay(0 0)
+;  SetRepairCost(10 8)
+  SetHitpoints(400 1)
+  SetShadowImage(bcsbhsh0.spr)
+  SetSeeingRange(0)
+  SetSeeingHeight(1)
+  SetCost(100 3)
+  SetSell(50 2)
+  MakesCrater(8)
+  IsBridge()
+  IsNotBuilderEater()
+  IsBuiltFromEdge()
+  SetVulnerability(BuildingArmour 100)
+  SetHealthExplosion(0 bridge_explosion)
+  SetForbiddenException()
+}
+
+; Small Vertical Bridge
+
+DefineBuildingType(SmallVerticalBridge1)
+{
+  SetBuildingImages(ncsbv1l0.spr tcsbv1l0.spr bcsbvmn0.spr)
+  SetDescription(Small_Vertical_Bridge)
+  SetRequirements {
+    SetType(10041)
+    SetPrereqs()
+    SetMaker(11)
+    SetTechLevel(40)
+  }
+  SetSide(0)
+  SetBay(0 0)
+;  SetRepairCost(10 8)
+  SetHitpoints(400 1)
+  SetShadowImage(bcsbvsh0.spr)
+  SetSeeingRange(0)
+  SetSeeingHeight(1)
+  SetCost(100 3)
+  SetSell(50 2)
+  MakesCrater(9)
+  IsBridge()
+  IsNotBuilderEater()
+  IsBuiltFromEdge()
+  SetVulnerability(BuildingArmour 100)
+  SetHealthExplosion(0 bridge_explosion)
+  SetForbiddenException()
+}
+; Small Centre Bridge
+
+DefineBuildingType(SmallCentreBridge1)
+{
+  SetBuildingImages(ncsbc1l0.spr tcsbc1l0.spr bcsbcmn0.spr)
+  SetDescription(Small_Centre_Bridge)
+  SetRequirements {
+    SetType(10042)
+    SetPrereqs()
+    SetMaker(11)
+    SetTechLevel(40)
+  }
+  SetSide(0)
+  SetBay(0 0)
+;  SetRepairCost(10 8)
+  SetHitpoints(400 1)
+  SetSeeingRange(0)
+  SetSeeingHeight(1)
+  SetShadowImage(bcsbcsh0.spr)
+  SetCost(150 5)
+  SetSell(75 3)
+  MakesCrater(7)
+  IsBridge()
+  IsNotBuilderEater()
+  IsBuiltFromEdge()
+  SetVulnerability(BuildingArmour 100)
+  SetHealthExplosion(0 bridge_explosion)
+  SetForbiddenException()
+}
+
+
+;-------------------------
+;  IMPERIUM BUILDINGS   |
+;-------------------------
+
+;; IMPERIUM Headquarters 1
+
+DefineBuildingType(ih1)
+{
+  SetBuildingImages(nihqt1l0.spr tihqt1l0.spr bihqtmn0.spr)
+  SetDescription(Imp_Headquarters_1)
+  SetRequirements {
+    SetType(11001)
+    SetPrereqs()
+    SetMaker(1005)
+    SetEquivalence(1000)
+    SetTechLevel(40)
+  }
+  SetEfficiencyResource{
+    (50 0)
+    (100 90)
+  }
+  SetSpyType(HQ)
+  NeedResource(2 100)
+  SetSide(1)
+;  SetEquivalentBuilding(fh1)
+  SetBay(2 4)
+  SetRepairCost(10 8)
+  SetHitpoints(1440 1)
+  SetSeeingRange(8)
+  SetSeeingHeight(1)
+  SetCost(750 22)
+  SetSell(375 11)
+  SetShadowImage(bihqtsh0.spr)
+  CanMake()
+  MakesCrater(4)
+  GivesMiniMap()
+  SetVulnerability(BuildingArmour 100)
+  SetHealthExplosion(80 headquarter_80_explosion)
+  SetHealthExplosion(60 headquarter_60_explosion)
+  SetHealthExplosion(33 headquarter_33_explosion)
+  SetHealthExplosion(0 headquarter_0_explosion)
+  SetRepairActionIndicator(repairgraphic)
+  SetDeathSfx(gxexpoc1.wav)
+}
+
+;; IMPERIUM Headquarters 2
+
+DefineBuildingType(ih2)
+{
+  SetBuildingImages(nihqt2l0.spr tihqt2l0.spr bihqtmn1.spr)
+  SetDescription(Imp_Headquarters_2)
+  SetRequirements {
+    SetType(11002)
+    SetPrereqs(11004 11006)
+    SetMaker()
+    SetEquivalence(1001)
+    SetTechLevel(50)
+  }
+  SetEfficiencyResource{
+    (50 0)
+    (100 90)
+  }
+  SetSpyType(HQ)
+  IsUpgradeOf(ih1)
+  NeedResource(2 200)
+  SetSide(1)
+;  SetEquivalentBuilding(fh2)
+  SetBay(2 4)
+  SetRepairCost(10 8)
+  SetHitpoints(2880 1)
+  SetSeeingRange(8)
+  SetSeeingHeight(1)
+  SetCost(1000 30)
+  SetShadowImage(bihqtsh1.spr)
+  SetSell(500 15)
+  CanMake()
+  MakesCrater(4)
+  GivesMiniMap()
+  SetVulnerability(BuildingArmour 100)
+  SetHealthExplosion(80 headquarter_80_explosion)
+  SetHealthExplosion(60 headquarter_60_explosion)
+  SetHealthExplosion(33 headquarter_33_explosion)
+  SetHealthExplosion(0 headquarter_0_explosion)
+  SetRepairActionIndicator(repairgraphic)
+  SetDeathSfx(gxexpoc1.wav)
+}
+
+;; IMPERIUM Headquarters 3
+
+DefineBuildingType(ih3)
+{
+  SetBuildingImages(nihqt3l0.spr tihqt3l0.spr bihqtmn2.spr)
+  SetDescription(Imp_Headquarters_3)
+  SetRequirements {
+    SetType(11003)
+    SetPrereqs(11005 11007)
+    SetMaker()
+    SetEquivalence(1002)
+    SetTechLevel(70)
+  }
+  SetEfficiencyResource{
+    (50 0)
+    (100 90)
+  }
+  SetSpyType(HQ)
+  IsUpgradeOf(ih2)
+  NeedResource(2 300)
+  SetSide(1)
+;  SetEquivalentBuilding(fh3)
+  SetBay(2 4)
+  SetRepairCost(10 8)
+  SetHitpoints(4330 1)
+  SetSeeingRange(16)
+  SetSeeingHeight(1)
+  SetCost(1250 37)
+  SetSell(625 18)
+  SetShadowImage(bihqtsh2.spr)
+  CanMake()
+  MakesCrater(4)
+  GivesMiniMap()
+  SetVulnerability(BuildingArmour 100)
+  SetHealthExplosion(80 headquarter_80_explosion)
+  SetHealthExplosion(60 headquarter_60_explosion)
+  SetHealthExplosion(33 headquarter_33_explosion)
+  SetHealthExplosion(0 headquarter_0_explosion)
+  SetRepairActionIndicator(repairgraphic)
+  SetDeathSfx(gxexpoc1.wav)
+}
+
+;; IMPERIUM Water Launch Pad
+
+DefineBuildingType(implp)
+{
+  SetBuildingImages(nclnc1l0.spr tclnc1l0.spr bclncmn0.spr)
+  SetDescription(Water_Launch_Pad)
+  SetRequirements {
+    SetType(11019)
+    SetPrereqs()
+    SetMaker(1005)
+    SetEquivalence(1008)
+    SetTechLevel(40)
+  }
+  SetSpyType(RESOURCE)
+  SetSide(1)
+  NeedResource(2 100)
+;  SetEquivalentBuilding(fglp)
+  SetBay(3 2)
+  SetRepairCost(10 8)
+  SetResource(0 0 3000 0)
+  SetResourceSale(0 100 500)
+  SetResourceSaleAnimation(3)
+  SetHitpoints(1300 1)
+  SetSeeingRange(8)
+  SetSeeingHeight(1)
+  SetCost(2500 45)
+  SetSell(1250 22)
+  SetShadowImage(bclncsh0.spr)
+  MakesCrater(1)
+  AssociatedUnit(ImpGroundTransporter 0)
+  SetVulnerability(BuildingArmour 100)
+  SetHealthExplosion(80 building_80_explosion)
+  SetHealthExplosion(60 building_60_explosion)
+  SetHealthExplosion(33 building_33_explosion)
+  SetHealthExplosion(0 building_0_explosion)
+  SetRepairActionIndicator(repairgraphic)
+  SetDeathSfx(gxexpoc1.wav)
+}
+
+;; IMPERIUM Power Plant
+
+DefineBuildingType(imppp)
+{
+  SetBuildingImages(ncpow1l0.spr tcpow1l0.spr bcpowmn0.spr)
+  SetDescription(Taelon_Power_Generator)
+  SetRequirements {
+    SetType(11020)
+    SetPrereqs()
+    SetMaker(1005)
+    SetEquivalence(1007)
+    SetTechLevel(40)
+  }
+  SetSpyType(RESOURCE)
+  SetResource(1 0 1000 500)
+  SupplyResource(1 0 2 100)
+  SetSide(1)
+;  SetEquivalentBuilding(fgpp)
+  SetBay(1 3)
+  SetRepairCost(10 8)
+  SetHitpoints(1450 1)
+  SetSeeingRange(8)
+  SetSeeingHeight(1)
+  SetCost(2000 30)
+  SetSell(1000 15)
+  SetShadowImage(bcpowsh0.spr)
+  SetIdleAnimation(3)
+  MakesCrater(1)
+  AssociatedUnit(ImpGroundTransporter 0)
+  SetVulnerability(BuildingArmour 100)
+  SetHealthExplosion(80 building_80_explosion)
+  SetHealthExplosion(60 building_60_explosion)
+  SetHealthExplosion(33 building_33_explosion)
+  SetHealthExplosion(0 building_0_explosion)
+  SetRepairActionIndicator(repairgraphic)
+  SetDeathSfx(gxexpoc1.wav)
+}
+
+
+;; FREEDOM GUARD Taelon Power Generator
+
+DefineBuildingType(FR2)
+{
+  SetBuildingImages(ncpow1l0.spr tcpow1l0.spr bcpowmn0.spr)
+  SetDescription(Fusion_Reactor)
+  SetRequirements {
+    SetType(13538)
+    SetPrereqs()
+     SetMaker(1005)
+    SetEquivalence(1007)
+    SetTechLevel(40)
+  }
+  SetSpyType(RESOURCE)
+  SetResource(1 0 2000 2000)
+  SupplyResource(1 0 2 100)
+  SetSide(1)
+;  SetEquivalentBuilding(imppp)
+  SetBay(1 3)
+  GivesMiniMap()
+  SetRepairCost(15 0)
+  SetHitpoints(1450 1)
+  SetSeeingRange(8)
+  SetShadowImage(bcpowsh0.spr)
+  SetIdleAnimation(3)
+  SetSeeingHeight(1)
+  SetCost(4000 35)
+  SetSell(1000 15)
+  MakesCrater(1)
+  AssociatedUnit(FGGroundTransporter 0)
+  SetVulnerability(BuildingArmour 30)
+  SetHealthExplosion(80 building_80_explosion)
+  SetHealthExplosion(60 building_60_explosion)
+  SetHealthExplosion(33 building_33_explosion)
+  SetHealthExplosion(0 building_0_explosion)
+  SetRepairActionIndicator(repairgraphic)
+  SetDeathSfx(gxexpoc1.wav)
+}
+
+
+
+;; IMPERIUM Control Nexus
+
+DefineBuildingType(shnx)
+{
+  SetBuildingImages(ninex1l0.spr tinex1l0.spr binexmn0.spr)
+  SetDescription(Nexux)
+  SetRequirements {
+    SetType(30088)
+    SetPrereqs(30001)
+    SetMaker(1005)
+;    SetEquivalence(1003)
+    SetTechLevel(40)
+  }
+  SetEfficiencyResource{
+    (10 0)
+    (100 90)
+  }
+  SetSpyType(UNITPLAN)
+  NeedResource(2 100)
+  SetSide(1)
+  SetRepairCost(10 8)
+  SetHitpoints(1400 1)
+  SetSeeingRange(8)
+  SetSeeingHeight(1)
+  SetCost(1000 30)
+  SetSell(500 15)
+  SetShadowImage(binexsh0.spr)
+  SetIdleAnimation(3)
+  MakesCrater(3)
+  SetVulnerability(BuildingArmour 100)
+  SetHealthExplosion(80 building_80_explosion)
+  SetHealthExplosion(60 building_60_explosion)
+  SetHealthExplosion(33 building_33_explosion)
+  SetHealthExplosion(0 building_0_explosion)
+  SetRepairActionIndicator(repairgraphic)
+  SetDeathSfx(gxexpoc1.wav)
+}
+
+
+;; IMPERIUM Unit Training 2
+
+DefineBuildingType(iu2)
+{
+  SetBuildingImages(niutf2l0.spr tiutf2l0.spr biutfmn1.spr)
+  SetDescription(Imp_Advanced_Training_Facility)
+  SetRequirements {
+    SetType(11004)
+    SetPrereqs()
+    SetMaker(1005)
+    SetEquivalence(1004)
+    SetTechLevel(0)
+  }
+  SetEfficiencyResource{
+    (10 0)
+    (100 90)
+  }
+  SetSpyType(UNITPLAN)
+  NeedResource(2 200)
+  SetSide(1)
+;  SetEquivalentBuilding(fu2)
+  SetBay(2 2)
+  SetShadowImage(biutfsh1.spr)
+  SetIdleAnimation(3)
+  SetRepairCost(0 15)
+  SetHitpoints(1800 1)
+  SetSeeingRange(8)
+  SetSeeingHeight(1)
+  SetCost(0 5)
+  SetSell(375 11)
+  CanMake()
+  MakesCrater(2)
+  SetTransportUnit(FGBaseMover 15 30)
+  SetVulnerability(BuildingArmour 100)
+  SetHealthExplosion(80 building_80_explosion)
+  SetHealthExplosion(60 building_60_explosion)
+  SetHealthExplosion(33 building_33_explosion)
+  SetHealthExplosion(0 building_0_explosion)
+  SetRepairActionIndicator(repairgraphic)
+  SetDeathSfx(gxexpoc1.wav)
+}
+
+
+
+;; IMPERIUM Factory 2
+
+DefineBuildingType(ic2)
+{
+  SetBuildingImages(nivcy2l0.spr tivcy2l0.spr bivcymn1.spr)
+  SetDescription(Imp_Advanced_Assembly_Plant)
+  SetRequirements {
+    SetType(11006)
+    SetPrereqs()
+    SetMaker(1005)
+    SetEquivalence(1006)
+    SetTechLevel(0)
+  }
+  SetEfficiencyResource{
+    (10 0)
+    (100 90)
+  }
+  SetSpyType(UNITPLAN)
+  NeedResource(2 200)
+  SetSide(1)
+;  SetEquivalentBuilding(fc2)
+  SetBay(1 3)
+  SetRepairCost(0 15)
+  SetHitpoints(2400 1)
+  SetSeeingRange(8)
+  SetShadowImage(bivcysh1.spr)
+  SetSeeingHeight(1)
+  SetCost(0 5)
+  SetSell(1250 37)
+  CanMake()
+  MakesCrater(4)
+  SetTransportUnit(FGBaseMover 15 30)
+  SetVulnerability(BuildingArmour 100)
+  SetHealthExplosion(80 building_80_explosion)
+  SetHealthExplosion(60 building_60_explosion)
+  SetHealthExplosion(33 building_33_explosion)
+  SetHealthExplosion(0 building_0_explosion)
+  SetRepairActionIndicator(repairgraphic)
+  SetDeathSfx(gxexpoc1.wav)
+}
+
+
+;; IMPERIUM Guard Tower
+
+DefineBuildingType(ig)
+{
+  SetBuildingImages(nigdt1l0.spr tigdt1l0.spr bigdtmn0.spr)
+  SetDescription(Imp_Plasma_Turret)
+  SetRequirements {
+    SetType(11014)
+    SetPrereqs(11001)
+    SetMaker(1005)
+    SetEquivalence(1012)
+    SetTechLevel(40)
+  }
+  SetEfficiencyResource{
+    (10 0)
+    (100 90)
+  }
+  NeedResource(2 50)
+  SetSide(1)
+;  SetEquivalentBuilding(fg)
+  SetRepairCost(10 8)
+  SetHitpoints(400 1)
+  SetSeeingRange(8)
+  SetShadowImage(bigdtsh0.spr)
+  MakesCrater(0)
+  SetSeeingHeight(1)
+  SetCost(500 22)
+  SetSell(250 8)
+  ActivePart(ImpGuardTower 24 24 none 0 0 none 0 0 none 0 0)
+  SetVulnerability(BuildingArmour 100)
+  SetHealthExplosion(80 building_80_explosion)
+  SetHealthExplosion(60 building_60_explosion)
+  ;SetHealthExplosion(33 building_33_explosion)
+  SetHealthExplosion(0 building_0_explosion)
+  SetRepairActionIndicator(repairgraphic)
+  SetDeathSfx(gxexpoc1.wav)
+  SetForbiddenRange (8)
+  SetForbiddenException()
+}
+
+
+;; IMPERIUM Guard Tower
+
+DefineBuildingType(RP)
+{
+  SetBuildingImages(nigdt1l0.spr tigdt1l0.spr bigdtmn0.spr)
+  SetDescription(Imp_Rapid_Turret)
+  SetRequirements {
+    SetType(12467)
+    SetPrereqs(11001)
+    SetMaker(1005)
+    SetEquivalence(1012)
+    SetTechLevel(40)
+  }
+  SetEfficiencyResource{
+    (10 0)
+    (100 90)
+  }
+  NeedResource(2 50)
+  SetSide(1)
+;  SetEquivalentBuilding(fg)
+  SetRepairCost(0 15)
+  SetHitpoints(400 1)
+  SetSeeingRange(8)
+  SetShadowImage(bigdtsh0.spr)
+  MakesCrater(0)
+  SetSeeingHeight(1)
+  SetCost(1800 33)
+  SetSell(250 8)
+  IsNotBuilderEater()
+  ActivePart(ImpRapidTower 24 24 none 0 0 none 0 0 none 0 0)
+  SetVulnerability(BuildingArmour 100)
+  SetHealthExplosion(80 building_80_explosion)
+  SetHealthExplosion(60 building_60_explosion)
+  ;SetHealthExplosion(33 building_33_explosion)
+  SetHealthExplosion(0 building_0_explosion)
+  SetRepairActionIndicator(repairgraphic)
+  SetDeathSfx(gxexpoc1.wav)
+  SetForbiddenRange (8)
+  SetForbiddenException()
+}
+
+
+
+;; IMPERIUM Advanced Guard Tower
+
+DefineBuildingType(ia)
+{
+  SetBuildingImages(niagt1l0.spr tiagt1l0.spr biagtmn0.spr)
+  SetDescription(Imp_Neutron_Accelerator)
+  SetRequirements {
+    SetType(11015)
+    SetPrereqs(11002)
+    SetMaker(1005)
+    SetEquivalence(1013)
+    SetTechLevel(60)
+  }
+  SetEfficiencyResource{
+    (10 0)
+    (100 90)
+  }
+  NeedResource(2 100)
+  SetSide(1)
+;  SetEquivalentBuilding(fa)
+  SetRepairCost(15 0)
+  SetHitpoints(550 1)
+  SetSeeingRange(12)
+  SetSeeingHeight(1)
+  SetCost(1700 51)
+  SetSell(850 25)
+  IsNotBuilderEater()
+  SetShadowImage(biagtsh0.spr)
+  MakesCrater(1)
+  ActivePart(ImpAdvancedGuardTower 35 21 none 0 0 none 0 0 none 0 0)
+  SetVulnerability(BuildingArmour 100)
+  SetHealthExplosion(80 building_80_explosion)
+  SetHealthExplosion(60 building_60_explosion)
+  SetHealthExplosion(33 building_33_explosion)
+  SetHealthExplosion(0 building_0_explosion)
+  SetRepairActionIndicator(repairgraphic)
+  SetDeathSfx(gxexpoc1.wav)
+  SetForbiddenRange (12)
+  SetForbiddenException()
+}
+
+
+;; TOGRAN IMPERIUM Advanced Guard Tower
+
+DefineBuildingType(Ps)
+{
+  SetBuildingImages(niagt1l0.spr tiagt1l0.spr biagtmn0.spr)
+  SetDescription(Psionic_Blaster)
+  SetRequirements {
+    SetType(15164)
+    SetPrereqs(11002)
+    SetMaker(1005)
+    SetEquivalence(1013)
+    SetTechLevel(60)
+
+  }
+  SetEfficiencyResource{
+    (10 0)
+    (100 90)
+  }
+  NeedResource(2 100)
+  SetSide(1)
+;  SetEquivalentBuilding(fa)
+  SetRepairCost(15 0)
+  SetHitpoints(550 1)
+  SetSeeingRange(15)
+  SetSeeingHeight(3)
+  SetCost(3700 60)
+  SetSell(1750 30)
+  MakesCrater(3)
+  IsNotBuilderEater()
+  SetShadowImage(biagtsh0.spr)
+  ActivePart(PsionicUnit 35 21 none 0 0 none 0 0 none 0 0)
+  SetVulnerability(BuildingArmour 100)
+  SetRepairActionIndicator(repairgraphic)
+  SetDeathSfx(gxexpoc1.wav)
+  SetForbiddenRange (14)
+  SetForbiddenException()
+}
+
+
+;; IMPERIUM Anti Aircraft Site
+
+DefineBuildingType(is)
+{
+  SetBuildingImages(niaar1l0.spr tiaar1l0.spr biaarmn0.spr)
+  SetDescription(Air_Defense_Site)
+  SetRequirements {
+    SetType(11013)
+    SetPrereqs(11002)
+    SetMaker(1005)
+    SetEquivalence(1014)
+    SetTechLevel(50)
+  }
+  SetEfficiencyResource{
+    (10 0)
+    (100 90)
+  }
+  NeedResource(2 50)
+  SetSide(1)
+;  SetEquivalentBuilding(fs)
+  SetBay(1 1)
+  SetRepairCost(10 8)
+  SetHitpoints(720 1)
+  SetSeeingRange(12)
+  SetSeeingHeight(1)
+  SetCost(1000 30)
+  SetSell(500 15)
+  SetShadowImage(biaarsh0.spr)
+  MakesCrater(1)
+  ActivePart(ImpAntiAirSite 48 20 ImpAntiAirSite 20 36 ImpAntiAirSite 54 44 none 0 0)
+  SetVulnerability(BuildingArmour 100)
+  SetHealthExplosion(80 building_80_explosion)
+  SetHealthExplosion(60 building_60_explosion)
+  ;SetHealthExplosion(33 building_33_explosion)
+  SetHealthExplosion(0 building_0_explosion)
+  SetRepairActionIndicator(repairgraphic)
+  SetDeathSfx(gxexpoc1.wav)
+  SetForbiddenRange (12)
+  SetForbiddenException()
+}
+
+
+;; IMPERIUM Camera
+
+DefineBuildingType(impca)
+{
+  SetBuildingImages(nccam1l0.spr tccam1l0.spr bccammn0.spr)
+  SetDescription(Camera_Tower)
+  SetRequirements {
+    SetType(11011)
+    SetPrereqs(11002)
+    SetMaker(1005)
+    SetEquivalence(1017)
+    SetTechLevel(50)
+  }
+  NeedResource(2 50)
+  SetSide(1)
+;  SetEquivalentBuilding(fgca)
+  SetRepairCost(0 15)
+  SetHitpoints(150 1)
+  SetSeeingRange(16)
+  SetSeeingHeight(3)
+  SetCost(200 6)
+  SetSell(100 3)
+  IsNotBuilderEater()
+  SetShadowImage(bccamsh0.spr)
+  MakesCrater(0)
+  IsBuiltFromEdge()
+  SetVulnerability(BuildingArmour 100)
+  ActivePart(CameraTower 14 11 none 0 0 none 0 0 none 0 0)
+  SetHealthExplosion(80 building_80_explosion)
+  SetHealthExplosion(60 building_60_explosion)
+  ;SetHealthExplosion(33 building_33_explosion)
+  SetHealthExplosion(0 building_0_explosion)
+  SetRepairActionIndicator(repairgraphic)
+  SetDeathSfx(gxexpoc2.wav)
+  SetForbiddenException()
+}
+
+;; IMPERIUM Hospital
+
+DefineBuildingType(impho)
+{
+  SetBuildingImages(nihsp1l0.spr tihsp1l0.spr bihspmn0.spr)
+  SetDescription(Field_Hospital)
+  SetRequirements {
+    SetType(11009)
+    SetPrereqs(11004)
+    SetMaker(1005)
+    SetEquivalence(1015)
+    SetTechLevel(40)
+  }
+  SetEfficiencyResource{
+    (10 0)
+    (100 90)
+  }
+  NeedResource(2 100)
+  SetSide(1)
+;  SetEquivalentBuilding(fgho)
+  SetBay(0 2)
+  SetRepairCost(10 8)
+  SetHitpoints(720 1)
+  SetSeeingRange(8)
+  SetSeeingHeight(1)
+  SetCost(500 15)
+  SetSell(250 7)
+  CanHeal()
+  SetShadowImage(bihspsh0.spr)
+  MakesCrater(2)
+  SetVulnerability(BuildingArmour 100)
+  SetHealthExplosion(80 building_80_explosion)
+  SetHealthExplosion(60 building_60_explosion)
+  SetHealthExplosion(33 building_33_explosion)
+  SetHealthExplosion(0 building_0_explosion)
+  SetRepairActionIndicator(repairgraphic)
+  SetDeathSfx(gxexpoc1.wav)
+}
+
+;; IMPERIUM Repair Bay
+
+DefineBuildingType(impre)
+{
+  SetBuildingImages(nirep1l0.spr tirep1l0.spr birepmn0.spr)
+  SetDescription(Repair_Station)
+  SetRequirements {
+    SetType(11010)
+    SetPrereqs(11006)
+    SetMaker(1005)
+    SetEquivalence(1016)
+    SetTechLevel(40)
+  }
+  NeedResource(2 100)
+  SetSide(1)
+;  SetEquivalentBuilding(fgre)
+  SetBay(1 2)
+  SetRepairCost(10 8)
+  SetHitpoints(720 1)
+  SetSeeingRange(8)
+  SetSeeingHeight(1)
+  SetCost(800 24)
+  SetSell(400 12)
+  CanRepair()
+  SetShadowImage(birepsh0.spr)
+  SetRepairAnimation(3)
+  MakesCrater(3)
+  SetVulnerability(BuildingArmour 100)
+  SetHealthExplosion(80 building_80_explosion)
+  SetHealthExplosion(60 building_60_explosion)
+  SetHealthExplosion(33 building_33_explosion)
+  SetHealthExplosion(0 building_0_explosion)
+  SetRepairActionIndicator(repairgraphic)
+  SetDeathSfx(gxexpoc1.wav)
+}
+
+
+;; IMPERIUM Temporal Gate
+
+DefineBuildingType(it)
+{
+  SetBuildingImages(nitgt1l0.spr titgt1l0.spr bitgtmn0.spr)
+  SetDescription(Imp_Temporal_Gate)
+  SetRequirements {
+    SetType(11008)
+    SetPrereqs(11002)
+    SetMaker(1005)
+    SetTechLevel(50)
+  }
+  SetEfficiencyResource{
+    (0 50)
+    (100 90)
+  }
+  NeedResource(2 100)
+  SetSide(1)
+;  SetEquivalentBuilding(ft2)
+  SetBay(1 1)
+  SetRepairCost(10 8)
+  SetHitpoints(1000 1)
+  SetSeeingRange(8)
+  SetShadowImage(bitgtsh0.spr)
+  SetIdleAnimation(4)
+  SetSeeingHeight(1)
+  SetCost(1800 54)
+  SetSell(900 27)
+  SetRooms(10 10)
+  IsTeleport(60 eoncnex0_explosion)
+  MakesCrater(1)
+  SetTransportUnit(FGBaseMover 15 30)
+  SetVulnerability(BuildingArmour 100)
+  SetHealthExplosion(80 building_80_explosion)
+  SetHealthExplosion(60 building_60_explosion)
+  SetHealthExplosion(33 building_33_explosion)
+  SetHealthExplosion(0 building_0_explosion)
+  SetRepairActionIndicator(repairgraphic)
+  SetDeathSfx(gxexpoc1.wav)
+}
+
+
+;; IMPERIUM Landing Deck
+
+DefineBuildingType(impar)
+{
+  SetBuildingImages(nirrm1l0.spr tirrm1l0.spr birrmmn0.spr)
+  SetDescription(Rearming_Deck)
+  SetRequirements {
+    SetType(11012)
+    SetPrereqs(11003)
+    SetMaker(1005)
+    SetEquivalence(1011)
+    SetTechLevel(70)
+  }
+  SetEfficiencyResource{
+    (10 0)
+    (100 90)
+  }
+  NeedResource(2 100)
+  SetSide(1)
+;  SetEquivalentBuilding(fgar)
+  SetBay(1 0)
+  SetRepairCost(10 8)
+  SetHitpoints(960 1)
+  SetSeeingRange(8)
+  SetSeeingHeight(1)
+  SetCost(1000 30)
+  SetSell(500 15)
+  SetShadowImage(birrmsh0.spr)
+  SetRearmAnimation(3)
+  SetIdleAnimation(3)
+  CanRearmFlyer()
+  MakesCrater(1)
+  SetVulnerability(BuildingArmour 100)
+  SetHealthExplosion(80 building_80_explosion)
+  SetHealthExplosion(60 building_60_explosion)
+  SetHealthExplosion(33 building_33_explosion)
+  SetHealthExplosion(0 building_0_explosion)
+  SetRepairActionIndicator(repairgraphic)
+  SetDeathSfx(gxexpoc1.wav)
+  SetForbiddenRange (9)
+}
+
+
+;; IMPERIUM Temporal Rift Creator
+
+DefineBuildingType(itrc)
+{
+  SetBuildingImages(nitrc1l0.spr titrc1l0.spr bitrcmn0.spr)
+  SetDescription(Imp_Temporal_Rift_Creator)
+  SetRequirements {
+    SetType(11021)
+    SetPrereqs(11003 11008)
+    SetMaker(1005)
+    SetTechLevel(85)
+  }
+  SetEfficiencyResource{
+    (0 50)
+    (100 90)
+  }
+  NeedResource(2 200)
+  SetSide(1)
+  SetRepairCost(10 8)
+  SetHitpoints(1000 1)
+  SetSeeingRange(8)
+  SetSeeingHeight(1)
+  SetCost(8000 240)
+  SetShadowImage(bitrcsh0.spr)
+  SetIdleAnimation(3)
+  SetSell(4000 120)
+  ActivePart(IMPriftCreator 12 12 none 0 0 none 0 0 none 0 0)
+  MakesCrater(4)
+  SetVulnerability(BuildingArmour 100)
+  SetHealthExplosion(80 building_80_explosion)
+  SetHealthExplosion(60 building_60_explosion)
+  SetHealthExplosion(33 building_33_explosion)
+  SetHealthExplosion(0 building_0_explosion)
+  SetRepairActionIndicator(repairgraphic)
+  SetDeathSfx(gxexpoc1.wav)
+}
+
+;;; Small Horizontal Bridge
+
+DefineBuildingType(SmallHorizontalBridge)
+{
+  SetBuildingImages(ncsbh1l0.spr tcsbh1l0.spr bcsbhmn0.spr)
+  SetDescription(Small_Horizontal_Bridge)
+  SetRequirements {
+    SetType(11040)
+    SetPrereqs()
+    SetMaker(1005)
+    SetTechLevel(40)
+  }
+  SetSide(1)
+  SetBay(0 0)
+;  SetRepairCost(10 8)
+  SetHitpoints(400 1)
+  SetSeeingRange(0)
+  SetSeeingHeight(1)
+  SetCost(100 3)
+  SetSell(50 2)
+  MakesCrater(8)
+  IsBridge()
+  IsNotBuilderEater()
+  IsBuiltFromEdge()
+  SetVulnerability(BuildingArmour 100)
+  SetHealthExplosion(0 bridge_explosion)
+  SetForbiddenException()
+}
+
+; Small Vertical Bridge
+
+DefineBuildingType(SmallVerticalBridge)
+{
+  SetBuildingImages(ncsbv1l0.spr tcsbv1l0.spr bcsbvmn0.spr)
+  SetDescription(Small_Vertical_Bridge)
+  SetRequirements {
+    SetType(11041)
+    SetPrereqs()
+    SetMaker(1005)
+    SetTechLevel(40)
+  }
+  SetSide(1)
+  SetBay(0 0)
+;  SetRepairCost(10 8)
+  SetHitpoints(400 1)
+  SetSeeingRange(0)
+  SetSeeingHeight(1)
+  SetCost(100 3)
+  SetSell(50 2)
+  MakesCrater(9)
+  IsBridge()
+  IsNotBuilderEater()
+  IsBuiltFromEdge()
+  SetVulnerability(BuildingArmour 100)
+  SetHealthExplosion(0 bridge_explosion)
+  SetForbiddenException()
+}
+
+; Small Centre Bridge
+
+DefineBuildingType(SmallCentreBridge)
+{
+  SetBuildingImages(ncsbc1l0.spr tcsbc1l0.spr bcsbcmn0.spr)
+  SetDescription(Small_Centre_Bridge)
+  SetRequirements {
+    SetType(11042)
+    SetPrereqs()
+    SetMaker(1005)
+    SetTechLevel(40)
+  }
+  SetSide(1)
+  SetBay(0 0)
+;  SetRepairCost(10 8)
+  SetHitpoints(400 1)
+  SetSeeingRange(0)
+  SetSeeingHeight(1)
+  SetShadowImage(bcsbcsh0.spr)
+  SetCost(150 5)
+  SetSell(75 3)
+  MakesCrater(7)
+  IsBridge()
+  IsNotBuilderEater()
+  IsBuiltFromEdge()
+  SetVulnerability(BuildingArmour 100)
+  SetHealthExplosion(0 bridge_explosion)
+  SetForbiddenException()
+}
+
+; Small Wall
+
+DefineBuildingType(SmallWall1)
+{
+  SetBuildingImages(ncswl1l0.spr tcswl1l0.spr bcswlmn0.spr)
+  SetDescription(Small_Wall_1)
+  SetRequirements {
+    SetType(11044)
+    SetPrereqs()
+    SetMaker()
+  }
+  SetSide(2)
+  SetBay(0 0)
+;  SetRepairCost(10 8)
+  SetHitpoints(100 1)
+  SetSeeingRange(0)
+  SetSeeingHeight(1)
+  SetShadowImage(ncswlsh0.spr)
+  SetCost(100 3)
+  SetSell(50 2)
+  MakesCrater(0)
+  IsNotBuilderEater()
+  SetVulnerability(BuildingArmour 100)
+  SetHealthExplosion(0 building_0_explosion)
+  SetForbiddenException()
+}
+
+
+DefineBuildingType(SmallWall2)
+{
+  SetBuildingImages(ncswm1l0.spr tcswm1l0.spr bcswmmn0.spr)
+  SetDescription(Small_Wall_2)
+  SetRequirements {
+    SetType(11045)
+    SetPrereqs()
+    SetMaker()
+  }
+  SetSide(2)
+  SetBay(0 0)
+;  SetRepairCost(10 8)
+  SetHitpoints(100 1)
+  SetSeeingRange(0)
+  SetSeeingHeight(1)
+  SetShadowImage(ncswmsh0.spr)
+  SetCost(100 3)
+  SetSell(50 2)
+  MakesCrater(0)
+  IsNotBuilderEater()
+  SetVulnerability(BuildingArmour 100)
+  SetHealthExplosion(0 building_0_explosion)
+  SetForbiddenException()
+}
+
+
+
+; Large Wall
+
+DefineBuildingType(LargeWall1)
+{
+  SetBuildingImages(ncbwl1l0.spr tcbwl1l0.spr bcbwmmn0.spr)
+  SetDescription(Large_Wall_1)
+  SetRequirements {
+    SetType(11046)
+    SetPrereqs()
+    SetMaker()
+  }
+  SetSide(2)
+  SetBay(0 0)
+;  SetRepairCost(10 8)
+  SetHitpoints(400 1)
+  SetSeeingRange(0)
+  SetSeeingHeight(1)
+  SetShadowImage(ncbwlsh0.spr)
+  SetCost(100 3)
+  SetSell(50 2)
+  MakesCrater(0)
+  IsNotBuilderEater()
+  SetVulnerability(BuildingArmour 100)
+  SetHealthExplosion(0 building_0_explosion)
+  SetForbiddenException()
+}
+
+; Large Wall
+
+DefineBuildingType(LargeWall2)
+{
+  SetBuildingImages(ncbwm1l0.spr tcbwm1l0.spr bcbwlmn0.spr)
+  SetDescription(Large_Wall_1)
+  SetRequirements {
+    SetType(11047)
+    SetPrereqs()
+    SetMaker()
+  }
+  SetSide(2)
+  SetBay(0 0)
+;  SetRepairCost(10 8)
+  SetHitpoints(400 1)
+  SetSeeingRange(0)
+  SetSeeingHeight(1)
+  SetShadowImage(ncbwmsh0.spr)
+  SetCost(100 3)
+  SetSell(50 2)
+  MakesCrater(0)
+  IsNotBuilderEater()
+  SetVulnerability(BuildingArmour 100)
+  SetHealthExplosion(0 building_0_explosion)
+  SetForbiddenException()
+}
+
+
+
+
+;-----------------------
+;  GENERAL BUILDINGS   |
+;-----------------------
+
+;; Common Water Well
+
+DefineBuildingType(impww)
+{
+  SetBuildingImages(ncwel1l0.spr tcwel1l0.spr bcwelmn0.spr)
+  SetDescription(Water_Extractor)
+  SetRequirements {
+    SetType(14005)
+    SetPrereqs()
+    SetMaker()
+;    SetEquivalence(1010)
+  }
+  SetEfficiencyResource{
+    (100 0)
+    (100 90)
+  }
+  SetSide(2)
+  SetBay(1 1)
+  SetRepairCost(10 0)
+  SetResource(0 20 10000 10000)
+  SetHitpoints(500 1)
+  SetSeeingRange(0)
+  SetSeeingHeight(1)
+  SetCost(20000 60)
+;  SetShadowImage(bcwelsh0.spr)
+  SetSell(1000 30)
+  MakesCrater(10)
+  SetVulnerability(SuperArmour 100)
+  SetHealthExplosion(99 wco1_explosion)
+  SetHealthExplosion(50 wco2_explosion)
+  SetHealthExplosion(0 wco3_explosion)
+  SetRepairActionIndicator(repairgraphic)
+  SetDeathSfx(gxexpoc1.wav)
+  SetForbiddenException()
+}
+
+
+;; Common Water Well
+
+DefineBuildingType(impw1)
+{
+  SetBuildingImages(ncwel1l0.spr tcwel1l0.spr bcwelmn0.spr)
+  SetDescription(River_Extractor)
+  SetRequirements {
+    SetType(15654)
+    SetPrereqs()
+    SetMaker()
+;    SetEquivalence(1010)
+  }
+  SetEfficiencyResource{
+    (100 0)
+    (100 90)
+  }
+  SetSide(2)
+  SetBay(1 1)
+  SetRepairCost(10 0)
+  SetResource(0 10000 10000 10000)
+  SetHitpoints(500 1)
+  SetSeeingRange(0)
+  SetSeeingHeight(1)
+  SetCost(20000 60)
+;  SetShadowImage(bcwelsh0.spr)
+  SetSell(1000 30)
+  MakesCrater(10)
+  SetVulnerability(SuperArmour 100)
+  SetHealthExplosion(99 wco1_explosion)
+  SetHealthExplosion(50 wco2_explosion)
+  SetHealthExplosion(0 wco3_explosion)
+  SetRepairActionIndicator(repairgraphic)
+  SetDeathSfx(gxexpoc1.wav)
+  SetForbiddenException()
+}
+
+
+
+;; Common Taelon Mine
+
+DefineBuildingType(impmn)
+{
+  SetBuildingImages(ncmin1l0.spr tcmin1l0.spr bcminmn0.spr)
+  SetDescription(Taelon_Extractor)
+  SetRequirements {
+    SetType(14006)
+    SetPrereqs()
+    SetMaker()
+    SetEquivalence(1009)
+  }
+  SetEfficiencyResource {
+    (100 0)
+    (100 90)
+  }
+  SetSide(2)
+  SetBay(1 1)
+  SetResource(1 1 500 40)
+  SetRepairCost(10 8)
+  SetHitpoints(600 1)
+  SetSeeingRange(0)
+  SetSeeingHeight(1)
+  SetCost(12000 18)
+  SetSell(600 9)
+;  SetShadowImage(bcminsh0.spr)
+  SetVulnerability(SuperArmour2 100)
+  SetHealthExplosion(80 building_80_explosion)
+  SetHealthExplosion(60 building_60_explosion)
+  SetHealthExplosion(33 building_33_explosion)
+  SetHealthExplosion(0 building_0_explosion)
+  SetRepairActionIndicator(repairgraphic)
+  SetDeathSfx(gxexpoc1.wav)
+  SetForbiddenException()
+}
+
+;------------------------
+;  CIVILIAN BUILDINGS   |
+;------------------------
+
+;; CIVILIAN Entertainment Facility
+
+DefineBuildingType(ce)
+{
+  SetBuildingImages(nocen1l0.spr tocen1l0.spr bocenmn0.spr)
+  SetDescription(Civilian_Entertainment)
+  SetRequirements {
+    SetType(13004)
+    SetPrereqs()
+    SetMaker(1005)
+  }
+  SetSide(2)
+  SetBay(2 2)
+  SetRepairCost(10 8)
+  SetHitpoints(1200 1)
+  SetSeeingRange(8)
+  SetSeeingHeight(1)
+  SetCost(4000 40)
+  SetSell(2000 20)
+  CanMake()
+  SetShadowImage(bocensh0.spr)
+  MakesCrater(2)
+  SetVulnerability(BuildingArmour 100)
+  SetHealthExplosion(80 building_80_explosion)
+  SetHealthExplosion(60 building_60_explosion)
+  SetHealthExplosion(33 building_33_explosion)
+  SetHealthExplosion(0 building_0_explosion)
+  SetRepairActionIndicator(repairgraphic)
+  SetDeathSfx(gxexpoc1.wav)
+  SetForbiddenException()
+}
+
+
+
+
+
+

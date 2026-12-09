@@ -1,0 +1,10 @@
+DefineAICondTree()
+{
+  DefineCondState()
+  {
+    SetAIPFile( Shadow.aip )
+    ;; State_Actions
+  }
+
+  ;; State
+}

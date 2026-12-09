@@ -1,0 +1,702 @@
+DefineAICondTree()
+{
+  ; State 1 plays a message at the elders circle and waits for the player to enter the village 
+  DefineCondState();;1
+  {
+   SetAlliance( 1 1 1 1 1 1 1 1 )
+   DefineCondition( 35 0 0 0 FileName  )
+    {
+    CritONCE()
+    {
+     CritTimer( 110 )
+     }
+    }
+   DefineCondition( 36 0 0 0 FileName  )
+    {
+    CritONCE()
+    {
+     CritTimer( 80 )
+     }
+    }
+   DefineCondition( 2 0 0 0 FileName  )
+    {
+    CritONCE()
+    {
+     CritTeamInRegion( 1026 0 )
+     }
+    }
+   DefineCondition( 3 0 0 0 FileName  )
+    {
+    CritONCE()
+    {
+     CritTeamInRegion( 1026 1 )
+     }
+    }
+   DefineCondition( 4 0 0 0 FileName  )
+    {
+    CritONCE()
+    {
+     CritTeamInRegion( 1026 2 )
+     }
+    }
+   DefineCondition( 5 0 0 0 FileName  )
+    {
+    CritONCE()
+    {
+     CritTeamInRegion( 1026 3 )
+     }
+    } 
+   DefineCondition( 6 0 0 0 FileName  )
+    {
+    CritONCE()
+    {    
+     CritTeamInRegion( 1027 0 )
+     }
+    } 
+   DefineCondition( 7 0 0 0 FileName  )
+    {
+    CritONCE()
+    {    
+     CritTeamInRegion( 1027 1 )
+     }
+    } 
+   DefineCondition( 8 0 0 0 FileName  )
+    {
+    CritONCE()
+    {    
+     CritTeamInRegion( 1027 2 )
+     }
+    } 
+   DefineCondition( 9 0 0 0 FileName  )
+    {
+    CritONCE()
+    {    
+     CritTeamInRegion( 1027 3 )
+     }
+    } 
+   DefineCondition( 10 0 0 0 FileName  )
+    {
+    CritONCE()
+    {    
+     CritTeamInRegion( 1028 0 )
+     }
+    } 
+   DefineCondition( 11 0 0 0 FileName  )
+    {
+    CritONCE()
+    {    
+     CritTeamInRegion( 1028 1 )
+     }
+    } 
+   DefineCondition( 12 0 0 0 FileName  )
+    {
+    CritONCE()
+    {    
+     CritTeamInRegion( 1028 2 )
+     }
+    } 
+   DefineCondition( 13 0 0 0 FileName  )
+    {
+    CritONCE()
+    {    
+     CritTeamInRegion( 1028 3 )
+     }
+    } 
+   DefineCondition( 14 0 0 0 FileName  )
+      {
+    CritONCE()
+    {    
+     CritTeamInRegion( 1029 0 )
+   }
+  } 
+   DefineCondition( 15 0 0 0 FileName  )
+      {
+    CritONCE()
+    {    
+     CritTeamInRegion( 1029 1 )
+   }
+  } 
+   DefineCondition( 16 0 0 0 FileName  )
+      {
+      CritONCE()
+      {    
+     CritTeamInRegion( 1029 2 )
+   }
+  } 
+   DefineCondition( 17 0 0 0 FileName  )
+      {
+      CritONCE()
+      {    
+     CritTeamInRegion( 1029 3 )
+   }
+  } 
+   DefineCondition( 18 0 0 0 FileName )
+      {
+      CritONCE()
+      {
+      CritTeamInRegion(25701 0 )
+   }
+  } 
+   DefineCondition( 19 0 0 0 FileName )
+      {
+      CritONCE()
+      {
+      CritTeamInRegion(25701 1 )
+   }
+  } 
+   DefineCondition( 20 0 0 0 FileName )
+      {
+      CritONCE()
+      {
+      CritTeamInRegion(25701 2 )
+   }
+  } 
+   DefineCondition( 21 0 0 0 FileName )
+      {
+      CritONCE()
+      {
+      CritTeamInRegion(25701 3 )
+   }
+  } 
+   DefineCondition( 22 0 0 0 FileName )
+      {
+      CritONCE()
+      {
+      CritTeamInRegion(25702 0 )
+   }
+  } 
+   DefineCondition( 23 0 0 0 FileName )
+      {
+      CritONCE()
+      {
+      CritTeamInRegion(25702 1 )
+   }
+  } 
+   DefineCondition( 24 0 0 0 FileName )
+      {
+      CritONCE()
+      {
+      CritTeamInRegion(25702 2 )
+   }
+  } 
+   DefineCondition( 25 0 0 0 FileName )
+      {
+      CritONCE()
+      {
+      CritTeamInRegion(25702 3 )
+   }
+  } 
+   DefineCondition( 26 0 0 0 FileName )
+      {
+      CritONCE()
+      {
+      CritTeamInRegion(25703 0 )
+   }
+  } 
+   DefineCondition( 27 0 0 0 FileName )
+      {
+      CritONCE()
+      {
+      CritTeamInRegion(25703 1 )
+   }
+  } 
+   DefineCondition( 28 0 0 0 FileName )
+      {
+      CritONCE()
+      {
+      CritTeamInRegion(25703 2 )
+   }
+  } 
+   DefineCondition( 29 0 0 0 FileName )
+      {
+      CritONCE()
+      {
+      CritTeamInRegion(25703 3 )
+   }
+  } 
+   DefineCondition( 30 0 0 0 FileName )
+      {
+      CritONCE()
+      {
+      CritKillTeamUnits( 0 85 )
+   }
+  }
+   DefineCondition( 31 0 0 0 FileName )
+      {
+      CritONCE()
+      {
+      CritKillTeamUnits( 1 85 )
+   }
+  }
+   DefineCondition( 32 0 0 0 FileName )
+      {
+      CritONCE()
+      {
+      CritKillTeamUnits( 2 85 )
+   }
+  }
+   DefineCondition( 33 0 0 0 FileName )
+      {
+      CritONCE()
+      {
+      CritKillTeamUnits( 3 85 )
+   }
+  }
+   DefineCondition( 30 0 0 0 FileName )
+      {
+      CritONCE()
+      {
+      CritKillTeamUnits( 0 85 )
+   }
+  }
+   DefineCondition( 31 0 0 0 FileName )
+      {
+      CritONCE()
+      {
+      CritKillTeamUnits( 1 85 )
+   }
+  }
+   DefineCondition( 32 0 0 0 FileName )
+      {
+      CritONCE()
+      {
+      CritKillTeamUnits( 2 85 )
+   }
+  }
+   DefineCondition( 33 0 0 0 FileName )
+      {
+      CritONCE()
+      {
+      CritKillTeamUnits( 3 85 )
+   }
+  }
+   DefineCondition( 30 0 0 0 FileName )
+      {
+      CritONCE()
+      {
+      CritKillTeamUnits( 0 85 )
+   }
+  }
+   DefineCondition( 31 0 0 0 FileName )
+      {
+      CritONCE()
+      {
+      CritKillTeamUnits( 1 85 )
+   }
+  }
+   DefineCondition( 32 0 0 0 FileName )
+      {
+      CritONCE()
+      {
+      CritKillTeamUnits( 2 85 )
+   }
+  }
+   DefineCondition( 33 0 0 0 FileName )
+      {
+      CritONCE()
+      {
+      CritKillTeamUnits( 3 85 )
+   }
+  }
+   DefineCondition( 34 0 0 0 FileName )
+    {
+     CritAND()
+     {
+    CritKillTeamUnits( 0 85 )
+    CritKillTeamUnits( 1 85 )
+    CritKillTeamUnits( 2 85 )
+    CritKillTeamUnits( 3 85 )
+   }
+  }
+ }    
+
+
+  
+
+
+  ; State 2 turns forces over to the player 
+  DefineCondState();;2
+  {
+    TriggerMessage( MSG_UNITRECEIVED )
+    GiveSpecialForces( 1 0 )
+    GiveSpecialForces( 2 7 )
+    DefineCondition( 1 0 0 0 FileName )
+   {
+   CritTimer( 0 )
+  } 
+}
+
+  ; State 2 turns forces over to the player 
+  DefineCondState();;3
+  {
+    TriggerMessage( MSG_UNITRECEIVED )
+    GiveSpecialForces( 12 1 )
+    GiveSpecialForces( 22 7 )
+    DefineCondition( 1 0 0 0 FileName )
+ {
+CritTimer( 0 )
+  } 
+}
+
+  ; State 2 turns forces over to the player 
+  DefineCondState();;4
+  {
+    TriggerMessage( MSG_UNITRECEIVED )
+    GiveSpecialForces( 13 2 )
+    GiveSpecialForces( 23 7 )
+    DefineCondition( 1 0 0 0 FileName )
+   {
+CritTimer( 0 )
+  } 
+}
+
+  ; State 2 turns forces over to the player 
+  DefineCondState();;5
+  {
+    TriggerMessage( MSG_UNITRECEIVED )
+    GiveSpecialForces( 14 3 )
+    GiveSpecialForces( 24 7 )
+    DefineCondition( 1 0 0 0 FileName )
+{
+CritTimer( 0 )
+  } 
+}
+
+    ; State 3 turns forces over to the player 
+  DefineCondState();;6
+  {
+    
+    GiveSpecialForces( 4 0 )
+    GiveSpecialForces( 2 7 )
+    TriggerMessage( MSG_UNITRECEIVED )
+    DefineCondition( 1 0 0 0 FileName )
+{
+CritTimer( 0 )
+  }
+}
+    ; State 3 turns forces over to the player 
+  DefineCondState();;7
+  {
+    
+    GiveSpecialForces( 42 1 )
+    GiveSpecialForces( 22 7 )
+    TriggerMessage( MSG_UNITRECEIVED )
+    DefineCondition( 1 0 0 0 FileName )
+{
+CritTimer( 0 )
+  }
+}
+    ; State 3 turns forces over to the player 
+  DefineCondState();;8
+  {
+    
+    GiveSpecialForces( 43 2 )
+    GiveSpecialForces( 23 7 )
+    TriggerMessage( MSG_UNITRECEIVED )
+    DefineCondition( 1 0 0 0 FileName )
+{
+CritTimer( 0 )
+  }
+}
+    ; State 3 turns forces over to the player 
+  DefineCondState();;9
+  {
+    
+    GiveSpecialForces( 44 3 )
+    GiveSpecialForces( 24 7 )
+    TriggerMessage( MSG_UNITRECEIVED )
+    DefineCondition( 1 0 0 0 FileName )
+{
+CritTimer( 0 )
+  }
+}
+  ; State 4 turns forces over to the player 
+  DefineCondState();;10
+  {
+    TriggerMessage( MSG_UNITRECEIVED )
+    GiveSpecialForces( 5 0 )
+    GiveSpecialForces( 2 7 )
+    DefineCondition( 1 0 0 0 FileName )
+{
+CritTimer( 0 )
+  }
+}
+  ; State 4 turns forces over to the player 
+  DefineCondState();;11
+  {
+    TriggerMessage( MSG_UNITRECEIVED )
+    GiveSpecialForces( 52 1 )
+    GiveSpecialForces( 22 7 )
+    DefineCondition( 1 0 0 0 FileName )
+{
+CritTimer( 0 )
+  }
+}
+  ; State 4 turns forces over to the player 
+  DefineCondState();;12
+  {
+    TriggerMessage( MSG_UNITRECEIVED )
+    GiveSpecialForces( 53 2 )
+    GiveSpecialForces( 23 7 )
+    DefineCondition( 1 0 0 0 FileName )
+{
+CritTimer( 0 )
+  }
+}
+  ; State 4 turns forces over to the player 
+  DefineCondState();;13
+  {
+    TriggerMessage( MSG_UNITRECEIVED )
+    GiveSpecialForces( 54 3 )
+    GiveSpecialForces( 24 7 )
+    DefineCondition( 1 0 0 0 FileName )
+{
+CritTimer( 0 )
+  }
+}
+  ; State 5 turns forces over to the player 
+  DefineCondState();;14
+  {
+    TriggerMessage( MSG_UNITRECEIVED )
+    GiveSpecialForces( 6 0 )
+    GiveSpecialForces( 2 7 )
+    DefineCondition( 1 0 0 0 FileName )
+ {
+CritTimer( 0 )
+  }
+}
+  ; State 5 turns forces over to the player 
+  DefineCondState();;15
+  {
+    TriggerMessage( MSG_UNITRECEIVED )
+    GiveSpecialForces( 62 1 )
+    GiveSpecialForces( 22 7 )
+    DefineCondition( 1 0 0 0 FileName )
+{
+CritTimer( 0 )
+  }
+}
+  ; State 5 turns forces over to the player 
+  DefineCondState();;16
+  {
+    TriggerMessage( MSG_UNITRECEIVED )
+    GiveSpecialForces( 63 2 )
+    GiveSpecialForces( 23 7 )
+    DefineCondition( 1 0 0 0 FileName )
+{
+CritTimer( 0 )
+  }
+}
+  ; State 5 turns forces over to the player 
+  DefineCondState();;17
+  {
+    TriggerMessage( MSG_UNITRECEIVED )
+    GiveSpecialForces( 64 3 )
+    GiveSpecialForces( 24 7 )
+    DefineCondition( 1 0 0 0 FileName )
+{
+CritTimer( 0 )
+  }
+}
+  ; State 5 turns forces over to the player 
+  DefineCondState();;18
+  {
+    TriggerMessage( MSG_UNITRECEIVED )
+    GiveSpecialForces( 73 3 )
+    DefineCondition( 1 0 0 0 FileName )
+{
+CritTimer( 0 )
+  }
+}
+  ; State 5 turns forces over to the player 
+  DefineCondState();;19
+  {
+    TriggerMessage( MSG_UNITRECEIVED )
+    GiveSpecialForces( 72 2 )
+    DefineCondition( 1 0 0 0 FileName )
+{
+CritTimer( 0 )
+  }
+}
+  ; State 5 turns forces over to the player 
+  DefineCondState();;20
+  {
+    TriggerMessage( MSG_UNITRECEIVED )
+    GiveSpecialForces( 71 1 )
+    DefineCondition( 1 0 0 0 FileName )
+{
+CritTimer( 0 )
+  }
+}
+  ; State 5 turns forces over to the player 
+  DefineCondState();;21
+  {
+    TriggerMessage( MSG_UNITRECEIVED )
+    GiveSpecialForces( 7 0 )
+    DefineCondition( 1 0 0 0 FileName )
+{
+CritTimer( 0 )
+  }
+}
+  ; State 5 turns forces over to the player 
+  DefineCondState();;22
+  {
+    TriggerMessage( MSG_UNITRECEIVED )
+    GiveSpecialForces( 83 3 )
+    DefineCondition( 1 0 0 0 FileName )
+{
+CritTimer( 0 )
+  }
+}
+  ; State 5 turns forces over to the player 
+  DefineCondState();;23
+  {
+    TriggerMessage( MSG_UNITRECEIVED )
+    GiveSpecialForces( 82 2 )
+    DefineCondition( 1 0 0 0 FileName )
+{
+CritTimer( 0 )
+  }
+}
+  ; State 5 turns forces over to the player 
+  DefineCondState();;24
+  {
+    TriggerMessage( MSG_UNITRECEIVED )
+    GiveSpecialForces( 81 1 )
+    DefineCondition( 1 0 0 0 FileName )
+{
+CritTimer( 0 )
+  }
+}
+  ; State 5 turns forces over to the player 
+  DefineCondState();;25
+  {
+    TriggerMessage( MSG_UNITRECEIVED )
+    GiveSpecialForces( 8 0 )
+    DefineCondition( 1 0 0 0 FileName )
+{
+CritTimer( 0 )
+  }
+}
+  ; State 5 turns forces over to the player 
+  DefineCondState();;26
+  {
+    TriggerMessage( MSG_UNITRECEIVED )
+    GiveSpecialForces( 93 3 )
+    DefineCondition( 1 0 0 0 FileName )
+{
+CritTimer( 0 )
+  }
+}
+  ; State 5 turns forces over to the player 
+  DefineCondState();;27
+  {
+    TriggerMessage( MSG_UNITRECEIVED )
+    GiveSpecialForces( 92 2 )
+    DefineCondition( 1 0 0 0 FileName )
+{
+CritTimer( 0 )
+  }
+}
+
+  ; State 5 turns forces over to the player 
+  DefineCondState();;28
+  {
+    TriggerMessage( MSG_UNITRECEIVED )
+    GiveSpecialForces( 91 1 )
+    DefineCondition( 1 0 0 0 FileName )
+{
+CritTimer( 0 )
+  }
+}
+
+  ; State 5 turns forces over to the player 
+  DefineCondState();;29
+  {
+    TriggerMessage( MSG_UNITRECEIVED )
+    GiveSpecialForces( 9 0 )
+    DefineCondition( 1 0 0 0 FileName )
+{
+CritTimer( 0 )
+  }
+}
+
+  ; State 2 turns forces over to the player 
+  DefineCondState();;30
+  {
+    TriggerMessage( MSG_UNITRECEIVED )
+    GiveSpecialForces( 2 0 )
+    DefineCondition( 1 0 0 0 FileName )
+   {
+   CritTimer( 0 )
+  } 
+}
+
+  ; State 2 turns forces over to the player 
+  DefineCondState();;31
+  {
+    TriggerMessage( MSG_UNITRECEIVED )
+    GiveSpecialForces( 22 1 )
+    DefineCondition( 1 0 0 0 FileName )
+ {
+CritTimer( 0 )
+  } 
+}
+
+  ; State 2 turns forces over to the player 
+  DefineCondState();;32
+  {
+    TriggerMessage( MSG_UNITRECEIVED )
+    GiveSpecialForces( 23 2 )
+    DefineCondition( 1 0 0 0 FileName )
+   {
+CritTimer( 0 )
+  } 
+}
+
+  ; State 2 turns forces over to the player 
+  DefineCondState();;33
+  {
+    TriggerMessage( MSG_UNITRECEIVED )
+    GiveSpecialForces( 24 3 )
+    DefineCondition( 1 0 0 0 FileName )
+{
+CritTimer( 0 )
+  } 
+}
+
+  ; State 5 turns forces over to the player 
+  DefineCondState();;34
+  {
+    TriggerMessage( Death )
+    TriggerMessage( Deatha )
+    DefineCondition( 0 0 0 0 FileName )
+{
+CritTimer( 30 )
+  }
+}
+
+  ; State 5 turns forces over to the player 
+  DefineCondState();;35
+  {
+    TriggerMessage( Destroy )
+    DefineCondition( 1 0 0 0 FileName )
+{
+ CritTimer( 0 )
+  }
+}
+
+  ; State 5 turns forces over to the player 
+  DefineCondState();;36
+  {
+    TriggerMessage( Welcome )
+    TriggerMessage( Welcomea )
+    TriggerMessage( Welcomeb )
+    TriggerMessage( Welcomec )
+    DefineCondition( 1 0 0 0 FileName )
+{
+ CritTimer( 0 )
+  }
+}
+
+

@@ -1,0 +1,78 @@
+DefineAICondTree()
+{
+  DefineCondState()
+  {
+    SetAlliance( 0 2 0 0 0 0 0 0 )
+    SetAIPFile( FGX4.AIP  )
+    DefineCondition( 2 0 0 0 FileName  )
+    {
+      CritEnemyInRegion( 653 )
+      ;; Criteria
+    }
+    DefineCondition( 4 0 0 0 FileName )
+    {
+      CritONCE()
+      {
+        CritTimerGame( 30000 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 2 
+  DefineCondState()
+  {
+    DefineCondition( 3 0 0 0 FileName  )
+    {
+      CritAND()
+      {
+        CritEnemyInRegion( 653 )
+        CritTimer( 300 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    DefineCondition( 1 0 0 0 FileName  )
+    {
+      CritNOT()
+      {
+        CritEnemyInRegion( 653 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 3 
+  DefineCondState()
+  {
+    ReleaseSpecialForces( 1000 )
+    DefineCondition( 4 0 0 0 FileName )
+    {
+      CritONCE()
+      {
+        CritTimerGame( 30000 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 4 
+  DefineCondState()
+  {
+    AdjustRegionPri( 10000 3000 100 900 )
+    DefineCondition( 1 0 0 0 FileName )
+    {
+      CritEnemyInRegion( 653 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ;; State
+}

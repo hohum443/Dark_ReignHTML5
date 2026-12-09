@@ -1,0 +1,277 @@
+; SCENARIO .\dark\scenario\MULTI\8polaris\8polaris.scn
+; Built at 10:11:14, on Jun 29 1998;
+SetVersion(2)
+;
+;
+; *** The Terrain type
+;
+SetDefaultTerrain(Jungle)
+;
+; *** Tech-level
+;
+SetTechLevel(100)
+;
+;Team information for team 0
+;
+SetTeam(0)
+{
+  SetTeamSide(0)    ; (0=FreedomGuard, 1=Imperium, 2=Togran)
+  SetGroup(0)
+  SetCredit(15000)
+  SetCPULoad(0)
+  SetStartLocation(629 632)
+  SetAlliance(2 0 0 0 0 0 0 0)
+}
+
+;
+;Team information for team 1
+;
+SetTeam(1)
+{
+  SetTeamSide(0)    ; (0=FreedomGuard, 1=Imperium, 2=Togran)
+  SetGroup(1)
+  SetCredit(15000)
+  SetCPULoad(0)
+  SetStartLocation(1173 358)
+  SetAlliance(0 2 0 0 0 0 0 0)
+}
+
+;
+;Team information for team 2
+;
+SetTeam(2)
+{
+  SetTeamSide(0)    ; (0=FreedomGuard, 1=Imperium, 2=Togran)
+  SetGroup(2)
+  SetCredit(15000)
+  SetCPULoad(0)
+  SetStartLocation(2211 668)
+  SetAlliance(0 0 2 0 0 0 0 0)
+}
+
+;
+;Team information for team 3
+;
+SetTeam(3)
+{
+  SetTeamSide(0)    ; (0=FreedomGuard, 1=Imperium, 2=Togran)
+  SetGroup(3)
+  SetCredit(15000)
+  SetCPULoad(0)
+  SetStartLocation(2252 2253)
+  SetAlliance(0 0 0 2 0 0 0 0)
+}
+
+;
+;Team information for team 4
+;
+SetTeam(4)
+{
+  SetTeamSide(0)    ; (0=FreedomGuard, 1=Imperium, 2=Togran)
+  SetGroup(4)
+  SetCredit(15000)
+  SetCPULoad(0)
+  SetStartLocation(1215 2529)
+  SetAlliance(0 0 0 0 2 0 0 0)
+}
+
+;
+;Team information for team 5
+;
+SetTeam(5)
+{
+  SetTeamSide(0)    ; (0=FreedomGuard, 1=Imperium, 2=Togran)
+  SetGroup(5)
+  SetCredit(15000)
+  SetCPULoad(0)
+  SetStartLocation(649 2242)
+  SetAlliance(0 0 0 0 0 2 0 0)
+}
+
+;
+;Team information for team 6
+;
+SetTeam(6)
+{
+  SetTeamSide(0)    ; (0=FreedomGuard, 1=Imperium, 2=Togran)
+  SetGroup(6)
+  SetCredit(15000)
+  SetCPULoad(0)
+  SetStartLocation(1638 2528)
+  SetAlliance(0 0 0 0 0 0 2 0)
+}
+
+;
+;Team information for team 7
+;
+SetTeam(7)
+{
+  SetTeamSide(0)    ; (0=FreedomGuard, 1=Imperium, 2=Togran)
+  SetGroup(7)
+  SetCredit(15000)
+  SetCPULoad(0)
+  SetStartLocation(1738 354)
+  SetAlliance(0 0 0 0 0 0 0 2)
+}
+
+;
+;Team information for team 8
+;
+SetTeam(8)
+{
+  SetTeamSide(2)    ; (0=FreedomGuard, 1=Imperium, 2=Togran)
+  SetGroup(8)
+  SetCredit(15000)
+  SetCPULoad(0)
+  SetAlliance(1 1 1 1 1 1 1 1)
+}
+
+;
+; *** Unit Declarations
+;
+;
+; Units for Team 0
+;
+SetDefaultTeam(0)
+PutUnitAt(17 FGConstructionCrew 25 26)
+PutUnitAt(19 FGConstructionCrew 26 26)
+PutUnitAt(21 FGConstructionCrew 27 26)
+;
+; Units for Team 1
+;
+SetDefaultTeam(1)
+PutUnitAt(27 FGConstructionCrew 47 14)
+PutUnitAt(23 FGConstructionCrew 47 13)
+PutUnitAt(25 FGConstructionCrew 48 14)
+;
+; Units for Team 2
+;
+SetDefaultTeam(2)
+PutUnitAt(29 FGConstructionCrew 92 26)
+PutUnitAt(31 FGConstructionCrew 92 27)
+PutUnitAt(33 FGConstructionCrew 92 28)
+;
+; Units for Team 3
+;
+SetDefaultTeam(3)
+PutUnitAt(37 FGConstructionCrew 94 93)
+PutUnitAt(35 FGConstructionCrew 93 93)
+PutUnitAt(39 FGConstructionCrew 93 94)
+;
+; Units for Team 4
+;
+SetDefaultTeam(4)
+PutUnitAt(41 FGConstructionCrew 49 104)
+PutUnitAt(43 FGConstructionCrew 50 104)
+PutUnitAt(45 FGConstructionCrew 51 104)
+;
+; Units for Team 5
+;
+SetDefaultTeam(5)
+PutUnitAt(51 FGConstructionCrew 27 93)
+PutUnitAt(49 FGConstructionCrew 27 92)
+PutUnitAt(47 FGConstructionCrew 26 92)
+;
+; Units for Team 6
+;
+SetDefaultTeam(6)
+PutUnitAt(436 FGConstructionCrew 66 106)
+PutUnitAt(438 FGConstructionCrew 68 105)
+PutUnitAt(440 FGConstructionCrew 69 106)
+;
+; Units for Team 7
+;
+SetDefaultTeam(7)
+PutUnitAt(430 FGConstructionCrew 72 15)
+PutUnitAt(432 FGConstructionCrew 72 14)
+PutUnitAt(434 FGConstructionCrew 73 15)
+;
+; Units for Team 8
+;
+SetDefaultTeam(8)
+;
+; *** Building Declarations
+;
+;
+; Buildings for Team 8
+;
+SetDefaultTeam(8)
+
+AddBuildingAt(1254 impww 54 59 dummy_msc)
+AddBuildingAt(1253 impww 64 59 dummy_msc)
+AddBuildingAt(1252 impww 99 59 dummy_msc)
+AddBuildingAt(1251 impww 81 59 dummy_msc)
+AddBuildingAt(1250 impww 37 59 dummy_msc)
+AddBuildingAt(1249 impww 19 59 dummy_msc)
+AddBuildingAt(1248 CivilianVerticalBridge 9 60 dummy_msc)
+AddBuildingAt(1247 CivilianVerticalBridge 9 54 dummy_msc)
+AddBuildingAt(1246 CivilianVerticalBridge 27 60 dummy_msc)
+AddBuildingAt(1245 CivilianVerticalBridge 27 54 dummy_msc)
+AddBuildingAt(1244 CivilianVerticalBridge 90 60 dummy_msc)
+AddBuildingAt(1243 CivilianVerticalBridge 90 54 dummy_msc)
+AddBuildingAt(1242 CivilianVerticalBridge 108 60 dummy_msc)
+AddBuildingAt(1241 CivilianVerticalBridge 108 54 dummy_msc)
+AddBuildingAt(1238 CivilianVerticalBridge 72 60 dummy_msc)
+AddBuildingAt(1237 CivilianVerticalBridge 72 54 dummy_msc)
+AddBuildingAt(1236 CivilianVerticalBridge 45 54 dummy_msc)
+AddBuildingAt(1235 CivilianVerticalBridge 45 60 dummy_msc)
+AddBuildingAt(1234 CivilianVerticalBridge 47 23 dummy_msc)
+AddBuildingAt(1233 CivilianVerticalBridge 70 23 dummy_msc)
+AddBuildingAt(1232 CivilianVerticalBridge 70 91 dummy_msc)
+AddBuildingAt(1231 CivilianVerticalBridge 47 91 dummy_msc)
+AddBuildingAt(1230 impww 1 116 dummy_msc)
+AddBuildingAt(1229 impww 59 90 dummy_msc)
+AddBuildingAt(1228 impww 59 27 dummy_msc)
+AddBuildingAt(1227 impww 21 93 dummy_msc)
+AddBuildingAt(1226 impww 98 94 dummy_msc)
+AddBuildingAt(1225 impww 70 105 dummy_msc)
+AddBuildingAt(1224 impww 46 105 dummy_msc)
+AddBuildingAt(1223 impww 96 25 dummy_msc)
+AddBuildingAt(1222 impww 21 24 dummy_msc)
+AddBuildingAt(1221 impww 74 13 dummy_msc)
+AddBuildingAt(1220 impww 44 12 dummy_msc)
+AddBuildingAt(1022 impww 99 76 dummy_msc)
+AddBuildingAt(1021 impww 19 76 dummy_msc)
+AddBuildingAt(1020 impww 19 42 dummy_msc)
+AddBuildingAt(1019 impww 99 42 dummy_msc)
+AddBuildingAt(494 impww 116 59 dummy_msc)
+AddBuildingAt(497 impww 2 59 dummy_msc)
+AddBuildingAt(498 impww 1 1 dummy_msc)
+AddBuildingAt(499 impww 116 1 dummy_msc)
+AddBuildingAt(500 impww 116 116 dummy_msc)
+AddBuildingAt(502 impww 24 94 dummy_msc)
+AddBuildingAt(503 impww 49 106 dummy_msc)
+AddBuildingAt(504 impww 67 106 dummy_msc)
+AddBuildingAt(505 impww 59 116 dummy_msc)
+AddBuildingAt(507 impww 47 11 dummy_msc)
+AddBuildingAt(508 impww 71 12 dummy_msc)
+AddBuildingAt(509 impww 24 23 dummy_msc)
+AddBuildingAt(510 impww 93 24 dummy_msc)
+AddBuildingAt(511 impww 95 95 dummy_msc)
+AddBuildingAt(512 impmn 58 11 dummy_msc)
+AddBuildingAt(513 impmn 58 108 dummy_msc)
+AddBuildingAt(1011 impmn 103 2 dummy_msc)
+AddBuildingAt(1012 impmn 116 14 dummy_msc)
+AddBuildingAt(1013 impmn 116 103 dummy_msc)
+AddBuildingAt(1014 impmn 103 116 dummy_msc)
+AddBuildingAt(1015 impmn 14 116 dummy_msc)
+AddBuildingAt(1016 impmn 2 103 dummy_msc)
+AddBuildingAt(1017 impmn 2 14 dummy_msc)
+AddBuildingAt(1018 impmn 14 2 dummy_msc)
+AddBuildingAt(1027 impww 46 40 dummy_msc)
+AddBuildingAt(1028 impww 72 40 dummy_msc)
+AddBuildingAt(1029 impww 72 78 dummy_msc)
+AddBuildingAt(1030 impww 46 78 dummy_msc)
+AddBuildingAt(1038 impww 59 1 dummy_msc)
+;
+; *** Thing (overlay) Declarations
+;
+;
+; Overlays
+;
+AddThingAt(1213 tree6 14 15)
+AddThingAt(1214 tree6 105 15)
+AddThingAt(1215 tree6 60 26)
+AddThingAt(1216 tree6 60 94)
+AddThingAt(1217 tree6 14 105)
+AddThingAt(1218 tree6 105 105)

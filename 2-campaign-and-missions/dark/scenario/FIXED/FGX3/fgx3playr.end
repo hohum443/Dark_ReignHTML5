@@ -1,0 +1,14 @@
+DefineEndCondTree( Time_Limit )
+{
+  DefineCondState()
+  {
+    DefineCondition( 0 0 0 0 FileName  )
+    {
+      CritDestroyTeamBuildings( 1 0 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ;; State
+}

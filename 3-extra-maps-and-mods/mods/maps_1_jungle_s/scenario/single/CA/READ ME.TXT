@@ -1,0 +1,22 @@
+                  
+                  
+                  Read_me.txt
+                  -----------
+
+  
+  About the "Coordinated Attack" mission :
+  --------------------------------------
+
+This an improved version of the "Coodinated Attack"
+mission. 
+
+You can find the briefing of this mission in the 
+"briefing.txt" file, but you will be able to read it
+while you are playing.
+
+If you have any problem, question or suggest, mail 
+me at monnier@swissonline.ch.  
+
+ 
+
+                                      Samuel

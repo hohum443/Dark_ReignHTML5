@@ -1,0 +1,17 @@
+DefineAICondTree()
+{
+  DefineCondState()
+  {
+    DefineCondition( 1 0 0 0 FileName )
+    {
+      CritTimer( 100000 )
+      ;; Criteria
+    }
+    SetAIPFile( allie1.aip )
+    AdjustRegionPri( 3953 100 100 500 )
+    AdjustRegionPri( 3954 100 50 100 )
+    ;; State_Actions
+  }
+
+  ;; State
+}

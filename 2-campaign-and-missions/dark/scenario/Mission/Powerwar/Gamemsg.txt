@@ -1,0 +1,53 @@
+CreateMsg("Class6")
+{
+  SetSound("GXEVAOC0.WAV")
+  SetSfxType(SFX)
+  QueueSound()
+  GetMLString(1)
+}
+
+CreateMsg("Class5")
+{
+  SetSound("GXEVAOC0.WAV")
+  SetSfxType(SFX)
+  QueueSound()
+  GetMLString(1)
+}
+
+CreateMsg("Class4")
+{
+  SetSound("gxcrdoc0.wav")
+  SetSfxType(SFX)
+  QueueSound()
+  GetMLString(1)
+}
+
+CreateMsg("Class3")
+{
+  SetSound("GXEVAOC0.WAV")
+  SetSfxType(SFX)
+  QueueSound()
+  GetMLString(1)
+}
+
+CreateMsg("Class2")
+{
+  SetSound("gxcrdoc0.wav")
+  SetSfxType(SFX)
+  QueueSound()
+  GetMLString(1)
+}
+
+CreateMsg("Class1")
+{
+  SetSound("GXEVAOC0.WAV")
+  SetSfxType(SFX)
+  QueueSound()
+  GetMLString(1)
+}
+
+
+
+
+
+

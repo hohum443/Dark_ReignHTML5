@@ -1,0 +1,34 @@
+DefineEndCondTree( 0 )
+{
+  DefineCondState()
+  {
+    DefineCondition( 2 0 0 0 FileName  )
+    {
+      CritONCE()
+      {
+        CritTimerGame( 10000 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    DefineCondition( 1 0 0 0 FileName  )
+    {
+      CritTimer( 1000000 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  DefineCondState()
+  {
+    SetAlliance( 0 0 2 2 2 0 0 2 )
+    DefineCondition( 1 0 0 0 FileName  )
+    {
+      CritTimer( 50 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ;; State
+}

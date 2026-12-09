@@ -1,0 +1,14 @@
+DefineEndCondTree( Time_Limit )
+{
+  DefineCondState()
+  {
+    DefineCondition( 0 0 0 0 FileName )
+    {
+      CritKillAll()
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ;; State
+}

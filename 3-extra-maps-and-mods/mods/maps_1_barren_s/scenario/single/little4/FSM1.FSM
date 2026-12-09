@@ -1,0 +1,45 @@
+DefineAICondTree()
+{
+  DefineCondState()
+  {
+    AdjustRegionPri( 12669 0 0 0 )
+    AdjustRegionPri( 1339 0 0 0 )
+    SetAIPFile( Comput1.aip  )
+    DefineCondition( 2 0 0 0 FileName  )
+    {
+      CritTimer( 10000 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; Attack the player (from the north-west) 
+  DefineCondState()
+  {
+    AdjustRegionPri( 12669 30 100 200000 )
+    AdjustRegionPri( 1337 500 100 20000 )
+    DefineCondition( 3 0 0 0 FileName  )
+    {
+      CritTimer( 8000 )
+      ;; Criteria
+    }
+    AdjustRegionPri( 1335 3000 100 200000 )
+    AdjustRegionPri( 12668 4000 100 20000 )
+    ;; State_Actions
+  }
+
+  ; Attack the player (from the west) and the matrix 
+  DefineCondState()
+  {
+    AdjustRegionPri( 1337 3000 100 200000 )
+    AdjustRegionPri( 1335 1000 100 200000 )
+    DefineCondition( 2 0 0 0 FileName  )
+    {
+      CritTimer( 5000 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ;; State
+}

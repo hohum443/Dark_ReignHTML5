@@ -1,0 +1,266 @@
+DefineAICondTree()
+{
+  ; State 1 is the root state from which each new attack is launched 
+  DefineCondState()
+  {
+    SetAIPFile( SH5comps.aip  )
+    DefineCondition( 2 0 0 0 FileName  )
+    {
+      CritONCE()
+      {
+        CritTimerGame( 1400 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    DefineCondition( 3 0 0 0 FileName  )
+    {
+      CritONCE()
+      {
+        CritTimerGame( 5000 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    DefineCondition( 4 0 0 0 FileName  )
+    {
+      CritONCE()
+      {
+        CritTimerGame( 11000 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    DefineCondition( 5 0 0 0 FileName  )
+    {
+      CritONCE()
+      {
+        CritTimerGame( 13500 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    DefineCondition( 6 0 0 0 FileName  )
+    {
+      CritONCE()
+      {
+        CritTimerGame( 17000 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    DefineCondition( 9 0 0 0 FileName  )
+    {
+      CritONCE()
+      {
+        CritTimer( 15 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    DefineCondition( 10 0 0 0 FileName  )
+    {
+      CritONCE()
+      {
+        CritTimerGame( 8000 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    DefineCondition( 13 0 0 0 FileName  )
+    {
+      CritONCE()
+      {
+        CritTimerGame( 6500 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    DefineCondition( 14 0 0 0 FileName  )
+    {
+      CritONCE()
+      {
+        CritTimerGame( 12500 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 2 launches the first attack from the bottom (group 1) 
+  DefineCondState()
+  {
+    TriggerSpecialForces( 100 1972 )
+    DefineCondition( 1 0 0 0 FileName  )
+    {
+      CritTimer( 50 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 3 launches an attack from the top (group 5) 
+  DefineCondState()
+  {
+    TriggerSpecialForces( 500 1972 )
+    DefineCondition( 1 0 0 0 FileName  )
+    {
+      CritTimer( 50 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 4 gives the player control the hades force and launches an attack from the left 
+  DefineCondState()
+  {
+    GiveSpecialForces( 800 0 )
+    DefineCondition( 12 0 0 0 FileName  )
+    {
+      CritTimer( 100 )
+      ;; Criteria
+    }
+    TriggerMessage( MSG_HADESBOMBS  )
+    TriggerMessage( GXCRDOC0.WAV  )
+    ;; State_Actions
+  }
+
+  ; State 5 attacks the player from the top left 
+  DefineCondState()
+  {
+    DefineCondition( 1 0 0 0 FileName  )
+    {
+      CritTimer( 50 )
+      ;; Criteria
+    }
+    TriggerSpecialForces( 400 1972 )
+    ;; State_Actions
+  }
+
+  ; State 6 starts the Grand Finally in which a massive attack is launched against the base as the research is completed and the player is given control of the EMP Limo to drive away and win! 
+  DefineCondState()
+  {
+    TriggerSpecialForces( 200 1972 )
+    TriggerSpecialForces( 700 1972 )
+    DefineCondition( 7 0 0 0 FileName  )
+    {
+      CritTimer( 680 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 7. This is where they get the limo just as the base is overwhelmedComment 
+  DefineCondState()
+  {
+    GiveSpecialForces( 900 0 )
+    TriggerMessage( MSG_GOFORBROKE  )
+    TriggerMessage( GXCRDOC0.WAV  )
+    DefineCondition( 15 0 0 0 FileName )
+    {
+      CritTimer( 15 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 8 releases the third attack after the hades have been given 
+  DefineCondState()
+  {
+    TriggerSpecialForces( 300 1972 )
+    DefineCondition( 1 0 0 0 FileName  )
+    {
+      CritTimer( 50 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 9 plays the opening message 
+  DefineCondState()
+  {
+    TriggerMessage( MSG_ATTACKNOPLANES  )
+    DefineCondition( 11 0 0 0 FileName  )
+    {
+      CritTimer( 45 )
+      ;; Criteria
+    }
+    TriggerMessage( GXCRDOC0.WAV  )
+    ;; State_Actions
+  }
+
+  ; State 10 launches the third attack (group 6) from the right 
+  DefineCondState()
+  {
+    TriggerSpecialForces( 600 1972 )
+    DefineCondition( 1 0 0 0 FileName  )
+    {
+      CritTimer( 50 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 11 plays the second message 
+  DefineCondState()
+  {
+    TriggerMessage( MSG_PLANES#2  )
+    TriggerMessage( GXCRDOC0.WAV  )
+    DefineCondition( 1 0 0 0 FileName  )
+    {
+      CritTimer( 15 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 12 plays the second bober message 
+  DefineCondState()
+  {
+    TriggerMessage( MSG_BOMBS#2  )
+    TriggerMessage( MSG_GXCRDOC0.WAV  )
+    DefineCondition( 8 0 0 0 FileName  )
+    {
+      CritTimer( 230 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 13 plays a warning message 
+  DefineCondState()
+  {
+    TriggerMessage( MSG_SURROUNDED  )
+    TriggerMessage( GXCRDOC0.WAV  )
+    DefineCondition( 1 0 0 0 FileName  )
+    {
+      CritTimer( 15 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; sTATE 14 IS ANOTHER MESSAGE 
+  DefineCondState()
+  {
+    TriggerMessage( MSG_KEEPFIGHTING  )
+    TriggerMessage( GXCRDOC0.WAV  )
+    DefineCondition( 1 0 0 0 FileName  )
+    {
+      CritTimer( 15 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 15 plays the second part of the final message 
+  DefineCondState()
+  {
+    TriggerMessage( MSG_EXTRACTION )
+    TriggerMessage( GXCRDOC0.WAV )
+    ;; State_Actions
+  }
+
+  ;; State
+}

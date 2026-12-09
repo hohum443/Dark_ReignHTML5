@@ -1,0 +1,48 @@
+;ออออออออออออออออออออออออออออออออออออออออออออออออ
+;þ FREEDOM GUARD: Triple Torpedo Tank
+
+
+DefineUnitType(FGTripleTorpedoTank)
+{
+  SetDescription(Triple_Torpedo_Tank)
+  SetMenuImage(uftrtmn0.spr)
+  SetResponseSounds(gvtrtrl0.wav gvtrtrl1.wav gvtrtrl2.wav gvtrtrl3.wav)
+  SetSelectSounds(gvtrtsl1.wav gvtrtsl2.wav gvtrtsl3.wav gvtrtal0.wav)
+  SetSide(0)
+  SetCost(2000 30)
+  UseEffects(Hover)
+  SetMoveMode(Hover)
+  SetStrength(400)
+  SetPhysics(10 12)
+  SetHitSize(15)
+  SetSeeingRange(9)
+  SetVulnerability(TankPlating 100)
+  SetRequirements {
+    SetType(160011)
+    SetPrereqs(10007)
+    SetMaker(10006 10007)
+    SetTechLevel(50)
+  }
+  SetRundownInfo {
+    SetAttack(0)
+    SetDefence(100)
+    SetSquishSound("gxscmdc0.wav")
+  }
+  SetShadowImage(uftrtst0.spr)
+  AddPart {
+    SetRotationRate(10)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(uftrtst0.spr)
+    SetMoveAnimation(0)
+    SetHealthExplosion(0 eobpfsm3_explosion unattached)
+  }
+  AddPart {
+    SetRotationRate(10)
+    SetRotationalArc(180)
+    SetScanDelay(500)
+    SetImage(uftrtac0.spr)
+    SetMoveAnimation(0)
+    AddWeapon(TripleTorpedoGun 1 0)
+  }
+}

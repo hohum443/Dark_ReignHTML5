@@ -1,0 +1,44 @@
+DefineEndCondTree( 0 )
+{
+  DefineCondState()
+  {
+    DefineCondition( 0 0 0 0 FileName )
+    {
+     CritOR()
+      {
+      CritDestroyUnit()
+      {
+        1820 
+        ;; Unit_ID
+      }
+
+      CritDestroyUnit()
+      {
+        1818 
+        ;; Unit_ID
+      }
+
+      CritDestroyUnit()
+      {
+        1816 
+        ;; Unit_ID
+      }
+
+      CritDestroyUnit()
+      {
+        1814 
+        ;; Unit_ID
+      }
+      }
+      ;; Criteria
+    }
+
+    DefineCondition( 0 0 0 0 FileName )
+    {
+      CritTimerGame( 97200 )
+      ;; Criteria
+    }
+  }
+
+  ;; State
+}

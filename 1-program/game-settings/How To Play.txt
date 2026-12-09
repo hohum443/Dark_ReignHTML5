@@ -1,0 +1,13 @@
+Thank you for installing Dark Reign with the v1.8.2 Community Patch
+
+To play Dark Reign, run 'DarkReignLauncher.exe' located inside the launcher folder found inside the Dark Reign installation directory.
+
+Connect with the online community via discord at https://discord.gg/fhgQwub
+
+Visit the website at http://www.darkreignws.com/
+
+Thanks,
+
+- Magpie
+
+30/09/2023

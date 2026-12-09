@@ -1,0 +1,474 @@
+DefineEndCondTree( 0 )
+{
+  DefineCondState();state 1
+  {
+    SetAlliance(2 2 2 2 0 0 0 1)
+    DefineCondition( 14 0 0 0 FileName )
+    {
+      CritKillUnitType ( BlackHawk 7 )
+    }     
+
+    DefineCondition( 2 0 0 0 FileName )
+    {
+      CritTeamInRegion(3754 3 )
+    }
+
+    DefineCondition( 15 0 0 0 FileName )
+    {
+      CritTeamInRegion(27224 3 )
+    }
+
+    DefineCondition( 15 0 0 0 FileName )
+    {
+      CritTeamInRegion(27223 3 )
+    }
+
+    DefineCondition( 3 0 0 0 FileName )
+    {
+      CritTeamInRegion(3755 3 )
+    }
+
+    DefineCondition( 4 0 0 0 FileName )
+    {
+      CritTeamInRegion(3756 3 )
+    }
+
+    DefineCondition( 5 0 0 0 FileName )
+    {
+      CritTeamInRegion(3757 3 )
+    }
+
+
+    DefineCondition( 6 0 0 0 FileName )
+    {
+    CritONCE()
+    {
+    CritBuildUnit ( Tank2 1 )
+    }
+   }
+    DefineCondition( 6 0 0 0 FileName )
+    {
+    CritONCE()
+    {
+    CritBuildUnit ( Tank3 1 )
+    }
+   }
+    DefineCondition( 6 0 0 0 FileName )
+    {
+    CritONCE()
+    {
+    CritBuildUnit ( Tank4 1 )
+    }
+   }
+    DefineCondition( 6 0 0 0 FileName )
+    {
+    CritONCE()
+    {
+    CritBuildUnit ( Tank5 1 )
+    }
+   }
+    DefineCondition( 6 0 0 0 FileName )
+    {
+    CritONCE()
+    {
+    CritBuildUnit ( Tank6 1 )
+    }
+   }
+    DefineCondition( 6 0 0 0 FileName )
+    {
+    CritONCE()
+    {
+    CritBuildUnit ( Tank7 1 )
+    }
+   }
+    DefineCondition( 6 0 0 0 FileName )
+    {
+    CritONCE()
+    {
+    CritBuildUnit ( Tank8 1 )
+    }
+   }
+    DefineCondition( 6 0 0 0 FileName )
+    {
+    CritONCE()
+    {
+    CritBuildUnit ( Tank9 1 )
+    }
+   }
+    DefineCondition( 6 0 0 0 FileName )
+    {
+    CritONCE()
+    {
+    CritBuildUnit ( Tank10 1 )
+    }
+   }
+    DefineCondition( 12 0 0 0 FileName )
+    {
+    CritONCE()
+    {
+    CritBuildUnit ( Tank11 1 )
+    }
+   }
+
+    DefineCondition( 7 0 0 0 FileName )
+    {
+    CritONCE()
+    {
+    CritBuildUnit ( Soldier2 1 )
+    }
+   }
+    DefineCondition( 7 0 0 0 FileName )
+    {
+    CritONCE()
+    {
+    CritBuildUnit ( Soldier3 1 )
+    }
+   }
+    DefineCondition( 7 0 0 0 FileName )
+    {
+    CritONCE()
+    {
+    CritBuildUnit ( Soldier4 1 )
+    }
+   }
+    DefineCondition( 7 0 0 0 FileName )
+    {
+    CritONCE()
+    {
+    CritBuildUnit ( Soldier5 1 )
+    }
+   }
+    DefineCondition( 7 0 0 0 FileName )
+    {
+    CritONCE()
+    {
+    CritBuildUnit ( Soldier6 1 )
+    }
+   }
+    DefineCondition( 7 0 0 0 FileName )
+    {
+    CritONCE()
+    {
+    CritBuildUnit ( Soldier7 1 )
+    }
+   }
+    DefineCondition( 7 0 0 0 FileName )
+    {
+    CritONCE()
+    {
+    CritBuildUnit ( Soldier8 1 )
+    }
+   }
+    DefineCondition( 7 0 0 0 FileName )
+    {
+    CritONCE()
+    {
+    CritBuildUnit ( Soldier9 1 )
+    }
+   }
+    DefineCondition( 7 0 0 0 FileName )
+    {
+    CritONCE()
+    {
+    CritBuildUnit ( Soldier10 1 )
+    }
+   }
+    DefineCondition( 11 0 0 0 FileName )
+    {
+    CritONCE()
+    {
+    CritBuildUnit ( Soldier11 1 )
+    }
+   }
+
+    DefineCondition( 8 0 0 0 FileName )
+    {
+    CritONCE()
+    {
+    CritBuildUnit ( Creature2 1 )
+    }
+   }
+    DefineCondition( 8 0 0 0 FileName )
+    {
+    CritONCE()
+    {
+    CritBuildUnit ( Creature3 1 )
+    }
+   }
+    DefineCondition( 8 0 0 0 FileName )
+    {
+    CritONCE()
+    {
+    CritBuildUnit ( Creature4 1 )
+    }
+   }
+    DefineCondition( 8 0 0 0 FileName )
+    {
+    CritONCE()
+    {
+    CritBuildUnit ( Creature5 1 )
+    }
+   }
+    DefineCondition( 8 0 0 0 FileName )
+    {
+    CritONCE()
+    {
+    CritBuildUnit ( Creature6 1 )
+    }
+   }
+    DefineCondition( 8 0 0 0 FileName )
+    {
+    CritONCE()
+    {
+    CritBuildUnit ( Creature7 1 )
+    }
+   }
+    DefineCondition( 8 0 0 0 FileName )
+    {
+    CritONCE()
+    {
+    CritBuildUnit ( Creature8 1 )
+    }
+   }
+    DefineCondition( 8 0 0 0 FileName )
+    {
+    CritONCE()
+    {
+    CritOR()
+    {
+    CritBuildUnit ( Creature9 1 )
+    CritBuildUnit ( Creature9a 1 )
+    }
+   }
+  }
+    DefineCondition( 8 0 0 0 FileName )
+    {
+    CritONCE()
+    {
+    CritOR()
+    {
+    CritBuildUnit ( Creature10 1 )
+    CritBuildUnit ( Creature10a 1 )
+    }
+   }
+  }
+    DefineCondition( 10 0 0 0 FileName )
+    {
+    CritONCE()
+    {
+    CritBuildUnit ( GrayGrendel 1 )
+    }
+   }
+
+
+    DefineCondition( 9 0 0 0 FileName )
+    {
+    CritONCE()
+    {
+    CritBuildUnit ( Engineer2 1 )
+    } 
+   }   
+    DefineCondition( 9 0 0 0 FileName )
+    {
+    CritONCE()
+    {
+    CritBuildUnit ( Engineer3 1 )
+    }
+   }
+    DefineCondition( 9 0 0 0 FileName )
+    {
+    CritONCE()
+    {
+    CritBuildUnit ( Engineer4 1 )
+    } 
+   }   
+    DefineCondition( 9 0 0 0 FileName )
+    {
+    CritONCE()
+    {
+    CritBuildUnit ( Engineer5 1 )
+    }
+   }
+    DefineCondition( 9 0 0 0 FileName )
+    {
+    CritONCE()
+    {
+    CritBuildUnit ( Engineer6 1 )
+    }
+   }  
+    DefineCondition( 9 0 0 0 FileName )
+    {
+    CritONCE()
+    {
+    CritBuildUnit ( Engineer7 1 )
+    } 
+   } 
+    DefineCondition( 9 0 0 0 FileName )
+    {
+    CritONCE()
+    {
+    CritBuildUnit ( Engineer8 1 )
+    }
+   }
+    DefineCondition( 9 0 0 0 FileName )
+    {
+    CritONCE()
+    {
+    CritBuildUnit ( Engineer9 1 )
+    }
+   }
+    DefineCondition( 9 0 0 0 FileName )
+    {
+    CritONCE()
+    {
+    CritBuildUnit ( Engineer10 1 )
+    }
+   }
+    DefineCondition( 13 0 0 0 FileName )
+    {
+    CritONCE()
+    {
+    CritBuildUnit ( Engineer11 1 )
+    }                    
+   }
+  }
+
+  DefineCondState();;2
+  {
+    TriggerMessage( Class1 )
+    TriggerMessage( Class1a )
+    DefineCondition( 1 0 0 0 FileName )
+  {
+   CritTimer( 50 )
+  }
+}   
+
+  DefineCondState();;3
+  {
+    TriggerMessage( Class2 )
+   DefineCondition( 1 0 0 0 FileName )
+  {
+   CritTimer( 50 )
+  }
+}
+ 
+  DefineCondState();;4
+  {
+    TriggerMessage( Class3 )
+    TriggerMessage( Class3a )
+   DefineCondition( 1 0 0 0 FileName )
+  {
+   CritTimer( 50 )
+  }
+}
+
+  DefineCondState();;5
+  {
+    TriggerMessage( Class4 )
+    TriggerMessage( Class4a )
+   DefineCondition( 1 0 0 0 FileName )
+  {
+   CritTimer( 50 )
+  }
+}
+
+  DefineCondState();;6  
+  {
+    TriggerMessage( Tankp4 )
+    TriggerMessage( Welcomea )
+   DefineCondition( 1 0 0 0 FileName )
+  {
+   CritTimer( 0 )
+  }
+}
+
+  DefineCondState();;7
+  {
+    TriggerMessage( Soldierp4 )
+    TriggerMessage( Welcomea )
+   DefineCondition( 1 0 0 0 FileName )
+  {
+  CritTimer( 0 )
+  }
+}
+
+  DefineCondState();;8
+  {
+   TriggerMessage( Creaturep4 )
+   TriggerMessage( Welcomea )
+   DefineCondition( 1 0 0 0 FileName )
+  {
+   CritTimer( 0 )
+   }
+ }
+
+   DefineCondState();;9
+  {
+   TriggerMessage( Engineerp4 )
+   TriggerMessage( Welcomea )
+   DefineCondition( 1 0 0 0 FileName )
+  {
+   CritTimer( 0 )
+   }
+ }
+ 
+  DefineCondState();;10
+  {
+   TriggerMessage( Purec4 )
+   TriggerMessage( Welcomea )
+   DefineCondition( 1 0 0 0 FileName )
+  {
+   CritTimer( 0 )
+   }
+ }
+
+  DefineCondState();;11
+  {
+   TriggerMessage( Pures4 )
+   TriggerMessage( Welcomea )
+   DefineCondition( 1 0 0 0 FileName )
+  {
+   CritTimer( 0 )
+   }
+ }
+
+  DefineCondState();;12
+  {
+   TriggerMessage( Puret4 )
+   TriggerMessage( Welcomea )
+   DefineCondition( 1 0 0 0 FileName )
+  {
+   CritTimer( 0 )
+   }
+ }
+
+  DefineCondState();;13
+  {
+   TriggerMessage( Puree4 )
+   TriggerMessage( Welcomea )
+   DefineCondition( 1 0 0 0 FileName )
+  {
+   CritTimer( 0 )
+   }
+ }
+
+  DefineCondState();;14
+  {
+   TriggerMessage( Eliminate )
+   DefineCondition( 0 0 0 0 FileName )
+  {
+   CritTimer( 20 )
+   }
+  }
+
+  DefineCondState();;15
+  {
+   TriggerMessage( Warning )
+   DefineCondition( 1 0 0 0 FileName )
+  {
+   CritTimer( 75 )
+   }
+  }
+
+
+

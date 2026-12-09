@@ -1,0 +1,28 @@
+;   GAMEMSG.txt
+;     created by   - Fooooo - 
+;   2009
+;     
+;    Creates the links to the MLSTRING.CFG file so the game knows what text to display, or sound.
+;    
+;   
+;
+
+CreateMsg("MSG_PRISON")
+{
+  GetMLString(0)
+}
+
+CreateMsg("MSG_MIDDLES")
+{
+  GetMLString(0)
+}
+
+CreateMsg("MSG_PRISONDEAD")
+{
+  GetMLString(0)
+}
+
+CreateMsg("MSG_MIDDLES2")
+{
+  GetMLString(0)
+}

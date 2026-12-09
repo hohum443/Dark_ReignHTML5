@@ -1,0 +1,141 @@
+/**********************************************************************
+
+ start.aip
+
+ AUTO GENERATED - HAND EDIT AT YOUR OWN RISK
+
+**********************************************************************/
+
+#include "aipdef.h"
+
+
+// PRIORITIES
+
+
+// EDIT BOXES
+int ground_unit_threat = 0;
+int threat_priority = 0;
+int distance_priority = 0;
+int defend_buildings_priority = 0;
+int attack_enemy_base_priority = 0;
+int persistence_priority = 0;
+int exploration_priority = 0;
+int scripted_priority = 100;
+int single_use_group_priority = 0;
+int perimeter_priority = 0;
+int resource_priority = 0;
+int danger_priority = 0;
+int danger_diminishment = 0;
+double min_matching_force_ratio = 1.00;
+double max_matching_force_ratio = 1.00;
+int min_building_defense_force = 0;
+int max_building_defense_force = 30;
+int min_exploration_force = 0;
+int max_exploration_force = 0;
+int min_perimeter_force = 0;
+int max_perimeter_force = 0;
+int min_resource_force = 0;
+int max_resource_force = 20;
+int relaxation_cycles = 1;
+float relaxation_coefficient = 1.00;
+double generic_ground_ratio = 1.00;
+int recompute_strategy_period = 1;
+
+
+/////////////////////////////////////////////////////////////////////////////
+// ACCOUNTS
+
+/////////////////////////////////////////////////////////////////////////////
+
+UNIT_CONSTRUCTION_PROGRAM unit_construction_program[MAX_UCP_LENGTH];
+
+#DATA
+
+//   Which Account           BUDGET             BUDGET CAP
+//--------------------------------------------------------
+     "a",     30,                       UNLIMITED;
+     "b",     30,                       UNLIMITED;
+     "c",     30,                       UNLIMITED;
+
+#END_DATA
+
+
+
+/////////////////////////////////////////////////////////////////////////////
+// ACCOUNT NOTES
+/////////////////////////////////////////////////////////////////////////////
+
+
+/////////////////////////////////////////////////////////////////////////////
+// a
+//
+ACCOUNT a[MAX_ACCOUNT_LENGTH];
+
+#DATA
+
+//  Priority     Item Name               Build Type                Build Amount
+//------------------------------------------------------------------------------
+    10,   "FGConstructionCrew",   NUMBER_TO_HAVE,            1;
+    10,   "fh1",   NUMBER_TO_HAVE,            1;
+
+#END_DATA
+
+
+
+/////////////////////////////////////////////////////////////////////////////
+// b
+//
+ACCOUNT b[MAX_ACCOUNT_LENGTH];
+
+#DATA
+
+//  Priority     Item Name               Build Type                Build Amount
+//------------------------------------------------------------------------------
+    9,   "fgpp",   NUMBER_TO_HAVE,            4;
+    8,   "fc1",   NUMBER_TO_HAVE,            1;
+    8,   "fu1",   NUMBER_TO_HAVE,            5;
+
+#END_DATA
+
+
+
+/////////////////////////////////////////////////////////////////////////////
+// c
+//
+ACCOUNT c[MAX_ACCOUNT_LENGTH];
+
+#DATA
+
+//  Priority     Item Name               Build Type                Build Amount
+//------------------------------------------------------------------------------
+    5,   "FGFreedomFighter",   NUMBER_TO_HAVE,            50;
+    5,   "FGMediumTank",   NUMBER_TO_HAVE,            10;
+    5,   "FGMercenary",   NUMBER_TO_HAVE,            50;
+
+#END_DATA
+
+
+
+/////////////////////////////////////////////////////////////////////////////
+// FORCE MATCHING
+
+/////////////////////////////////////////////////////////////////////////////
+FORCE_MATCHING My_Matchings[MAX_FORCE_MATCHING];
+
+#DATA
+
+// Unit Name                       Multiplier
+//-------------------------------------------
+#END_DATA
+
+
+BUILDING_MATCHING My_Building_Matchings[MAX_BUILDINGS];
+
+#DATA
+
+// Building Name                   Multiplier         Where to Build
+//------------------------------------------------------------------
+   "fh1",                          1.0,               CENTER_OF_BASE;
+#END_DATA
+
+

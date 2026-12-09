@@ -1,0 +1,121 @@
+DefineEndCondTree( 0 )
+{
+  DefineCondState();state 1
+  {
+    DefineCondition( 2 0 0 0 FileName )
+    {
+    CritOR()
+    {
+      CritTeamInRegion ( 829 2 )
+      CritTeamInRegion ( 829 3 )
+    }
+}
+    DefineCondition( 3 0 0 0 FileName )
+    {
+    CritOR()
+    {
+      CritTeamInRegion ( 830 2 )
+      CritTeamInRegion ( 830 3 )
+    }
+}
+    DefineCondition( 4 0 0 0 FileName )
+    {
+    CritOR()
+    {
+      CritTeamInRegion ( 831 0 )
+      CritTeamInRegion ( 831 1 )
+    }
+}
+    DefineCondition( 5 0 0 0 FileName )
+    {
+    CritOR()
+    {
+      CritTeamInRegion ( 832 0 )
+      CritTeamInRegion ( 832 1 )
+    }
+}
+    DefineCondition( 6 0 0 0 FileName )
+    {
+    CritOR()
+    {
+      CritTeamInRegion ( 836 2 )
+      CritTeamInRegion ( 836 3 )
+    }
+}
+    DefineCondition( 7 0 0 0 FileName )
+    {
+    CritOR()
+    {
+      CritTeamInRegion ( 837 0 )
+      CritTeamInRegion ( 837 1 )
+    }
+   }
+  }
+
+
+  DefineCondState();;2
+  {
+    TriggerMessage( Class1 )
+    DefineCondition( 1 0 0 0 FileName )
+  {
+   CritTimer( 250 )
+  }
+}   
+
+  DefineCondState();;3
+  {
+    TriggerMessage( Class2 )
+    DefineCondition( 1 0 0 0 FileName )
+  {
+   CritTimer( 250 )
+  }
+}   
+
+  DefineCondState();;4
+  {
+    TriggerMessage( Class3 )
+    DefineCondition( 1 0 0 0 FileName )
+  {
+   CritTimer( 250 )
+  }
+}   
+
+  DefineCondState();;5
+  {
+    TriggerMessage( Class4 )
+   DefineCondition( 1 0 0 0 FileName )
+  {
+   CritTimer( 250 )
+  }
+}
+
+  DefineCondState();;6
+  {
+    TriggerMessage( Class5 )
+    DefineCondition( 1 0 0 0 FileName )
+  {
+   CritTimer( 250 )
+  }
+}   
+
+  DefineCondState();;7
+  {
+    TriggerMessage( Class6 )
+   DefineCondition( 1 0 0 0 FileName )
+  {
+   CritTimer( 250 )
+  }
+}
+ 
+
+
+
+
+
+
+
+
+ 
+
+
+

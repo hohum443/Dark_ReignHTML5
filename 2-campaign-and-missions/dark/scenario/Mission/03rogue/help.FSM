@@ -1,0 +1,12 @@
+DefineAICondTree()
+{
+  DefineCondState()
+  {
+    SetAIPFile( help.aip )
+    AdjustRegionPri( 1787 1000 1000 1000 )
+    AdjustRegionPri( 1786 1000 1000 1000 )
+    ;; State_Actions
+  }
+
+  ;; State
+}

@@ -1,0 +1,14 @@
+
+Name          : Extra17
+Author        : Extract/Venus
+EMail         : extract@owl-online.de
+Größe         : 120:120
+Terrain       : Desert
+MaxComputer   : 2
+Map-Art       : Multiplayer Map 
+Wasserquellen : 8
+TaelonQuellen : 4
+Datum         : 16.04.1998
+
+
+ 

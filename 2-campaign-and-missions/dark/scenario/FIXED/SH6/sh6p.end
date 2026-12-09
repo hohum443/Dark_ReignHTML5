@@ -1,0 +1,158 @@
+DefineEndCondTree( 0 )
+{
+  DefineCondState()
+  {
+    ; State 1 - go to state 2 if EMP is in region 
+    DefineCondition( 2 0 0 0 FileName  )
+    {
+      CritMoveUnitsToRegion( 391 1 )
+      {
+        358 
+        ;; Unit_ID
+      }
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 2 - go to state 4 if EMP moves out of region, go to 3 if it explodes. 
+  DefineCondState()
+  {
+    DefineCondition( 4 0 0 0 FileName  )
+    {
+      CritOR()
+      {
+        CritMoveUnitsToRegion( 10387 1 )
+        {
+          358 
+          ;; Unit_ID
+        }
+        CritMoveUnitsToRegion( 10388 1 )
+        {
+          358 
+          ;; Unit_ID
+        }
+        CritMoveUnitsToRegion( 10389 1 )
+        {
+          358 
+          ;; Unit_ID
+        }
+        CritMoveUnitsToRegion( 10390 1 )
+        {
+          358 
+          ;; Unit_ID
+        }
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    DefineCondition( 3 0 0 0 FileName  )
+    {
+      CritDestroyUnit()
+      {
+        358 
+        ;; Unit_ID
+      }
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 3 Trigger message and win 
+  DefineCondState()
+  {
+    TriggerMessage( gvcomal4  )
+    DefineCondition( 0 0 0 0 FileName  )
+    {
+      CritTimer( 30 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 4 - go to 5 if back in EMP back in region 
+  DefineCondState()
+  {
+    DefineCondition( 5 0 0 0 FileName  )
+    {
+      CritMoveUnitsToRegion( 391 1 )
+      {
+        358 
+        ;; Unit_ID
+      }
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 5 - Go to six if back out. Go to 3 if explodes. 
+  DefineCondState()
+  {
+    DefineCondition( 3 0 0 0 FileName  )
+    {
+      CritDestroyUnit()
+      {
+        358 
+        ;; Unit_ID
+      }
+      ;; Criteria
+    }
+    DefineCondition( 6 0 0 0 FileName  )
+    {
+      CritOR()
+      {
+        CritMoveUnitsToRegion( 10387 1 )
+        {
+          ;; Unit_ID
+        }
+        CritMoveUnitsToRegion( 10388 1 )
+        {
+          ;; Unit_ID
+        }
+        CritMoveUnitsToRegion( 10389 1 )
+        {
+          ;; Unit_ID
+        }
+        CritMoveUnitsToRegion( 10390 1 )
+        {
+          ;; Unit_ID
+        }
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 6 - go to 7 if enter EMP region again. 
+  DefineCondState()
+  {
+    DefineCondition( 7 0 0 0 FileName  )
+    {
+      CritMoveUnitsToRegion( 391 1 )
+      {
+        358 
+        ;; Unit_ID
+      }
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 7 - At this point, you better win. 
+  DefineCondState()
+  {
+    DefineCondition( 3 0 0 0 FileName  )
+    {
+      CritDestroyUnit()
+      {
+        358 
+        ;; Unit_ID
+      }
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ;; State
+}

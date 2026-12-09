@@ -1,0 +1,15 @@
+;;
+;; Satz's Animation Types
+;;
+
+DefineExplosionType(sztachmix_explosion)
+{
+  PlayAnimation(0 0 0 eotacex0_animation opaque)
+  PlayAnimation(0 0 0 lite3_animation light)
+  PlayAnimation(0 0 0 eodebsp3_animation opaque)
+  PlayAnimation(0 3 3 eoplsex4_animation opaque)
+  PlayAnimation(0 3 3 lite2_animation light)
+  PlayAnimation(0 3 3 eoplsex0_animation opaque)
+  PlayAnimation(0 3 3 eoplsex2_animation opaque)
+
+}

@@ -1,0 +1,371 @@
+; SCENARIO .\dark\scenario\MULTI\8push4f\8push4f.scn
+; Built at 10:11:14, on Jun 29 1998;
+SetVersion(2)
+;
+;
+; *** The Terrain type
+;
+SetDefaultTerrain(Jungle)
+;
+; *** Tech-level
+;
+SetTechLevel(100)
+;
+;Team information for team 0
+;
+SetTeam(0)
+{
+  SetTeamSide(0)    ; (0=FreedomGuard, 1=Imperium, 2=Togran)
+  SetGroup(0)
+  SetCredit(10000)
+  SetCPULoad(0)
+  SetStartLocation(453 213)
+  SetAlliance(2 0 0 0 0 0 0 0)
+}
+
+;
+;Team information for team 1
+;
+SetTeam(1)
+{
+  SetTeamSide(0)    ; (0=FreedomGuard, 1=Imperium, 2=Togran)
+  SetGroup(1)
+  SetCredit(10000)
+  SetCPULoad(0)
+  SetStartLocation(692 454)
+  SetAlliance(0 2 0 0 0 0 0 0)
+}
+
+;
+;Team information for team 2
+;
+SetTeam(2)
+{
+  SetTeamSide(0)    ; (0=FreedomGuard, 1=Imperium, 2=Togran)
+  SetGroup(2)
+  SetCredit(10000)
+  SetCPULoad(0)
+  SetStartLocation(450 689)
+  SetAlliance(0 0 2 0 0 0 0 0)
+}
+
+;
+;Team information for team 3
+;
+SetTeam(3)
+{
+  SetTeamSide(0)    ; (0=FreedomGuard, 1=Imperium, 2=Togran)
+  SetGroup(3)
+  SetCredit(10000)
+  SetCPULoad(0)
+  SetStartLocation(218 454)
+  SetAlliance(0 0 0 2 0 0 0 0)
+}
+
+;
+;Team information for team 4
+;
+SetTeam(4)
+{
+  SetTeamSide(0)    ; (0=FreedomGuard, 1=Imperium, 2=Togran)
+  SetGroup(4)
+  SetCredit(10000)
+  SetCPULoad(0)
+  SetStartLocation(2372 1173)
+  SetAlliance(0 0 0 0 2 0 0 0)
+}
+
+;
+;Team information for team 5
+;
+SetTeam(5)
+{
+  SetTeamSide(0)    ; (0=FreedomGuard, 1=Imperium, 2=Togran)
+  SetGroup(5)
+  SetCredit(10000)
+  SetCPULoad(0)
+  SetStartLocation(2616 1415)
+  SetAlliance(0 0 0 0 0 2 0 0)
+}
+
+;
+;Team information for team 6
+;
+SetTeam(6)
+{
+  SetTeamSide(0)    ; (0=FreedomGuard, 1=Imperium, 2=Togran)
+  SetGroup(6)
+  SetCredit(10000)
+  SetCPULoad(0)
+  SetStartLocation(2375 1655)
+  SetAlliance(0 0 0 0 0 0 2 0)
+}
+
+;
+;Team information for team 7
+;
+SetTeam(7)
+{
+  SetTeamSide(0)    ; (0=FreedomGuard, 1=Imperium, 2=Togran)
+  SetGroup(7)
+  SetCredit(10000)
+  SetCPULoad(0)
+  SetStartLocation(2135 1414)
+  SetAlliance(0 0 0 0 0 0 0 2)
+}
+
+;
+;Team information for team 8
+;
+SetTeam(8)
+{
+  SetTeamSide(2)    ; (0=FreedomGuard, 1=Imperium, 2=Togran)
+  SetGroup(8)
+  SetCredit(10000)
+  SetCPULoad(0)
+  SetAlliance(1 1 1 1 1 1 1 1)
+}
+
+;
+; *** Unit Declarations
+;
+;
+; Units for Team 0
+;
+SetDefaultTeam(0)
+PutUnitAt(133 FGConstructionCrew 20 9)
+PutUnitAt(131 FGConstructionCrew 19 9)
+PutUnitAt(129 FGConstructionCrew 18 9)
+;
+; Units for Team 1
+;
+SetDefaultTeam(1)
+PutUnitAt(139 FGConstructionCrew 30 19)
+PutUnitAt(137 FGConstructionCrew 29 19)
+PutUnitAt(135 FGConstructionCrew 28 19)
+;
+; Units for Team 2
+;
+SetDefaultTeam(2)
+PutUnitAt(145 FGConstructionCrew 20 29)
+PutUnitAt(143 FGConstructionCrew 19 29)
+PutUnitAt(141 FGConstructionCrew 18 29)
+;
+; Units for Team 3
+;
+SetDefaultTeam(3)
+PutUnitAt(151 FGConstructionCrew 10 19)
+PutUnitAt(149 FGConstructionCrew 9 19)
+PutUnitAt(147 FGConstructionCrew 8 19)
+;
+; Units for Team 4
+;
+SetDefaultTeam(4)
+PutUnitAt(157 FGConstructionCrew 100 49)
+PutUnitAt(155 FGConstructionCrew 99 49)
+PutUnitAt(153 FGConstructionCrew 98 49)
+;
+; Units for Team 5
+;
+SetDefaultTeam(5)
+PutUnitAt(163 FGConstructionCrew 110 59)
+PutUnitAt(161 FGConstructionCrew 109 59)
+PutUnitAt(159 FGConstructionCrew 108 59)
+;
+; Units for Team 6
+;
+SetDefaultTeam(6)
+PutUnitAt(169 FGConstructionCrew 100 69)
+PutUnitAt(167 FGConstructionCrew 99 69)
+PutUnitAt(165 FGConstructionCrew 98 69)
+;
+; Units for Team 7
+;
+SetDefaultTeam(7)
+PutUnitAt(175 FGConstructionCrew 90 59)
+PutUnitAt(173 FGConstructionCrew 89 59)
+PutUnitAt(171 FGConstructionCrew 88 59)
+;
+; Units for Team 8
+;
+SetDefaultTeam(8)
+;
+; *** Building Declarations
+;
+;
+; Buildings for Team 8
+;
+SetDefaultTeam(8)
+
+AddBuildingAt(215 CivilianBridge 64 56 dummy_msc)
+AddBuildingAt(213 CivilianBridge 48 19 dummy_msc)
+AddBuildingAt(212 impmn 76 72 dummy_msc)
+AddBuildingAt(211 impmn 110 44 dummy_msc)
+AddBuildingAt(210 impmn 9 41 dummy_msc)
+AddBuildingAt(209 impmn 32 7 dummy_msc)
+AddBuildingAt(4 impww 102 25 dummy_msc)
+AddBuildingAt(3 impww 73 7 dummy_msc)
+AddBuildingAt(2 impww 13 56 dummy_msc)
+AddBuildingAt(1 impww 40 68 dummy_msc)
+AddBuildingAt(1163 impww 12 15 dummy_msc)
+AddBuildingAt(1164 impww 9 15 dummy_msc)
+AddBuildingAt(1165 impww 15 24 dummy_msc)
+AddBuildingAt(1166 impww 15 27 dummy_msc)
+AddBuildingAt(1167 impww 24 21 dummy_msc)
+AddBuildingAt(1168 impww 27 21 dummy_msc)
+AddBuildingAt(1169 impww 21 12 dummy_msc)
+AddBuildingAt(1170 impww 21 9 dummy_msc)
+AddBuildingAt(1171 impww 104 61 dummy_msc)
+AddBuildingAt(1172 impww 107 61 dummy_msc)
+AddBuildingAt(1173 impww 101 52 dummy_msc)
+AddBuildingAt(1174 impww 101 49 dummy_msc)
+AddBuildingAt(1179 impww 92 55 dummy_msc)
+AddBuildingAt(1180 impww 89 55 dummy_msc)
+AddBuildingAt(1181 impww 95 64 dummy_msc)
+AddBuildingAt(1182 impww 95 67 dummy_msc)
+AddBuildingAt(1185 impww 60 35 dummy_msc)
+AddBuildingAt(1186 impww 56 41 dummy_msc)
+AddBuildingAt(1212 impww 19 74 dummy_msc)
+AddBuildingAt(1214 impww 96 7 dummy_msc)
+;
+; *** Thing (overlay) Declarations
+;
+;
+; Overlays
+;
+AddThingAt(1162 tree1 70 48)
+AddThingAt(1156 tree4 72 42)
+AddThingAt(1135 tree4 64 45)
+AddThingAt(1111 tree1 56 39)
+AddThingAt(1108 tree3 64 39)
+AddThingAt(1101 tree4 58 36)
+AddThingAt(1097 tree1 53 35)
+AddThingAt(1093 tree3 48 36)
+AddThingAt(1078 tree4 54 17)
+AddThingAt(1073 tree1 54 16)
+AddThingAt(1069 tree1 58 13)
+AddThingAt(1065 tree4 60 11)
+AddThingAt(1062 tree1 63 8)
+AddThingAt(1054 tree4 64 7)
+AddThingAt(1051 tree3 65 5)
+AddThingAt(1044 tree4 67 4)
+AddThingAt(1039 tree1 71 3)
+AddThingAt(1033 tree1 72 4)
+AddThingAt(1030 tree4 76 4)
+AddThingAt(1026 tree3 81 4)
+AddThingAt(1023 tree1 81 6)
+AddThingAt(1020 tree4 83 10)
+AddThingAt(1015 tree1 81 11)
+AddThingAt(1010 tree1 80 14)
+AddThingAt(1004 tree4 68 26)
+AddThingAt(1000 tree3 70 26)
+AddThingAt(994 tree4 73 28)
+AddThingAt(987 tree4 74 29)
+AddThingAt(982 tree3 78 32)
+AddThingAt(979 tree3 81 32)
+AddThingAt(975 tree3 83 31)
+AddThingAt(970 tree1 84 30)
+AddThingAt(966 tree4 87 28)
+AddThingAt(962 tree3 90 25)
+AddThingAt(954 tree4 89 26)
+AddThingAt(947 tree1 92 24)
+AddThingAt(943 tree3 95 23)
+AddThingAt(937 tree3 96 23)
+AddThingAt(931 tree4 98 22)
+AddThingAt(928 tree3 104 21)
+AddThingAt(920 tree3 101 21)
+AddThingAt(915 tree4 104 20)
+AddThingAt(912 tree4 106 21)
+AddThingAt(906 tree4 109 23)
+AddThingAt(901 tree1 111 28)
+AddThingAt(897 tree3 112 30)
+AddThingAt(890 tree1 111 32)
+AddThingAt(884 tree3 109 34)
+AddThingAt(879 tree1 108 35)
+AddThingAt(875 tree3 113 43)
+AddThingAt(867 tree1 112 43)
+AddThingAt(861 tree4 114 43)
+AddThingAt(855 tree1 116 45)
+AddThingAt(850 tree1 119 45)
+AddThingAt(843 tree1 77 76)
+AddThingAt(819 tree4 79 78)
+AddThingAt(805 tree3 80 79)
+AddThingAt(796 tree3 78 78)
+AddThingAt(781 tree3 75 68)
+AddThingAt(777 tree1 73 69)
+AddThingAt(773 tree1 73 65)
+AddThingAt(770 tree4 73 63)
+AddThingAt(765 tree4 75 38)
+AddThingAt(760 tree1 77 39)
+AddThingAt(755 tree1 77 44)
+AddThingAt(750 tree4 79 44)
+AddThingAt(746 tree1 76 48)
+AddThingAt(742 tree4 78 50)
+AddThingAt(739 tree3 78 51)
+AddThingAt(736 tree3 75 54)
+AddThingAt(730 tree1 72 55)
+AddThingAt(725 tree3 62 54)
+AddThingAt(721 tree4 62 55)
+AddThingAt(716 tree3 59 62)
+AddThingAt(711 tree1 54 66)
+AddThingAt(707 tree4 52 68)
+AddThingAt(703 tree4 51 70)
+AddThingAt(698 tree3 50 72)
+AddThingAt(691 tree3 47 71)
+AddThingAt(687 tree3 44 73)
+AddThingAt(682 tree3 42 75)
+AddThingAt(680 tree1 39 74)
+AddThingAt(674 tree3 36 74)
+AddThingAt(672 tree4 34 69)
+AddThingAt(648 tree1 33 69)
+AddThingAt(643 tree3 34 71)
+AddThingAt(636 tree1 34 66)
+AddThingAt(630 tree3 48 60)
+AddThingAt(625 tree1 49 59)
+AddThingAt(618 tree4 50 56)
+AddThingAt(612 tree3 48 53)
+AddThingAt(601 tree1 49 55)
+AddThingAt(588 tree3 46 52)
+AddThingAt(586 tree1 43 50)
+AddThingAt(581 tree1 41 49)
+AddThingAt(577 tree1 37 50)
+AddThingAt(571 tree4 34 50)
+AddThingAt(566 tree4 30 53)
+AddThingAt(564 tree4 31 54)
+AddThingAt(558 tree3 29 54)
+AddThingAt(555 tree4 26 57)
+AddThingAt(553 tree1 22 60)
+AddThingAt(550 tree3 17 63)
+AddThingAt(548 tree3 14 62)
+AddThingAt(543 tree4 9 65)
+AddThingAt(538 tree1 10 62)
+AddThingAt(536 tree4 7 60)
+AddThingAt(531 tree3 6 58)
+AddThingAt(530 tree3 7 55)
+AddThingAt(515 tree4 7 44)
+AddThingAt(507 tree4 5 44)
+AddThingAt(501 tree4 4 41)
+AddThingAt(497 tree4 2 40)
+AddThingAt(491 tree1 2 41)
+AddThingAt(486 tree3 47 45)
+AddThingAt(485 tree1 46 45)
+AddThingAt(482 tree1 43 43)
+AddThingAt(478 tree4 43 41)
+AddThingAt(474 tree4 41 39)
+AddThingAt(469 tree3 40 37)
+AddThingAt(463 tree4 41 35)
+AddThingAt(458 tree3 41 32)
+AddThingAt(452 tree4 43 29)
+AddThingAt(448 tree1 44 28)
+AddThingAt(443 tree4 45 27)
+AddThingAt(439 tree4 46 26)
+AddThingAt(436 tree1 46 19)
+AddThingAt(429 tree1 43 18)
+AddThingAt(423 tree3 41 18)
+AddThingAt(419 tree4 39 15)
+AddThingAt(415 tree3 37 14)
+AddThingAt(410 tree4 37 12)
+AddThingAt(403 tree1 35 5)
+AddThingAt(401 tree3 35 3)
+AddThingAt(399 tree3 32 2)
+AddThingAt(395 tree4 34 4)

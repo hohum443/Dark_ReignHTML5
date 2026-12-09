@@ -1,0 +1,23 @@
+DefineEndCondTree( Time_Limit )
+{
+  DefineCondState()
+  {
+    DefineCondition( 0 0 0 0 FileName  )
+    {
+      CritKillAll()
+      ;; Criteria
+    }
+    DefineCondition( 0 0 0 0 FileName )
+    {
+      CritDestroyBuilding()
+      {
+        3101 
+        ;; Building_ID
+      }
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ;; State
+}

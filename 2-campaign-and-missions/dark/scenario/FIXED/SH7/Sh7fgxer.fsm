@@ -1,0 +1,54 @@
+DefineAICondTree()
+{
+  DefineCondState()
+  {
+    SetAIPFile( Sh7fgx.aip  )
+    DefineCondition( 2 0 0 0 FileName  )
+    {
+      ; Comment 
+      CritONCE()
+      {
+        CritTimerGame( 60000 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    DefineCondition( 3 0 0 0 FileName  )
+    {
+      CritONCE()
+      {
+        CritTimerGame( 70000 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; sTATE 2 launches an attack on the players base 
+  DefineCondState()
+  {
+    TriggerSpecialForces( 800 3092 )
+    DefineCondition( 1 0 0 0 FileName  )
+    {
+      CritTimer( 15 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 3 attacks the open second well 
+  DefineCondState()
+  {
+    BonusCredits( 5 15000 )
+    DefineCondition( 1 0 0 0 FileName  )
+    {
+      CritTimer( 15 )
+      ;; Criteria
+    }
+    TriggerSpecialForces( 700 7357 )
+    ;; State_Actions
+  }
+
+  ;; State
+}

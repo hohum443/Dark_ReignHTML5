@@ -1,0 +1,19 @@
+; Tribewar
+
+CreateMsg("MSG_WARPARTY")
+{
+  GetMLString(0)
+}
+CreateMsg("MSG_WARPARTY2")
+{
+  GetMLString(0)
+}
+CreateMsg("MSG_GRAYGRENDEL")
+{
+  GetMLString(0)
+}
+CreateMsg("GXCRDOC0.WAV")
+{
+  SetSound("GXCRDOC0.WAV")
+  QueueSound()
+}

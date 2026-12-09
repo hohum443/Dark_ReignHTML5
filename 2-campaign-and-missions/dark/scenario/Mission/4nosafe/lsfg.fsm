@@ -1,0 +1,37 @@
+; FSM File for Freedom Gaurd, that inf/hunter rushes then changes over to shocks/arty/planes
+DefineAICondTree()
+{
+  ; Inf/Hunter Rush Till We get Lev2 AP, then go for shocks/arty/planes
+  DefineCondState()
+  {
+    SetAIPFile(lsfg.aip)
+    ; onc we get a level two ap then switch over to tanks and such
+    DefineCondition(2 0 0 50 "youwin1.txt")
+    {      
+      CritBuildBuilding(fc2 0 1)
+    }
+    ; Timer shit to make sure we dont get stale
+    DefineCondition(2 0 0 0 "timeout")
+    {
+     CritTimerGame( 5500 )
+    }
+  }
+
+  ; Have lev2 everything now, lets make some defense and some other shit
+  DefineCondState()
+  {
+    ; loose our second level ap, then switch back to infantry
+    DefineCondition(1 0 0 50 "youwin1.txt")
+    {      
+      CritNOT() {
+       CritBuildBuilding(fc2 0 1)
+      }
+    }
+    ; Timer shit to make sure we dont get stale
+    DefineCondition(1 0 0 0 "timeout")
+    {
+     CritTimerGame( 5500 )
+    }
+    SetAIPFile(lsfg2.aip)
+  }
+}

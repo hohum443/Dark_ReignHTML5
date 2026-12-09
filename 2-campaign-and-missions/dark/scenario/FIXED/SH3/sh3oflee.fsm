@@ -1,0 +1,150 @@
+DefineAICondTree()
+{
+  ; State 1 - set aip and trigger timer, alarm, and message 
+  DefineCondState()
+  {
+    SetAIPFile( sh3oflee.aip  )
+    ; trigger timer 
+    DefineCondition( 2 0 0 0 FileName  )
+    {
+      CritTimer( 6800 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 2 - Send out first android, and trigger timer 
+  DefineCondState()
+  {
+    TriggerSpecialForces( 9999 579 )
+    DefineCondition( 3 0 0 0 FileName  )
+    {
+      CritTimer( 5400 )
+      ;; Criteria
+    }
+    TriggerMessage( MSG_FLEEINGANDROID  )
+    TriggerMessage( GXEVAOC0  )
+    TriggerMessage( gvcomal3 )
+    ;; State_Actions
+  }
+
+  ; State 3 - release 2nd android, trigger timer 
+  DefineCondState()
+  {
+    TriggerSpecialForces( 9998 581 )
+    DefineCondition( 4 0 0 0 FileName  )
+    {
+      CritTimer( 5400 )
+      ;; Criteria
+    }
+    TriggerMessage( MSG_FLEEINGANDROID  )
+    TriggerMessage( GXEVAOC0  )
+    AdjustRegionPri( 636 70 400 800 )
+    TriggerMessage( gvcomal3 )
+    ;; State_Actions
+  }
+
+  ; State 4 - release 3rd android, trigger timer 
+  DefineCondState()
+  {
+    TriggerSpecialForces( 9997 582 )
+    DefineCondition( 5 0 0 0 FileName  )
+    {
+      CritTimer( 4800 )
+      ;; Criteria
+    }
+    TriggerMessage( MSG_FLEEINGANDROID  )
+    TriggerMessage( GXEVAOC0  )
+    AdjustRegionPri( 636 0 0 0 )
+    AdjustRegionPri( 637 100 400 800 )
+    TriggerMessage( gvcomal3 )
+    ;; State_Actions
+  }
+
+  ; State 5 - release 4th android, trigger timer 
+  DefineCondState()
+  {
+    TriggerSpecialForces( 9996 583 )
+    DefineCondition( 6 0 0 0 FileName  )
+    {
+      CritTimer( 4200 )
+      ;; Criteria
+    }
+    TriggerMessage( MSG_FLEEINGANDROID  )
+    TriggerMessage( GXEVAOC0  )
+    AdjustRegionPri( 637 0 0 0 )
+    AdjustRegionPri( 638 100 400 800 )
+    TriggerMessage( gvcomal3 )
+    ;; State_Actions
+  }
+
+  ; State 6 - release 5th android, trigger timer 
+  DefineCondState()
+  {
+    TriggerSpecialForces( 9995 584 )
+    DefineCondition( 7 0 0 0 FileName  )
+    {
+      CritTimer( 4000 )
+      ;; Criteria
+    }
+    TriggerMessage( MSG_FLEEINGANDROID  )
+    TriggerMessage( GXEVAOC0  )
+    AdjustRegionPri( 638 0 0 0 )
+    AdjustRegionPri( 639 100 400 800 )
+    TriggerMessage( gvcomal3 )
+    ;; State_Actions
+  }
+
+  ; State 7 - release last android 
+  DefineCondState()
+  {
+    TriggerSpecialForces( 9994 585 )
+    TriggerMessage( MSG_FLEEINGANDROID  )
+    TriggerMessage( GXEVAOC0  )
+    AdjustRegionPri( 639 0 0 0 )
+    ; go to state 8 if player enters base 
+    DefineCondition( 8 0 0 0 FileName  )
+    {
+      CritOR()
+      {
+        CritEnemyInRegion( 10299 )
+        CritEnemyInRegion( 10300 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    TriggerMessage( gvcomal3 )
+    ;; State_Actions
+  }
+
+  ; State 8 - go to state 9 if still in base 
+  DefineCondState()
+  {
+    DefineCondition( 9 0 0 0 FileName  )
+    {
+      CritOR()
+      {
+        CritAND()
+        {
+          CritEnemyInRegion( 10299 )
+          CritTimer( 150 )
+          ;; Criteria
+        }
+        CritEnemyInRegion( 10300 )
+        CritTimer( 150 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 9 - release crazed adroids 
+  DefineCondState()
+  {
+    ReleaseSpecialForces( 8888 )
+    ;; State_Actions
+  }
+
+  ;; State
+}

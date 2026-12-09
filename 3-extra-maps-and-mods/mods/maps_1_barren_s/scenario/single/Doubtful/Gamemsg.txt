@@ -1,0 +1,120 @@
+CreateMsg("Bbegin")
+{
+  SetSound("gxklxoc0.wav")
+  QueueSound()
+  SetSfxType(SFX)
+  GetMLString(1)
+}
+
+CreateMsg("Bexchangea")
+{
+  SetSound("gxklxoc0.wav")
+  QueueSound()
+  SetSfxType(SFX)
+  GetMLString(1)
+}
+
+
+CreateMsg("Btreacherya")
+{
+  SetSound("gxklxoc0.wav")
+  QueueSound()
+  SetSfxType(SFX)
+  GetMLString(1)
+}
+
+CreateMsg("Btreacheryb")
+{
+  GetMLString(0)
+}
+
+CreateMsg("Btrandesta")
+{
+  SetSound("gxklxoc0.wav")
+  QueueSound()
+  SetSfxType(SFX)
+  GetMLString(1)
+}
+
+CreateMsg("Btrandestb")
+{
+  GetMLString(0)
+}
+
+CreateMsg("Btrandestc")
+{
+  GetMLString(0)
+}
+
+CreateMsg("Btrandestd")
+{
+  GetMLString(0)
+}
+
+CreateMsg("Bsbdesta")
+{
+  SetSound("gxklxoc0.wav")
+  QueueSound()
+  SetSfxType(SFX)
+  GetMLString(1)
+}
+
+CreateMsg("Bsbdestb")
+{
+  GetMLString(0)
+}
+
+CreateMsg("Bcinbasea")
+{
+  SetSound("gxklxoc0.wav")
+  QueueSound()
+  SetSfxType(SFX)
+  GetMLString(1)
+}
+
+CreateMsg("Bcinbaseb")
+{
+  GetMLString(0)
+}
+
+CreateMsg("Bcinbasec")
+{
+  GetMLString(0)
+}
+
+CreateMsg("Bcinbased")
+{
+  GetMLString(0)
+}
+
+CreateMsg("Bout")
+{
+  SetSound("gxklxoc0.wav")
+  QueueSound()
+  SetSfxType(SFX)
+  GetMLString(1)
+}
+
+CreateMsg("Btach")
+{
+  SetSound("gxklxoc0.wav")
+  QueueSound()
+  SetSfxType(SFX)
+  GetMLString(1)
+}
+
+CreateMsg("Bconst")
+{
+  SetSound("gxklxoc0.wav")
+  QueueSound()
+  SetSfxType(SFX)
+  GetMLString(1)
+}
+
+CreateMsg("S11")
+{
+  SetSound("gxklxoc0.wav")
+  QueueSound()
+  SetSfxType(SFX)
+  GetMLString(1)
+}

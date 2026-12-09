@@ -1,0 +1,79 @@
+;; FREEDOM GUARD Camera Tower
+
+DefineBuildingType(goo)
+{
+  SetBuildingImages(nccam1l0.spr tccam1l0.spr bccammn0.spr)
+  SetDescription(goo)
+  SetRequirements {
+    SetType(100689569579810)
+    SetPrereqs(10002)
+    SetMaker(11)
+    SetEquivalence(1017)
+    SetTechLevel(50)
+  }
+  NeedResource(2 50)
+  SetSide(3)
+;  SetEquivalentBuilding(impca)
+  SetRepairCost(10 8)
+  SetHitpoints(150 1)
+  SetSeeingRange(16)
+  SetSeeingHeight(3)
+  SetCost(200 6)
+  SetSell(100 3)
+  SetShadowImage(bccamsh0.spr)
+  MakesCrater(0)
+  IsNotBuilderEater()
+  IsBuiltFromEdge()
+  SetVulnerability(BuildingArmour 100)
+  ActivePart(CameraTower 14 11 none 0 0 none 0 0 none 0 0)
+  SetHealthExplosion(80 building_80_explosion)
+  SetHealthExplosion(60 building_60_explosion)
+  ;SetHealthExplosion(33 building_33_explosion)
+  SetHealthExplosion(0 building_0_explosion)
+  SetRepairActionIndicator(repairgraphic)
+  SetDeathSfx(gxexpoc2.wav)
+  SetForbiddenException()
+}
+
+;; FREEDOM GUARD Laser Turret
+
+DefineBuildingType(Coree)
+{
+  SetBuildingImages(nfgdt1l0.spr tfgdt1l0.spr bfgdtmn0.spr)
+  SetDescription(Coree)
+  SetRequirements {
+    SetType(5765753)
+    SetPrereqs(10003)
+    SetMaker(1005)
+    SetEquivalence(1012)
+    SetTechLevel(40)
+  }
+  SetEfficiencyResource{
+    (10 0)
+    (100 90)
+  }
+  NeedResource(2 100)
+  SetSide(0)
+;  SetEquivalentBuilding(ig)
+  SetBay(1 1)
+  SetRepairCost(10 8)
+  SetHitpoints(1250 1)
+  SetSeeingRange(8)
+  SetSeeingHeight(1)
+  SetCost(3500 40)
+  SetSell(250 7)
+  SetShadowImage(bfgdtsh0.spr)
+  MakesCrater(0)
+  ActivePart(Ohm 25 13 none 0 0 none 0 0 none 0 0)
+  SetTransportUnit(FGBaseMover 15 30)
+  SetVulnerability(BuildingArmour 100)
+  SetHealthExplosion(80 building_80_explosion)
+  SetHealthExplosion(60 building_60_explosion)
+  ;SetHealthExplosion(33 building_33_explosion)
+  SetHealthExplosion(0 building_0_explosion)
+  SetRepairActionIndicator(repairgraphic)
+  SetDeathSfx(gxexpoc1.wav)
+  SetForbiddenRange (8)
+  SetForbiddenException()
+}
+

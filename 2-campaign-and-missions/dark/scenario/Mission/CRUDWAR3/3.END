@@ -1,0 +1,84 @@
+DefineEndCondTree( Time_Limit )
+{
+  DefineCondState()
+  {
+    SetAlliance( 0 2 2 2 2 2 1 0 )
+    DefineCondition( 6 0 0 0 FileName  )
+    {
+      CritTimer( 400 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  DefineCondState()
+  {
+    SetAlliance( 0 2 2 2 2 2 0 0 )
+    ReleaseSpecialForces( 1 )
+    DefineCondition( 3 0 0 0 FileName  )
+    {
+      CritDestroyUnit()
+      {
+        4887 
+        1000585 
+        1000589 
+        1000593 
+        1000597 
+        ;; Unit_ID
+      }
+      ;; Criteria
+    }
+    TriggerMessage( three  )
+    TriggerMessage( four  )
+    ;; State_Actions
+  }
+
+  DefineCondState()
+  {
+    DefineCondition( 4 0 0 0 FileName  )
+    {
+      CritTimer( 250 )
+      ;; Criteria
+    }
+    TriggerMessage( five  )
+    TriggerMessage( six  )
+    ;; State_Actions
+  }
+
+  DefineCondState()
+  {
+    SetAlliance( 0 0 2 0 0 0 0 0 )
+    DefineCondition( 5 0 0 0 FileName  )
+    {
+      CritTimer( 200 )
+      ;; Criteria
+    }
+    TriggerMessage( seven  )
+    ;; State_Actions
+  }
+
+  DefineCondState()
+  {
+    SetAlliance( 0 0 2 0 0 0 1 1 )
+    DefineCondition( 0 0 0 0 FileName  )
+    {
+      CritKillAll()
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  DefineCondState()
+  {
+    DefineCondition( 2 0 0 0 FileName  )
+    {
+      CritDestroyEnemyBuildings( 100 )
+      ;; Criteria
+    }
+    TriggerMessage( one  )
+    TriggerMessage( two  )
+    ;; State_Actions
+  }
+
+  ;; State
+}

@@ -1,0 +1,78 @@
+; Sample Building Type Definition
+;
+;DefineBuildingType(building_identifier)
+;{
+;  SetBuildingImages(i1.spr i2.spr i3.spr)   ;; Building Images
+;  SetDescription(description)               ;; Description of the building
+;  SetRequirements {                         ;; Requirements to create this building
+;    SetType(1)                              ;; Prerequisite type of this building (0 is reserved, don't use it!)
+;    SetPrereqs(2 3 4)                       ;; Prerequisites to build this building type
+;    SetMaker(5 6)                           ;; Prereq types of units which can build this building type
+;    SetEquivalence(1000)                    ;; Equivalency id to which this building belongs (optional)
+;  }
+;  SetEfficiencyResource{                    ;; Efficiency based upon resources
+;    (10 0)                                  ;; ( Efficiency @ Resource ) Lower End
+;    (100 90)                                ;; ( Efficiency @ Resource ) Top End
+;  }
+;  NeedResource(2 10)                       ;; Needs 10 units of resource 2 to function
+;  SetSide(0)                                ;; Side of this Building type
+;  SetCPULoad(10)                            ;; Load this Building type places on the CPU
+;  SetBay(2 2)                               ;; Location of the Bay in this building type
+;  SetRepairCost(50 10)                      ;; The cost of repairing this building type
+;  SetHitpoints(1800 1)                      ;; The maximum hitpoints of this building type
+;  SetSeeingRange(12)                        ;; Radius in tiles for a building to see
+;  SetSeeingHeight(1)                        ;; Height for a building to see from
+;  SetCost(4000 40)                          ;; Cost of construction and time it takes to build
+;  SetSell(3000 30)                          ;; Maximum price for selling and the time it takes to sell
+;  CanMake()                                 ;; This building can make units
+;  MakesCrater(2)                            ;; The crater made when this building gets destroyed
+;  SetVulnerability(BuildingArmour 100)      ;; The armour class of this building
+;  SetHealthExplosion(75 building_stage1_explosion) ;; The explosion/smoke/flames for various stages of health
+;  SetHealthExplosion(50 building_stage2_explosion)
+;  SetHealthExplosion(25 building_stage3_explosion)
+;  SetHealthExplosion(0  building_death_explosion)
+;}
+
+
+;; TOGRAN FREEDOM GUARD Heavy Rail Platform
+
+DefineBuildingType(tfa2)
+{
+  SetBuildingImages(nfagt1l0.spr tfagt1l0.spr bfagtmn0.spr)
+  SetDescription(FGHLP)
+  SetRequirements {
+    SetType(940021)
+    SetPrereqs(40003)
+    SetMaker(40500)
+    SetEquivalence(2009)
+    SetTechLevel(6)
+  }
+  SetEfficiencyResource{
+    (10 0)
+    (100 90)
+  }
+  NeedResource(2 100)
+  SetSide(3)
+;  SetEquivalentBuilding(ia)
+  SetBay(1 1)
+  SetRepairCost(10 8)
+  SetHitpoints(1100 1)
+  SetSeeingRange(12)
+  SetSeeingHeight(1)
+  SetCost(12000 91)
+  SetSell(850 25)
+  MakesCrater(3)
+  SetShadowImage(bfagtsh0.spr)
+  ActivePart(Tank 35 30 Tank 35 10 FGAdvancedGuardTower 23 18 FGAdvancedGuardTower 46 18 )
+  SetTransportUnit(FGBaseMover 15 30)
+  SetVulnerability(BuildingArmour 100)
+  SetHealthExplosion(80 building_80_explosion)
+  SetHealthExplosion(60 building_60_explosion)
+  SetHealthExplosion(33 building_33_explosion)
+  SetHealthExplosion(0 building_0_explosion)
+  SetRepairActionIndicator(repairgraphic)
+  SetDeathSfx(gxexpoc1.wav)
+  SetForbiddenRange (12)
+  SetForbiddenException()
+}
+

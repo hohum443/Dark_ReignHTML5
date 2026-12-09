@@ -1,0 +1,39 @@
+CreateMsg("S1")
+{
+  GetMLString(0)
+}
+
+CreateMsg("S2")
+{
+  GetMLString(0)
+}
+
+CreateMsg("S3a")
+{
+  GetMLString(0)
+}
+
+CreateMsg("S3b")
+{
+  GetMLString(0)
+}
+
+CreateMsg("S4a")
+{
+  GetMLString(0)
+}
+
+CreateMsg("S4b")
+{
+  GetMLString(0)
+}
+
+CreateMsg("S5a")
+{
+  GetMLString(0)
+}
+
+CreateMsg("S5b")
+{
+  GetMLString(0)
+}

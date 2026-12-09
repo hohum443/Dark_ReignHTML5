@@ -1,0 +1,28 @@
+DefineAICondTree()
+{
+Description("Togra: This AI will attack fast and HARD")
+  DefineCondState()
+  {
+    DefineCondition(2 0 0 50 "youwin1.txt")
+    {      
+      CritTimer(14000)
+    }
+    SetAIPFile(fury1.AIP)
+  }
+  DefineCondState()
+  {
+    DefineCondition(3 0 0 50 "youwin1.txt")
+    {
+      CritLessUnitsThanEnemy(100)
+    }
+    SetAIPFile(fury1.AIP)
+  }
+  DefineCondState()
+  {
+    DefineCondition(2 0 0 50 "youwin1.txt")
+    {
+      CritMoreUnitsThanEnemy(150)
+    }
+    SetAIPFile(fury1.AIP)
+  }
+}

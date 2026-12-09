@@ -1,0 +1,495 @@
+; SCENARIO .\dark\scenario\MULTI\2cxc\2cxc.scn
+; Built at 10:11:14, on Jun 29 1998;
+SetVersion(2)
+;
+;
+; *** The Terrain type
+;
+SetDefaultTerrain(Barren)
+;
+; *** Tech-level
+;
+SetTechLevel(100)
+;
+;Team information for team 0
+;
+SetTeam(0)
+{
+  SetTeamSide(0)    ; (0=FreedomGuard, 1=Imperium, 2=Togran)
+  SetGroup(0)
+  SetCredit(15000)
+  SetCPULoad(0)
+  SetStartLocation(378 1047)
+  SetAlliance(2 0 0 0 0 0 0 0)
+}
+
+;
+;Team information for team 1
+;
+SetTeam(1)
+{
+  SetTeamSide(0)    ; (0=FreedomGuard, 1=Imperium, 2=Togran)
+  SetGroup(1)
+  SetCredit(15000)
+  SetCPULoad(0)
+  SetStartLocation(1956 184)
+  SetAlliance(0 2 0 0 0 0 0 0)
+}
+
+;
+;Team information for team 2
+;
+SetTeam(2)
+{
+  SetTeamSide(0)    ; (0=FreedomGuard, 1=Imperium, 2=Togran)
+  SetGroup(2)
+  SetCredit(15000)
+  SetCPULoad(0)
+  SetAlliance(0 0 2 0 0 0 0 0)
+}
+
+;
+;Team information for team 3
+;
+SetTeam(3)
+{
+  SetTeamSide(0)    ; (0=FreedomGuard, 1=Imperium, 2=Togran)
+  SetGroup(3)
+  SetCredit(15000)
+  SetCPULoad(0)
+  SetAlliance(0 0 0 2 0 0 0 0)
+}
+
+;
+;Team information for team 4
+;
+SetTeam(4)
+{
+  SetTeamSide(0)    ; (0=FreedomGuard, 1=Imperium, 2=Togran)
+  SetGroup(4)
+  SetCredit(15000)
+  SetCPULoad(0)
+  SetAlliance(0 0 0 0 2 0 0 0)
+}
+
+;
+;Team information for team 5
+;
+SetTeam(5)
+{
+  SetTeamSide(0)    ; (0=FreedomGuard, 1=Imperium, 2=Togran)
+  SetGroup(5)
+  SetCredit(15000)
+  SetCPULoad(0)
+  SetAlliance(0 0 0 0 0 2 0 0)
+}
+
+;
+;Team information for team 6
+;
+SetTeam(6)
+{
+  SetTeamSide(0)    ; (0=FreedomGuard, 1=Imperium, 2=Togran)
+  SetGroup(6)
+  SetCredit(15000)
+  SetCPULoad(0)
+  SetAlliance(0 0 0 0 0 0 2 0)
+}
+
+;
+;Team information for team 7
+;
+SetTeam(7)
+{
+  SetTeamSide(0)    ; (0=FreedomGuard, 1=Imperium, 2=Togran)
+  SetGroup(7)
+  SetCredit(15000)
+  SetCPULoad(0)
+  SetAlliance(0 0 0 0 0 0 0 2)
+}
+
+;
+;Team information for team 8
+;
+SetTeam(8)
+{
+  SetTeamSide(2)    ; (0=FreedomGuard, 1=Imperium, 2=Togran)
+  SetGroup(8)
+  SetCredit(15000)
+  SetCPULoad(0)
+  SetAlliance(1 1 1 1 1 1 1 1)
+}
+
+;
+; *** Unit Declarations
+;
+;
+; Units for Team 0
+;
+SetDefaultTeam(0)
+PutUnitAt(326 FGConstructionCrew 13 40)
+PutUnitAt(328 FGConstructionCrew 13 43)
+PutUnitAt(330 FGConstructionCrew 13 46)
+;
+; Units for Team 1
+;
+SetDefaultTeam(1)
+PutUnitAt(314 FGConstructionCrew 80 4)
+PutUnitAt(316 FGConstructionCrew 80 8)
+PutUnitAt(318 FGConstructionCrew 80 11)
+;
+; Units for Team 2
+;
+SetDefaultTeam(2)
+;
+; Units for Team 3
+;
+SetDefaultTeam(3)
+;
+; Units for Team 4
+;
+SetDefaultTeam(4)
+;
+; Units for Team 5
+;
+SetDefaultTeam(5)
+;
+; Units for Team 6
+;
+SetDefaultTeam(6)
+;
+; Units for Team 7
+;
+SetDefaultTeam(7)
+;
+; Units for Team 8
+;
+SetDefaultTeam(8)
+;
+; *** Building Declarations
+;
+;
+; Buildings for Team 0
+;
+SetDefaultTeam(0)
+
+AddBuildingAt(323 fgca 22 42 dummy_msc)
+;
+; Buildings for Team 1
+;
+SetDefaultTeam(1)
+
+AddBuildingAt(320 fgca 86 6 dummy_msc)
+;
+; Buildings for Team 8
+;
+SetDefaultTeam(8)
+
+AddBuildingAt(0 impww 94 45 dummy_msc)
+AddBuildingAt(1 impmn 88 45 dummy_msc)
+AddBuildingAt(2 impww 82 3 dummy_msc)
+AddBuildingAt(3 impmn 82 11 dummy_msc)
+AddBuildingAt(4 impww 4 5 dummy_msc)
+AddBuildingAt(5 impmn 12 5 dummy_msc)
+AddBuildingAt(6 impww 15 45 dummy_msc)
+AddBuildingAt(7 impmn 15 39 dummy_msc)
+;
+; *** Thing (overlay) Declarations
+;
+;
+; Overlays
+;
+AddThingAt(8 clif2 1 47)
+AddThingAt(9 clif2 4 43)
+AddThingAt(10 clif2 6 43)
+AddThingAt(11 clif2 3 46)
+AddThingAt(12 clif2 7 47)
+AddThingAt(13 clif2 8 48)
+AddThingAt(14 clif2 3 43)
+AddThingAt(15 clif2 7 45)
+AddThingAt(16 clif2 4 45)
+AddThingAt(17 clif2 1 45)
+AddThingAt(18 clif2 8 45)
+AddThingAt(19 clif2 5 44)
+AddThingAt(20 clif2 6 45)
+AddThingAt(21 clif2 1 43)
+AddThingAt(22 clif2 4 47)
+AddThingAt(23 clif2 5 46)
+AddThingAt(24 clif2 2 46)
+AddThingAt(25 clif2 6 47)
+AddThingAt(26 clif2 3 48)
+AddThingAt(27 clif2 2 43)
+AddThingAt(28 clif2 7 43)
+AddThingAt(29 clif2 8 43)
+AddThingAt(30 clif2 2 48)
+AddThingAt(31 clif2 5 48)
+AddThingAt(32 clif2 5 42)
+AddThingAt(33 clif2 4 41)
+AddThingAt(34 clif2 3 41)
+AddThingAt(35 clif2 1 41)
+AddThingAt(36 clif2 7 40)
+AddThingAt(37 clif2 6 40)
+AddThingAt(38 clif2 8 40)
+AddThingAt(39 clif2 5 40)
+AddThingAt(40 clif2 4 39)
+AddThingAt(41 clif2 2 39)
+AddThingAt(42 clif2 7 38)
+AddThingAt(43 clif2 8 38)
+AddThingAt(44 clif2 1 39)
+AddThingAt(45 clif2 1 37)
+AddThingAt(46 clif2 5 37)
+AddThingAt(47 clif2 4 37)
+AddThingAt(48 clif2 6 36)
+AddThingAt(49 clif2 7 36)
+AddThingAt(50 clif2 3 39)
+AddThingAt(51 clif2 1 35)
+AddThingAt(52 clif2 2 35)
+AddThingAt(53 clif2 3 36)
+AddThingAt(54 clif2 5 35)
+AddThingAt(55 clif2 4 30)
+AddThingAt(56 clif2 7 31)
+AddThingAt(57 clif2 3 29)
+AddThingAt(58 clif2 6 32)
+AddThingAt(59 clif2 6 28)
+AddThingAt(60 clif2 2 33)
+AddThingAt(61 clif2 1 29)
+AddThingAt(62 clif2 1 32)
+AddThingAt(63 clif2 7 33)
+AddThingAt(64 clif2 4 28)
+AddThingAt(65 clif2 5 31)
+AddThingAt(66 clif2 4 34)
+AddThingAt(67 clif2 5 33)
+AddThingAt(68 clif2 2 28)
+AddThingAt(69 clif2 8 28)
+AddThingAt(70 clif2 5 28)
+AddThingAt(71 clif2 3 32)
+AddThingAt(72 clif2 2 31)
+AddThingAt(73 clif2 7 29)
+AddThingAt(74 clif2 3 34)
+AddThingAt(75 clif2 6 30)
+AddThingAt(76 clif2 2 37)
+AddThingAt(77 clif2 2 18)
+AddThingAt(78 clif2 6 17)
+AddThingAt(79 clif2 8 11)
+AddThingAt(80 clif2 9 18)
+AddThingAt(81 clif2 3 16)
+AddThingAt(82 clif2 8 14)
+AddThingAt(83 clif2 1 17)
+AddThingAt(84 clif2 6 15)
+AddThingAt(85 clif2 6 19)
+AddThingAt(86 clif2 7 11)
+AddThingAt(87 clif2 8 16)
+AddThingAt(88 clif2 3 18)
+AddThingAt(89 clif2 2 15)
+AddThingAt(90 clif2 1 14)
+AddThingAt(91 clif2 4 13)
+AddThingAt(92 clif2 4 10)
+AddThingAt(93 clif2 4 18)
+AddThingAt(94 clif2 6 10)
+AddThingAt(95 clif2 7 16)
+AddThingAt(96 clif2 5 13)
+AddThingAt(97 clif2 2 10)
+AddThingAt(98 clif2 5 18)
+AddThingAt(99 clif2 2 13)
+AddThingAt(100 clif2 1 11)
+AddThingAt(101 clif2 5 16)
+AddThingAt(102 clif2 4 16)
+AddThingAt(103 clif2 3 11)
+AddThingAt(104 clif2 7 19)
+AddThingAt(105 clif2 3 13)
+AddThingAt(106 clif2 5 10)
+AddThingAt(107 clif2 9 15)
+AddThingAt(108 clif2 8 18)
+AddThingAt(109 clif2 7 14)
+AddThingAt(110 clif2 9 10)
+AddThingAt(111 clif2 93 2)
+AddThingAt(112 clif2 91 7)
+AddThingAt(113 clif2 96 3)
+AddThingAt(114 clif2 90 5)
+AddThingAt(115 clif2 90 8)
+AddThingAt(116 clif2 95 5)
+AddThingAt(117 clif2 95 2)
+AddThingAt(118 clif2 93 7)
+AddThingAt(119 clif2 94 3)
+AddThingAt(120 clif2 92 7)
+AddThingAt(121 clif2 91 3)
+AddThingAt(122 clif2 99 4)
+AddThingAt(123 clif2 89 4)
+AddThingAt(124 clif2 99 8)
+AddThingAt(125 clif2 94 6)
+AddThingAt(126 clif2 95 7)
+AddThingAt(127 clif2 92 4)
+AddThingAt(128 clif2 98 4)
+AddThingAt(129 clif2 98 6)
+AddThingAt(130 clif2 97 2)
+AddThingAt(131 clif2 90 2)
+AddThingAt(132 clif2 97 7)
+AddThingAt(133 clif2 96 5)
+AddThingAt(134 clif2 93 4)
+AddThingAt(135 clif2 98 2)
+AddThingAt(136 clif2 89 8)
+AddThingAt(137 clif2 97 5)
+AddThingAt(138 clif2 96 8)
+AddThingAt(139 clif2 94 8)
+AddThingAt(140 clif2 98 8)
+AddThingAt(141 clif2 99 2)
+AddThingAt(142 clif2 91 5)
+AddThingAt(143 clif2 91 10)
+AddThingAt(144 clif2 95 9)
+AddThingAt(145 clif2 97 9)
+AddThingAt(146 clif2 92 10)
+AddThingAt(147 clif2 98 10)
+AddThingAt(148 clif2 92 2)
+AddThingAt(149 clif2 93 9)
+AddThingAt(150 clif2 93 13)
+AddThingAt(151 clif2 94 12)
+AddThingAt(152 clif2 92 14)
+AddThingAt(153 clif2 99 14)
+AddThingAt(154 clif2 93 11)
+AddThingAt(155 clif2 90 14)
+AddThingAt(156 clif2 89 12)
+AddThingAt(157 clif2 95 12)
+AddThingAt(158 clif2 99 12)
+AddThingAt(159 clif2 92 12)
+AddThingAt(160 clif2 91 12)
+AddThingAt(161 clif2 96 14)
+AddThingAt(162 clif2 94 10)
+AddThingAt(163 clif2 98 12)
+AddThingAt(164 clif2 97 13)
+AddThingAt(165 clif2 96 10)
+AddThingAt(166 clif2 96 12)
+AddThingAt(167 clif2 89 14)
+AddThingAt(168 clif2 90 12)
+AddThingAt(169 clif2 98 14)
+AddThingAt(170 clif2 91 15)
+AddThingAt(171 clif2 94 14)
+AddThingAt(172 clif2 89 6)
+AddThingAt(173 clif2 95 14)
+AddThingAt(174 clif2 89 10)
+AddThingAt(175 clif2 90 10)
+AddThingAt(176 clif2 99 16)
+AddThingAt(177 clif2 95 16)
+AddThingAt(178 clif2 90 34)
+AddThingAt(179 clif2 93 35)
+AddThingAt(180 clif2 96 34)
+AddThingAt(181 clif2 96 29)
+AddThingAt(182 clif2 93 29)
+AddThingAt(183 clif2 91 37)
+AddThingAt(184 clif2 95 39)
+AddThingAt(185 clif2 91 32)
+AddThingAt(186 clif2 92 29)
+AddThingAt(187 clif2 96 31)
+AddThingAt(188 clif2 89 31)
+AddThingAt(189 clif2 92 39)
+AddThingAt(190 clif2 95 36)
+AddThingAt(191 clif2 97 35)
+AddThingAt(192 clif2 99 35)
+AddThingAt(193 clif2 97 33)
+AddThingAt(194 clif2 98 34)
+AddThingAt(195 clif2 98 30)
+AddThingAt(196 clif2 96 36)
+AddThingAt(197 clif2 93 37)
+AddThingAt(198 clif2 92 31)
+AddThingAt(199 clif2 97 38)
+AddThingAt(200 clif2 95 30)
+AddThingAt(201 clif2 96 38)
+AddThingAt(202 clif2 94 31)
+AddThingAt(203 clif2 94 39)
+AddThingAt(204 clif2 99 33)
+AddThingAt(205 clif2 98 36)
+AddThingAt(206 clif2 98 38)
+AddThingAt(207 clif2 97 30)
+AddThingAt(208 clif2 92 36)
+AddThingAt(209 clif2 90 38)
+AddThingAt(210 clif2 92 34)
+AddThingAt(211 clif2 95 34)
+AddThingAt(212 clif2 93 32)
+AddThingAt(213 clif2 89 35)
+AddThingAt(214 clif2 99 37)
+AddThingAt(215 clif2 91 19)
+AddThingAt(216 clif2 93 19)
+AddThingAt(217 clif2 93 17)
+AddThingAt(218 clif2 94 16)
+AddThingAt(219 clif2 94 19)
+AddThingAt(220 clif2 92 19)
+AddThingAt(221 clif2 95 21)
+AddThingAt(222 clif2 96 16)
+AddThingAt(223 clif2 96 19)
+AddThingAt(224 clif2 89 18)
+AddThingAt(225 clif2 98 17)
+AddThingAt(226 clif2 97 19)
+AddThingAt(227 clif2 97 16)
+AddThingAt(228 clif2 98 19)
+AddThingAt(229 clif2 92 21)
+AddThingAt(230 clif2 90 19)
+AddThingAt(231 clif2 95 18)
+AddThingAt(232 clif2 94 21)
+AddThingAt(233 clif2 92 16)
+AddThingAt(234 clif2 90 17)
+AddThingAt(235 clif2 90 21)
+AddThingAt(236 clif2 96 21)
+AddThingAt(237 clif2 89 16)
+AddThingAt(238 clif2 97 21)
+AddThingAt(239 clif2 93 21)
+AddThingAt(240 clif2 89 21)
+AddThingAt(241 clif2 90 23)
+AddThingAt(242 clif2 95 26)
+AddThingAt(243 clif2 90 28)
+AddThingAt(244 clif2 99 29)
+AddThingAt(245 clif2 91 21)
+AddThingAt(246 clif2 93 27)
+AddThingAt(247 clif2 90 26)
+AddThingAt(248 clif2 95 28)
+AddThingAt(249 clif2 89 23)
+AddThingAt(250 clif2 94 29)
+AddThingAt(251 clif2 92 23)
+AddThingAt(252 clif2 91 23)
+AddThingAt(253 clif2 96 23)
+AddThingAt(254 clif2 94 25)
+AddThingAt(255 clif2 97 27)
+AddThingAt(256 clif2 96 27)
+AddThingAt(257 clif2 93 25)
+AddThingAt(258 clif2 97 23)
+AddThingAt(259 clif2 97 25)
+AddThingAt(260 clif2 98 24)
+AddThingAt(261 clif2 99 26)
+AddThingAt(262 clif2 98 22)
+AddThingAt(263 clif2 99 19)
+AddThingAt(264 clif2 92 26)
+AddThingAt(265 clif2 98 27)
+AddThingAt(266 clif2 99 24)
+AddThingAt(267 clif2 95 23)
+AddThingAt(268 clif2 94 27)
+AddThingAt(269 clif2 91 25)
+AddThingAt(270 clif2 93 23)
+AddThingAt(271 clif2 91 29)
+AddThingAt(272 clif2 89 29)
+AddThingAt(273 clif2 6 26)
+AddThingAt(274 clif2 3 20)
+AddThingAt(275 clif2 1 26)
+AddThingAt(276 clif2 8 26)
+AddThingAt(277 clif2 6 22)
+AddThingAt(278 clif2 3 26)
+AddThingAt(279 clif2 2 21)
+AddThingAt(280 clif2 9 20)
+AddThingAt(281 clif2 5 24)
+AddThingAt(282 clif2 7 22)
+AddThingAt(283 clif2 8 22)
+AddThingAt(284 clif2 9 24)
+AddThingAt(285 clif2 5 26)
+AddThingAt(286 clif2 9 27)
+AddThingAt(287 clif2 8 24)
+AddThingAt(288 clif2 5 22)
+AddThingAt(289 clif2 4 22)
+AddThingAt(290 clif2 2 25)
+AddThingAt(291 clif2 1 24)
+AddThingAt(292 clif2 3 23)
+AddThingAt(293 clif2 7 26)
+AddThingAt(294 clif2 7 24)
+AddThingAt(295 clif2 6 24)
+AddThingAt(296 clif2 4 26)
+AddThingAt(297 clif2 1 19)
+AddThingAt(298 clif2 2 23)
+AddThingAt(299 clif2 4 24)
+AddThingAt(300 clif2 5 20)
+AddThingAt(301 clif2 1 22)

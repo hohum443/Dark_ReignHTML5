@@ -1,0 +1,201 @@
+/**********************************************************************
+
+ SH1.aip
+
+ AUTO GENERATED - HAND EDIT AT YOUR OWN RISK
+
+**********************************************************************/
+
+#include "aipdef.h"
+
+
+// PRIORITIES
+
+
+// EDIT BOXES
+
+// 1 out of N strategic cycles, we'll find out a morphed spy!
+int infiltrator_period = 1;
+
+int ground_unit_threat = 10;
+int threat_priority = 10;
+int distance_priority = -1;
+int defend_buildings_priority = 10;
+int attack_enemy_base_priority = 10;
+int persistence_priority = 1;
+int exploration_priority = 1;
+int scripted_priority = 1;
+int single_use_group_priority = 1;
+int perimeter_priority = 10;
+int resource_priority = 5;
+int danger_priority = 200;
+int danger_diminishment = 1;
+double min_matching_force_ratio = 1.00;
+double max_matching_force_ratio = 2.00;
+int min_building_defense_force = 70;
+int max_building_defense_force = 70;
+int min_exploration_force = 70;
+int max_exploration_force = 70;
+int min_perimeter_force = 70;
+int max_perimeter_force = 70;
+int min_resource_force = 70;
+int max_resource_force = 70;
+int relaxation_cycles = 1;
+float relaxation_coefficient = 1.00;
+double generic_ground_ratio = 1.00;
+int recompute_strategy_period = 1;
+
+
+/////////////////////////////////////////////////////////////////////////////
+// ACCOUNTS
+
+/////////////////////////////////////////////////////////////////////////////
+
+UNIT_CONSTRUCTION_PROGRAM unit_construction_program[MAX_UCP_LENGTH];
+
+#DATA
+
+//   Which Account           BUDGET             BUDGET CAP
+//--------------------------------------------------------
+     "Slush",     UNLIMITED,                	UNLIMITED;
+     "Base",      50,                		300;
+     "Units",     50,                		3000;
+
+#END_DATA
+
+
+
+/////////////////////////////////////////////////////////////////////////////
+// ACCOUNT NOTES
+/////////////////////////////////////////////////////////////////////////////
+
+
+/////////////////////////////////////////////////////////////////////////////
+// Slush
+//
+ACCOUNT Slush[MAX_ACCOUNT_LENGTH];
+
+#DATA
+
+//  Priority     Item Name               Build Type                Build Amount
+//------------------------------------------------------------------------------
+    11,   "SHConstructionCrew",   NUMBER_TO_HAVE,            2;
+
+#END_DATA
+
+
+
+///////////////////////////////////////////////////////////////////////////////
+// BASE_BUILDING
+// --------------------
+// How do we want to go about building our base?
+
+ACCOUNT Base[MAX_ACCOUNT_LENGTH];
+
+#DATA
+
+//  Priority     Item Name              Build Type              Build Amount
+//--------------------------------------------------------------------
+
+    // the basic base - power and troop production
+
+    18,          "shpp",                   NUMBER_TO_HAVE,         1;
+    17,          "shu1",                   NUMBER_TO_HAVE,         1;
+    17,          "shnx",                   NUMBER_TO_HAVE,         1;
+
+
+    // factory level one,
+
+    16,          "shc1",                  NUMBER_TO_HAVE,         1;
+
+    // for the firestriker mad
+
+    15,          "shh2",                  NUMBER_TO_HAVE,         1;
+    15,          "shre",                  NUMBER_TO_HAVE,         1;
+
+    // for the tachyon tank
+
+    14,          "shpp",                  NUMBER_TO_HAVE,         2;
+    14,          "shg",                   NUMBER_TO_HAVE,         2;
+
+    // a defense point
+
+    13,          "sha",                   NUMBER_TO_HAVE,         1;
+    13,          "shc1",                  NUMBER_TO_HAVE,         2;
+
+    // air support facility
+
+    12,          "shu2",                  NUMBER_TO_HAVE,         1;
+    12,          "shar",                  NUMBER_TO_HAVE,         1;
+
+    // Base Defense facility
+
+    10,          "sha",                   NUMBER_TO_HAVE,         6;
+    10,          "shs",                   NUMBER_TO_HAVE,         6;
+    10,          "shpp",                  NUMBER_TO_HAVE,         3;
+
+#END_DATA
+  
+
+
+
+/////////////////////////////////////////////////////////////////////////////
+// Units
+//
+ACCOUNT Units[MAX_ACCOUNT_LENGTH];
+
+#DATA
+
+//  Priority     Item Name               Build Type                Build Amount
+//------------------------------------------------------------------------------
+    1,   "SHFireSupportMarine",   	RATIO_TO_BUILD,            10;
+    1,   "SHReaper",   			RATIO_TO_BUILD,            20;
+    1,   "SHHoverMarine",   		RATIO_TO_BUILD,            3;
+    1,   "SHFury",   			RATIO_TO_BUILD,            10;
+    1,   "SHShredder",   		RATIO_TO_BUILD,            3;
+    1,   "SHHades",   			RATIO_TO_BUILD,            1;
+    1,   "SHVTOL",   			RATIO_TO_BUILD,            1;
+
+#END_DATA
+
+
+
+/////////////////////////////////////////////////////////////////////////////
+// FORCE MATCHING
+
+/////////////////////////////////////////////////////////////////////////////
+FORCE_MATCHING My_Matchings[MAX_FORCE_MATCHING];
+
+#DATA
+
+// Unit Name                       Multiplier
+//-------------------------------------------
+#END_DATA
+
+
+///////////////////////////////////////////////////////////////////////////////
+// Unit Match-ups
+// --------------
+// When we see a unit of one of the following types, build the corresponding 
+// unit in the corresponding quantity
+UNIT_MATCH_UP My_Match_ups[MAX_BUILDINGS];
+
+#DATA
+
+// Enemy Unit           What to build           How many to build
+//------------------------------------------------------------------
+   
+   "FGX_Gant",          "SHReaper",      		1.5;
+   "FGXSkyBike",       	"SHVTOL",          	0.5;
+   "FGXDualSkyBike",   	"SHMAD",          	0.5;
+   "FGXSkyBike",       	"SHMAD",          	0.5;
+   "FGXDualSkyBike",   	"SHVTOL",          	0.5;
+   "SHReconSaucer",   	"SHFireSupportMarine",  0.5;
+   "FGXFreedomFighter", "SHShredder",          	0.2;
+   "SHReaper",        	"SHShredder",          	0.2;
+   "SHFireSupportMarine",   "SHShredder",      	0.2;
+
+
+#END_DATA
+
+

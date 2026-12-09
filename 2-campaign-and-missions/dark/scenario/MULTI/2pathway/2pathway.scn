@@ -1,0 +1,243 @@
+; SCENARIO .\dark\scenario\MULTI\2pathway\2pathway.scn
+; Built at 11:48:17, on Feb 13 1998;
+SetVersion(2)
+;
+;
+; *** The Terrain type
+;
+SetDefaultTerrain(Snow)
+;
+; *** Tech-level
+;
+SetTechLevel(100)
+;
+;Team information for team 0
+;
+SetTeam(0)
+{
+  SetTeamSide(0)    ; (0=FreedomGuard, 1=Imperium, 2=Togran)
+  SetGroup(0)
+  SetCredit(15000)
+  SetCPULoad(0)
+  SetStartLocation(116 211)
+  SetAlliance(2 0 0 0 0 0 0 0)
+}
+
+;
+;Team information for team 1
+;
+SetTeam(1)
+{
+  SetTeamSide(1)    ; (0=FreedomGuard, 1=Imperium, 2=Togran)
+  SetGroup(1)
+  SetCredit(15000)
+  SetCPULoad(0)
+  SetStartLocation(1383 1384)
+  SetAlliance(0 2 0 0 0 0 0 0)
+}
+
+;
+;Team information for team 2
+;
+SetTeam(2)
+{
+  SetTeamSide(0)    ; (0=FreedomGuard, 1=Imperium, 2=Togran)
+  SetGroup(2)
+  SetCredit(15000)
+  SetCPULoad(0)
+  SetAlliance(0 0 2 0 0 0 0 0)
+}
+
+;
+;Team information for team 3
+;
+SetTeam(3)
+{
+  SetTeamSide(0)    ; (0=FreedomGuard, 1=Imperium, 2=Togran)
+  SetGroup(3)
+  SetCredit(15000)
+  SetCPULoad(0)
+  SetAlliance(0 0 0 2 0 0 0 0)
+}
+
+;
+;Team information for team 4
+;
+SetTeam(4)
+{
+  SetTeamSide(0)    ; (0=FreedomGuard, 1=Imperium, 2=Togran)
+  SetGroup(4)
+  SetCredit(15000)
+  SetCPULoad(0)
+  SetAlliance(0 0 0 0 2 0 0 0)
+}
+
+;
+;Team information for team 5
+;
+SetTeam(5)
+{
+  SetTeamSide(0)    ; (0=FreedomGuard, 1=Imperium, 2=Togran)
+  SetGroup(5)
+  SetCredit(15000)
+  SetCPULoad(0)
+  SetAlliance(0 0 0 0 0 2 0 0)
+}
+
+;
+;Team information for team 6
+;
+SetTeam(6)
+{
+  SetTeamSide(0)    ; (0=FreedomGuard, 1=Imperium, 2=Togran)
+  SetGroup(6)
+  SetCredit(15000)
+  SetCPULoad(0)
+  SetAlliance(0 0 0 0 0 0 2 0)
+}
+
+;
+;Team information for team 7
+;
+SetTeam(7)
+{
+  SetTeamSide(0)    ; (0=FreedomGuard, 1=Imperium, 2=Togran)
+  SetGroup(7)
+  SetCredit(15000)
+  SetCPULoad(0)
+  SetAlliance(0 0 0 0 0 0 0 2)
+}
+
+;
+;Team information for team 8
+;
+SetTeam(8)
+{
+  SetTeamSide(2)    ; (0=FreedomGuard, 1=Imperium, 2=Togran)
+  SetGroup(8)
+  SetCredit(15000)
+  SetCPULoad(0)
+  SetAlliance(1 1 1 1 1 1 1 1)
+}
+
+;
+; *** Unit Declarations
+;
+;
+; Units for Team 0
+;
+SetDefaultTeam(0)
+PutUnitAt(97 FGConstructionCrew 3 5)
+PutUnitAt(99 FGConstructionCrew 8 8)
+PutUnitAt(103 FGConstructionCrew 4 13)
+;
+; Units for Team 1
+;
+SetDefaultTeam(1)
+PutUnitAt(111 IMPConstructionCrew 58 54)
+PutUnitAt(113 IMPConstructionCrew 54 58)
+PutUnitAt(115 IMPConstructionCrew 60 60)
+;
+; Units for Team 2
+;
+SetDefaultTeam(2)
+;
+; Units for Team 3
+;
+SetDefaultTeam(3)
+;
+; Units for Team 4
+;
+SetDefaultTeam(4)
+;
+; Units for Team 5
+;
+SetDefaultTeam(5)
+;
+; Units for Team 6
+;
+SetDefaultTeam(6)
+;
+; Units for Team 7
+;
+SetDefaultTeam(7)
+;
+; Units for Team 8
+;
+SetDefaultTeam(8)
+;
+; *** Building Declarations
+;
+;
+; Buildings for Team 8
+;
+SetDefaultTeam(8)
+
+AddBuildingAt(96 impww 9 56 dummy_msc)
+AddBuildingAt(14 impmn 3 15 dummy_msc)
+AddBuildingAt(13 impww 9 10 dummy_msc)
+AddBuildingAt(12 impmn 15 55 dummy_msc)
+AddBuildingAt(5 impww 33 35 dummy_msc)
+AddBuildingAt(4 impww 51 17 dummy_msc)
+AddBuildingAt(3 impmn 59 51 dummy_msc)
+AddBuildingAt(2 impww 51 58 dummy_msc)
+;
+; *** Thing (overlay) Declarations
+;
+;
+; Overlays
+;
+AddThingAt(95 tree5 4 59)
+AddThingAt(94 tree5 5 61)
+AddThingAt(93 tree5 4 62)
+AddThingAt(92 tree5 2 60)
+AddThingAt(91 tree6 1 63)
+AddThingAt(90 tree1 6 63)
+AddThingAt(89 tree3 2 57)
+AddThingAt(88 tree6 2 56)
+AddThingAt(87 tree6 3 58)
+AddThingAt(86 tree6 6 62)
+AddThingAt(85 tree6 4 58)
+AddThingAt(84 tree6 5 63)
+AddThingAt(83 tree3 7 63)
+AddThingAt(82 tree3 1 59)
+AddThingAt(81 tree2 4 61)
+AddThingAt(80 tree2 1 57)
+AddThingAt(79 rubble2 1 55)
+AddThingAt(78 rubble2 9 63)
+AddThingAt(77 rubble2 3 56)
+AddThingAt(76 rubble2 5 60)
+AddThingAt(75 rock4 2 58)
+AddThingAt(73 rock3 1 60)
+AddThingAt(72 rock2 4 63)
+AddThingAt(71 clif6 2 61)
+AddThingAt(70 plnt1 38 20)
+AddThingAt(69 plnt1 38 22)
+AddThingAt(67 plnt1 37 19)
+AddThingAt(66 plnt1 50 35)
+AddThingAt(64 plnt3 49 32)
+AddThingAt(63 plnt3 51 34)
+AddThingAt(61 plnt1 51 36)
+AddThingAt(55 plnt1 47 34)
+AddThingAt(54 rock1 48 33)
+AddThingAt(53 rock3 49 34)
+AddThingAt(52 rock6 50 32)
+AddThingAt(51 plnt1 48 31)
+AddThingAt(40 plnt1 45 8)
+AddThingAt(39 plnt1 46 3)
+AddThingAt(38 plnt1 42 7)
+AddThingAt(37 plnt1 39 5)
+AddThingAt(36 tree3 40 4)
+AddThingAt(34 plnt1 41 4)
+AddThingAt(33 tree4 45 6)
+AddThingAt(32 tree6 44 7)
+AddThingAt(31 tree6 45 4)
+AddThingAt(30 tree4 41 6)
+AddThingAt(29 tree4 43 5)
+AddThingAt(27 tree1 63 21)
+AddThingAt(25 plnt1 63 26)
+AddThingAt(23 plnt1 63 15)
+AddThingAt(22 plnt1 61 20)
+AddThingAt(19 tree3 62 24)
+AddThingAt(16 tree3 62 18)
+AddThingAt(15 tree4 63 19)

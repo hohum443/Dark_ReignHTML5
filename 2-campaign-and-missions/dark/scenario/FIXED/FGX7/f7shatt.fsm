@@ -1,0 +1,11 @@
+DefineAICondTree()
+{
+  DefineCondState()
+  {
+    SetAIPFile( f7shatt.aip  )
+    AdjustRegionPri( 10184 25 50 200 )
+    ;; State_Actions
+  }
+
+  ;; State
+}

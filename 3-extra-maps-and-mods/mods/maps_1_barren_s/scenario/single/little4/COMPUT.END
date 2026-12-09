@@ -1,0 +1,38 @@
+DefineEndCondTree( Time_Limit )
+{
+  DefineCondState()
+  {
+    DefineCondition( 0 0 0 0 FileName )
+    {
+      CritOR()
+      {
+        CritDestroyTeamBuildings( 2 90 )
+        CritDestroyBuilding()
+        {
+          380 
+          ;; Building_ID
+        }
+        CritDestroyBuilding()
+        {
+          852 
+          ;; Building_ID
+        }
+        CritDestroyBuilding()
+        {
+          853 
+          ;; Building_ID
+        }
+        CritDestroyBuilding()
+        {
+          854 
+          ;; Building_ID
+        }
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ;; State
+}

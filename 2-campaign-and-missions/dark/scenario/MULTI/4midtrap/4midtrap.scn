@@ -1,0 +1,297 @@
+; SCENARIO .\dark\scenario\MULTI\4midtrap\4midtrap.scn
+; Built at 10:11:14, on Jun 29 1998;
+SetVersion(2)
+;
+;
+; *** The Terrain type
+;
+SetDefaultTerrain(Jungle)
+;
+; *** Tech-level
+;
+SetTechLevel(100)
+;
+;Team information for team 0
+;
+SetTeam(0)
+{
+  SetTeamSide(0)    ; (0=FreedomGuard, 1=Imperium, 2=Togran)
+  SetGroup(0)
+  SetCredit(15000)
+  SetCPULoad(0)
+  SetStartLocation(790 658)
+  SetAlliance(2 0 0 0 0 0 0 0)
+}
+
+;
+;Team information for team 1
+;
+SetTeam(1)
+{
+  SetTeamSide(0)    ; (0=FreedomGuard, 1=Imperium, 2=Togran)
+  SetGroup(1)
+  SetCredit(15000)
+  SetCPULoad(0)
+  SetStartLocation(1148 662)
+  SetAlliance(0 2 0 0 0 0 0 0)
+}
+
+;
+;Team information for team 2
+;
+SetTeam(2)
+{
+  SetTeamSide(0)    ; (0=FreedomGuard, 1=Imperium, 2=Togran)
+  SetGroup(2)
+  SetCredit(15000)
+  SetCPULoad(0)
+  SetStartLocation(789 2188)
+  SetAlliance(0 0 2 0 0 0 0 0)
+}
+
+;
+;Team information for team 3
+;
+SetTeam(3)
+{
+  SetTeamSide(0)    ; (0=FreedomGuard, 1=Imperium, 2=Togran)
+  SetGroup(3)
+  SetCredit(15000)
+  SetCPULoad(0)
+  SetStartLocation(1142 2171)
+  SetAlliance(0 0 0 2 0 0 0 0)
+}
+
+;
+;Team information for team 4
+;
+SetTeam(4)
+{
+  SetTeamSide(0)    ; (0=FreedomGuard, 1=Imperium, 2=Togran)
+  SetGroup(4)
+  SetCredit(15000)
+  SetCPULoad(0)
+  SetAlliance(0 0 0 0 2 0 0 0)
+}
+
+;
+;Team information for team 5
+;
+SetTeam(5)
+{
+  SetTeamSide(0)    ; (0=FreedomGuard, 1=Imperium, 2=Togran)
+  SetGroup(5)
+  SetCredit(15000)
+  SetCPULoad(0)
+  SetAlliance(0 0 0 0 0 2 0 0)
+}
+
+;
+;Team information for team 6
+;
+SetTeam(6)
+{
+  SetTeamSide(0)    ; (0=FreedomGuard, 1=Imperium, 2=Togran)
+  SetGroup(6)
+  SetCredit(15000)
+  SetCPULoad(0)
+  SetAlliance(0 0 0 0 0 0 2 0)
+}
+
+;
+;Team information for team 7
+;
+SetTeam(7)
+{
+  SetTeamSide(0)    ; (0=FreedomGuard, 1=Imperium, 2=Togran)
+  SetGroup(7)
+  SetCredit(15000)
+  SetCPULoad(0)
+  SetAlliance(0 0 0 0 0 0 0 2)
+}
+
+;
+;Team information for team 8
+;
+SetTeam(8)
+{
+  SetTeamSide(2)    ; (0=FreedomGuard, 1=Imperium, 2=Togran)
+  SetGroup(8)
+  SetCredit(15000)
+  SetCPULoad(0)
+  SetAlliance(1 1 1 1 1 1 1 1)
+}
+
+;
+; *** Unit Declarations
+;
+;
+; Units for Team 0
+;
+SetDefaultTeam(0)
+PutUnitAt(414 FGConstructionCrew 32 25)
+PutUnitAt(416 FGConstructionCrew 30 27)
+PutUnitAt(418 FGConstructionCrew 33 29)
+;
+; Units for Team 1
+;
+SetDefaultTeam(1)
+PutUnitAt(420 FGConstructionCrew 48 25)
+PutUnitAt(424 FGConstructionCrew 49 28)
+PutUnitAt(422 FGConstructionCrew 46 27)
+;
+; Units for Team 2
+;
+SetDefaultTeam(2)
+PutUnitAt(426 FGConstructionCrew 33 89)
+PutUnitAt(428 FGConstructionCrew 31 91)
+PutUnitAt(430 FGConstructionCrew 34 92)
+;
+; Units for Team 3
+;
+SetDefaultTeam(3)
+PutUnitAt(432 FGConstructionCrew 47 88)
+PutUnitAt(434 FGConstructionCrew 46 91)
+PutUnitAt(436 FGConstructionCrew 49 90)
+;
+; Units for Team 4
+;
+SetDefaultTeam(4)
+;
+; Units for Team 5
+;
+SetDefaultTeam(5)
+;
+; Units for Team 6
+;
+SetDefaultTeam(6)
+;
+; Units for Team 7
+;
+SetDefaultTeam(7)
+;
+; Units for Team 8
+;
+SetDefaultTeam(8)
+;
+; *** Building Declarations
+;
+;
+; Buildings for Team 8
+;
+SetDefaultTeam(8)
+
+AddBuildingAt(296 impww 27 40 dummy_msc)
+AddBuildingAt(286 impww 43 40 dummy_msc)
+AddBuildingAt(285 impww 51 40 dummy_msc)
+AddBuildingAt(284 impww 36 40 dummy_msc)
+AddBuildingAt(283 impww 27 78 dummy_msc)
+AddBuildingAt(280 impww 51 78 dummy_msc)
+AddBuildingAt(278 impww 42 78 dummy_msc)
+AddBuildingAt(277 impww 36 78 dummy_msc)
+AddBuildingAt(16 impww 46 56 dummy_msc)
+AddBuildingAt(14 impww 46 62 dummy_msc)
+AddBuildingAt(12 impww 30 62 dummy_msc)
+AddBuildingAt(11 impww 30 56 dummy_msc)
+AddBuildingAt(9 impmn 34 13 dummy_msc)
+AddBuildingAt(8 impmn 42 13 dummy_msc)
+AddBuildingAt(7 impmn 35 105 dummy_msc)
+AddBuildingAt(6 impmn 43 105 dummy_msc)
+AddBuildingAt(5 impww 38 13 dummy_msc)
+AddBuildingAt(2 impww 39 105 dummy_msc)
+AddBuildingAt(549 impmn 38 62 dummy_msc)
+AddBuildingAt(550 impmn 38 56 dummy_msc)
+;
+; *** Thing (overlay) Declarations
+;
+;
+; Overlays
+;
+AddThingAt(438 clif2 33 60)
+AddThingAt(439 clif2 35 57)
+AddThingAt(442 clif2 38 54)
+AddThingAt(444 clif2 43 58)
+AddThingAt(445 clif2 40 65)
+AddThingAt(446 clif2 45 62)
+AddThingAt(447 clif2 37 60)
+AddThingAt(448 clif2 34 63)
+AddThingAt(450 clif2 35 66)
+AddThingAt(451 clif2 30 65)
+AddThingAt(452 clif2 29 59)
+AddThingAt(453 clif2 32 59)
+AddThingAt(454 clif2 27 58)
+AddThingAt(455 clif2 25 62)
+AddThingAt(456 clif2 28 63)
+AddThingAt(457 clif2 29 54)
+AddThingAt(458 clif2 32 54)
+AddThingAt(459 clif2 42 53)
+AddThingAt(460 clif2 45 59)
+AddThingAt(462 clif2 43 66)
+AddThingAt(463 clif2 49 59)
+AddThingAt(465 clif2 45 53)
+AddThingAt(466 clif2 45 56)
+AddThingAt(467 clif2 51 57)
+AddThingAt(468 clif2 51 64)
+AddThingAt(469 clif2 46 66)
+AddThingAt(471 clif2 49 65)
+AddThingAt(472 clif2 47 54)
+AddThingAt(474 clif2 57 62)
+AddThingAt(475 clif2 51 62)
+AddThingAt(477 clif2 56 58)
+AddThingAt(478 clif2 50 54)
+AddThingAt(480 clif2 53 60)
+AddThingAt(482 clif2 55 62)
+AddThingAt(484 clif2 23 60)
+AddThingAt(485 clif2 23 58)
+AddThingAt(488 clif2 26 56)
+AddThingAt(496 clif2 30 51)
+AddThingAt(497 clif2 32 50)
+AddThingAt(498 clif2 35 49)
+AddThingAt(500 clif2 36 53)
+AddThingAt(501 clif2 35 51)
+AddThingAt(502 clif2 40 52)
+AddThingAt(504 clif2 46 50)
+AddThingAt(505 clif2 42 50)
+AddThingAt(507 clif2 44 49)
+AddThingAt(508 clif2 38 50)
+AddThingAt(510 clif2 48 52)
+AddThingAt(511 clif2 51 52)
+AddThingAt(518 clif2 50 50)
+AddThingAt(520 clif2 37 70)
+AddThingAt(521 clif2 39 68)
+AddThingAt(522 clif2 37 66)
+AddThingAt(525 clif2 47 70)
+AddThingAt(528 clif2 49 68)
+AddThingAt(529 clif2 45 69)
+AddThingAt(530 clif2 42 69)
+AddThingAt(535 clif2 34 69)
+AddThingAt(536 clif2 32 66)
+AddThingAt(537 clif2 30 69)
+AddThingAt(538 clif2 32 70)
+AddThingAt(543 clif2 52 56)
+AddThingAt(544 clif2 55 55)
+AddThingAt(545 clif2 53 65)
+AddThingAt(546 clif2 27 66)
+AddThingAt(547 clif2 26 52)
+AddThingAt(548 clif2 24 55)
+AddThingAt(551 clif2 41 60)
+AddThingAt(552 clif2 43 63)
+AddThingAt(553 clif2 37 63)
+AddThingAt(554 clif2 41 56)
+AddThingAt(555 tree4 29 43)
+AddThingAt(556 tree3 27 40)
+AddThingAt(557 tree3 37 40)
+AddThingAt(558 tree1 36 43)
+AddThingAt(559 tree2 45 41)
+AddThingAt(560 plnt3 43 42)
+AddThingAt(561 tree3 28 78)
+AddThingAt(562 plnt3 29 79)
+AddThingAt(563 plnt3 28 80)
+AddThingAt(564 tree4 35 78)
+AddThingAt(565 tree2 38 79)
+AddThingAt(566 tree3 42 78)
+AddThingAt(567 tree6 44 79)
+AddThingAt(568 tree1 50 40)
+AddThingAt(569 tree6 53 41)
+AddThingAt(570 tree6 52 79)
+AddThingAt(571 tree5 51 80)

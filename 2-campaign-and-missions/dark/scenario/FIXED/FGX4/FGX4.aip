@@ -1,0 +1,149 @@
+/**********************************************************************
+
+ SH1.aip
+
+ AUTO GENERATED - HAND EDIT AT YOUR OWN RISK
+
+**********************************************************************/
+
+#include "aipdef.h"
+
+
+// PRIORITIES
+
+
+// EDIT BOXES
+int ground_unit_threat = 10;
+int threat_priority = 10;
+int distance_priority = -1;
+int defend_buildings_priority = 10;
+int attack_enemy_base_priority = 10;
+int persistence_priority = 1;
+int exploration_priority = 1;
+int scripted_priority = 1;
+int single_use_group_priority = 1;
+int perimeter_priority = 10;
+int resource_priority = 5;
+int danger_priority = 200;
+float danger_diminishment = .01;
+double min_matching_force_ratio = 1.00;
+double max_matching_force_ratio = 3.00;
+int min_building_defense_force = 70;
+int max_building_defense_force = 70;
+int min_exploration_force = 70;
+int max_exploration_force = 70;
+int min_perimeter_force = 70;
+int max_perimeter_force = 70;
+int min_resource_force = 70;
+int max_resource_force = 70;
+int relaxation_cycles = 1;
+float relaxation_coefficient = 1.00;
+double generic_ground_ratio = 1.00;
+int recompute_strategy_period = 1;
+
+
+/////////////////////////////////////////////////////////////////////////////
+// ACCOUNTS
+
+/////////////////////////////////////////////////////////////////////////////
+
+UNIT_CONSTRUCTION_PROGRAM unit_construction_program[MAX_UCP_LENGTH];
+
+#DATA
+
+//   Which Account           BUDGET             BUDGET CAP
+//--------------------------------------------------------
+     "Slush",     UNLIMITED,                	UNLIMITED;
+     "Base",      50,                		3000;
+     "Units",     50,                		3000;
+
+#END_DATA
+
+
+
+/////////////////////////////////////////////////////////////////////////////
+// ACCOUNT NOTES
+/////////////////////////////////////////////////////////////////////////////
+
+
+/////////////////////////////////////////////////////////////////////////////
+// Slush
+//
+ACCOUNT Slush[MAX_ACCOUNT_LENGTH];
+
+#DATA
+
+//  Priority     Item Name               Build Type                Build Amount
+//------------------------------------------------------------------------------
+    11,   "SHConstructionCrew",   NUMBER_TO_HAVE,            2;
+
+#END_DATA
+
+
+
+/////////////////////////////////////////////////////////////////////////////
+// Base
+//
+ACCOUNT Base[MAX_ACCOUNT_LENGTH];
+
+#DATA
+
+//  Priority     Item Name               Build Type                Build Amount
+//------------------------------------------------------------------------------
+    10,   	"shlp",   			NUMBER_TO_HAVE,            1;
+    10,   	"shpp",   			NUMBER_TO_HAVE,            1;
+    9,    	"shc1",   			NUMBER_TO_HAVE,            1;
+    8,    	"shu1",   			NUMBER_TO_HAVE,            1;
+    1,   	"shre",   			NUMBER_TO_HAVE,            1;
+
+#END_DATA
+
+
+
+/////////////////////////////////////////////////////////////////////////////
+// Units
+//
+ACCOUNT Units[MAX_ACCOUNT_LENGTH];
+
+#DATA
+
+//  Priority     Item Name               Build Type                Build Amount
+//------------------------------------------------------------------------------
+    10,   "SHFireSupportMarine",   	NUMBER_TO_HAVE,            10;
+    10,   "SHGemini",   		NUMBER_TO_HAVE,            10;
+    10,   "SHReaper",   		NUMBER_TO_HAVE,            20;
+    10,   "SHHoverMarine",   		NUMBER_TO_HAVE,            3;
+    10,   "SHFury",   			NUMBER_TO_HAVE,            10;
+    10,   "SHShredder",   		NUMBER_TO_HAVE,            3;
+    10,   "SHHades",   			NUMBER_TO_HAVE,            1;
+    10,   "SHVTOL",   			NUMBER_TO_HAVE,            2;
+    1,    "SHGemini",   		RATIO_TO_BUILD,            10;
+    1,    "SHReaper",   		RATIO_TO_BUILD,            20;
+    1,    "SHFury",   			RATIO_TO_BUILD,             5;
+    1,    "SHFireSupportMarine",   	RATIO_TO_BUILD,            10;
+#END_DATA
+
+
+
+/////////////////////////////////////////////////////////////////////////////
+// FORCE MATCHING
+
+/////////////////////////////////////////////////////////////////////////////
+FORCE_MATCHING My_Matchings[MAX_FORCE_MATCHING];
+
+#DATA
+
+// Unit Name                       Multiplier
+//-------------------------------------------
+#END_DATA
+
+
+BUILDING_MATCHING My_Building_Matchings[MAX_BUILDINGS];
+
+#DATA
+
+// Building Name                   Multiplier         Where to Build
+//------------------------------------------------------------------
+#END_DATA
+
+

@@ -1,0 +1,32 @@
+DefineEndCondTree( Time_Limit )
+{
+  DefineCondState()
+  {
+    DefineCondition( 2 0 0 0 FileName  )
+    {
+      CritAND()
+      {
+        CritDestroyTeamBuildings( 5 0 )
+        CritDestroyTeamBuildings( 6 10 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 2 plays a message and sets up the end 
+  DefineCondState()
+  {
+    TriggerMessage( MSG_FINALMATRIX )
+    TriggerMessage( GXCRDOC0.WAV )
+    DefineCondition( 0 0 0 0 FileName )
+    {
+      CritTeamInRegion( 7362 0 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ;; State
+}

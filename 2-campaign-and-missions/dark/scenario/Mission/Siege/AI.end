@@ -1,0 +1,14 @@
+DefineEndCondTree(  97200 )
+{
+  DefineCondState()
+  {
+    DefineCondition( 0 0 0 0 FileName )
+    {
+      CritTimerGame(  97198 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ;; State
+}

@@ -1,0 +1,1 @@
+Correct a sound error in CUBE02.SMK

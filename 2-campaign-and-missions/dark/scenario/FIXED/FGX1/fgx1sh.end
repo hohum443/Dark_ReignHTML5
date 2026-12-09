@@ -1,0 +1,140 @@
+DefineEndCondTree( 0 )
+{
+  ; State 1 waits for player to enter region, or if you kill all. 
+  DefineCondState()
+  {
+    ; win if kill all 
+    DefineCondition( 0 0 0 0 FileName  )
+    {
+      CritAND()
+      {
+        CritKillTeamUnits( 0 0 )
+        CritDestroyTeamBuildings( 0 0 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    ; Go to state 2 if enemy attacks com dishes 
+    DefineCondition( 2 0 0 0 FileName  )
+    {
+      CritOR()
+      {
+        CritTeamInRegion( 1495 0 )
+        CritTeamInRegion( 1497 0 )
+        CritTeamInRegion( 1498 0 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    ; Go to state 3 after 35 minutes 
+    DefineCondition( 3 0 0 0 FileName  )
+    {
+      CritTimerGame( 63000 )
+      ;; Criteria
+    }
+    ; Go to state 5 if player enters enemy base 
+    DefineCondition( 5 0 0 0 FileName  )
+    {
+      CritTeamInRegion( 3281 0 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 2 - this state triggers half the timer, triggers the alarm and message, then goes to state 6 
+  DefineCondState()
+  {
+    DefineCondition( 6 0 0 0 FileName  )
+    {
+      CritOR()
+      {
+        CritAND()
+        {
+          CritKillTeamUnits( 0 0 )
+          CritDestroyTeamBuildings( 0 0 )
+          ;; Criteria
+        }
+        CritTimer( 2700 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    TriggerMessage( GXEVAOC0  )
+    TriggerMessage( MSG_LITTLETIMELEFT  )
+    TriggerMessage( gvcomal1 )
+    ;; State_Actions
+  }
+
+  ; State 3 - this sends the recon drones out and sends you to state 4. 
+  DefineCondState()
+  {
+    TriggerSpecialForces( 4444 3282 )
+    DefineCondition( 4 0 0 0 FileName  )
+    {
+      CritTimer( 900 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 4 - this sends you back to state 2 
+  DefineCondState()
+  {
+    DefineCondition( 2 0 0 0 FileName  )
+    {
+      CritTimer( 300 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 5 - if player is still in region, go to state 6, if not go back to 1 
+  DefineCondState()
+  {
+    DefineCondition( 1 0 0 0 FileName  )
+    {
+      CritNOT()
+      {
+        CritTeamInRegion( 3281 0 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    DefineCondition( 2 0 0 0 FileName  )
+    {
+      CritAND()
+      {
+        CritTimer( 150 )
+        CritTeamInRegion( 3281 0 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 6 - trigger 2nd half of timer, trigger message, then you lose. 
+  DefineCondState()
+  {
+    DefineCondition( 0 0 0 0 FileName  )
+    {
+      CritOR()
+      {
+        CritAND()
+        {
+          CritDestroyTeamBuildings( 0 0 )
+          CritKillTeamUnits( 0 0 )
+          ;; Criteria
+        }
+        CritTimer( 2700 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    TriggerMessage( MSG_HALFTIMELEFT  )
+    TriggerMessage( gvcomal2 )
+    ;; State_Actions
+  }
+
+  ;; State
+}

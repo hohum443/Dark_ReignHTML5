@@ -1,0 +1,14 @@
+
+Name          : Extra20
+Author        : Extract/Venus
+EMail         : extract@owl-online.de
+Größe         : 120:120
+Terrain       : Jungle
+MaxComputer   : 2
+Map-Art       : Multiplayer Map 
+Wasserquellen : 7
+TaelonQuellen : 4
+Datum         : 17.04.1998
+
+
+ 

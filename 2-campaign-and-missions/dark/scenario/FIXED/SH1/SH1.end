@@ -1,0 +1,60 @@
+DefineEndCondTree( 0 )
+{
+  DefineCondState()
+  {
+    DefineCondition( 0 0 0 0 state1  )
+    {
+      CritInRegion( 1925 )
+      ;; Criteria
+    }
+    DefineCondition( 2 0 0 0 FileName )
+    {
+      CritONCE()
+      {
+        CritInRegion( 2512 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 2 
+  DefineCondState()
+  {
+    DefineCondition( 3 0 0 0 FileName )
+    {
+      CritAND()
+      {
+        CritTimer( 1000 )
+        CritInRegion( 2512 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    DefineCondition( 1 0 0 0 FileName )
+    {
+      CritNOT()
+      {
+        CritInRegion( 2512 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 3 
+  DefineCondState()
+  {
+    TriggerMessage( MSG_GOD  )
+    DefineCondition( 1 0 0 0 FileName )
+    {
+      CritTimer( 1 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ;; State
+}

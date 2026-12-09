@@ -1,0 +1,463 @@
+; Most of this endcondition file made by Archimedes with some slight modifications by Powa 
+DefineEndCondTree( Time_Limit )
+{
+  ; ++++++++++++++State 1+++++++++++++ 
+  ;Premessage wait...
+  DefineCondState()
+  {
+    DefineCondition( 2 0 0 0 FileName  )
+    {
+      CritTimer( 50 )
+      ;; Criteria
+    }
+    SetAlliance( 2 2 0 0 1 1 1 1 )
+    ;; State_Actions
+  }
+
+  ; ++++++++++++++State 2+++++++++++++++++
+  ;Intro message(Order to destroy buildings!),
+  ;Wait for buildings to be destroyed...
+  DefineCondState()
+  {
+    TriggerMessage( ping  )
+    TriggerMessage( 1introb  )
+    TriggerMessage( 1introc  )
+    TriggerMessage( 1introd  )
+    DefineCondition( 3 0 0 0 FileName  )
+    {
+      CritDestroyBuilding()
+      {
+        18963 
+        10752 
+        ; 10752 is the nuetron, 18963 is the AA tower 
+        ;; Building_ID
+      }
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; ++++++++++++State 3++++++++++++++ 
+  ;Confirmation message of destroyed buildings(Reinforcements noted.)
+  ;Money for Bridges given
+  ;Wait for entry to reinforcement area
+  DefineCondState()
+  {
+    TriggerMessage( ping  )
+    TriggerMessage( 1outpostb  )
+    TriggerMessage( 1outpostc  )
+    TriggerMessage( 1outpostd  )
+    ;For Bridges
+    BonusCredits( 0 1500 )
+    BonusCredits( 1 1500 )
+    DefineCondition( 4 0 0 0 FileName  )
+    {
+      CritOR()
+      {
+        CritTeamInRegion( 11064 0 )
+        CritTeamInRegion( 11064 1 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    DefineCondition( 5 0 0 0 FileName  )
+    {
+	CritTimer( 3000 )
+	;If rigs die, no way to cross! Gotta die some way! ;)
+	;; Criteria
+    } 
+    ;; State_Actions
+  }
+
+  ; ++++++++++++State 4+++++++++++ 
+  ;Give new units
+  ;Order to attack power generator
+  ;Wait for power generator's destruction
+  DefineCondState()
+  {
+    TriggerMessage( ping  )
+    TriggerMessage( getunitsa  )
+    TriggerMessage( getunitsb  )
+    TriggerMessage( getunitsc  )
+    DefineCondition( 5 0 0 0 FileName  )
+    {
+      CritDestroyBuilding()
+      {
+        10771 
+	;Power Generator ID
+        ;; Building_ID
+      }
+      ;; Criteria
+    }
+    GiveSpecialForces( 1 0 )
+    ;Tank Reinforcements
+    ;; State_Actions
+  }
+
+  ; +++++++++++++State 5+++++++++++++
+  ;Message of incoming bombers given
+  ;Wait for timer to signal close message 
+  DefineCondState()
+  {
+    TriggerMessage( damn  )
+    TriggerMessage( moveita  )
+    TriggerMessage( moveitb  )
+    TriggerMessage( moveitc  )
+    DefineCondition( 6 0 0 0 FileName  )
+    {
+      CritTimer( 2825 )
+      ;; Criteria; 2400 is slightly too little time, 3000 is too much
+    }
+    SetAlliance( 2 2 0 0 1 1 2 1 )
+    ;; State_Actions
+  }
+
+  ; +++++++++++++++State 6+++++++++++++++++
+  ;Message that bombers are close and inbound
+  ;Wait to trigger bombers...
+  DefineCondState()
+  {
+    TriggerMessage( damn  )
+    TriggerMessage( dienow  )
+    DefineCondition( 7 0 0 0 FileName  )
+    {
+      CritTimer( 200 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; ++++++++++++++++State 7+++++++++++++++++++
+  ;Trigger the bombers to go kick some ass!
+  ;Wait to see if players made it out, if not all units die and comp wins!
+  DefineCondState()
+  {
+    TriggerSpecialForces( 21 11582 )
+    TriggerSpecialForces( 22 11064 )
+    TriggerSpecialForces( 23 11586 )
+    TriggerSpecialForces( 24 11585 )
+    TriggerSpecialForces( 25 11583 )
+    TriggerSpecialForces( 26 16925 )
+    TriggerSpecialForces( 27 16924 )
+    TriggerSpecialForces( 28 16923 )
+    ;Special forces for each bomber so that it may go to its specific spot!
+    DefineCondition( 8 0 0 0 FileName  )
+    {
+      CritOR()
+      {
+        CritTeamInRegion( 11065 0 )
+        CritTeamInRegion( 11065 1 )
+	;Exit regions(lower left corner of map)
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; +++++++++++++++++++State 8+++++++++++++++++++++
+  ;They made it! 
+  ;Now wait for next orders
+  DefineCondState()
+  {
+    DefineCondition( 9 0 0 0 FileName  )
+    {
+      CritTimer( 500 )
+      ;Time untill next orders
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; ++++++++++++++++++State 9+++++++++++++++++ 
+  ;Let the player know they've escaped and continue
+  ;Waiting for next orders...
+  DefineCondState()
+  {
+    TriggerMessage( ping  )
+    TriggerMessage( escapeda  )
+    TriggerMessage( escapedb  )
+    DefineCondition( 10 0 0 0 FileName  )
+    {
+      CritTimer( 500 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; +++++++++++++++State 10+++++++++++++++++
+  ;Give orders to free rigs
+  ;Wait for key units to die before rigs are given...
+  DefineCondState()
+  {
+    TriggerMessage( ping  )
+    TriggerMessage( getrigsa  )
+    TriggerMessage( getrigsb  )
+    TriggerMessage( getrigsc  )
+    DefineCondition( 11 0 0 0 FileName  )
+    {
+      CritDestroyUnit()
+      {
+        10955 
+        10953 
+	;Small guardian force guarding the rigs
+        ;; Unit_ID
+      }
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; ++++++++++++++State 11+++++++++++++++++
+  ;Give the players their money and rigs =)
+  ;Wait for awhile before the enemy attack message, Actual control of enemy attack in the .fsm file!! 
+  DefineCondState()
+  {
+    SetAlliance( 2 2 0 0 2 1 1 1 )
+    BonusCredits( 0 25000 )
+    BonusCredits( 1 25000 )
+    GiveSpecialForces( 3 0 )
+    DefineCondition( 12 0 0 0 FileName  )
+    {
+      CritTimer( 15750 )
+      ;; Criteria; 11750 is slightly too little time to make the base
+    }
+    ;; State_Actions
+  }
+
+  ; +++++++++++++++++State 12++++++++++++++++++
+  ; Give the Message that the enemy has found you and is starting an attack!
+  ; Wait untill its time to release the reinforcements!
+  DefineCondState()
+  {
+    TriggerMessage( ping  )
+    TriggerMessage( enemyattacka  )
+    TriggerMessage( enemyattackb  )
+    TriggerMessage( enemyattackc  )
+    TriggerMessage( enemyattackd  )
+    DefineCondition( 13 0 0 0 FileName  )
+    {
+      CritTimer( 5000 )
+      ;; Criteria;; original was 5000
+    }
+    ;; State_Actions
+  }
+
+  ; +++++++++++++State 13+++++++++++++++++
+  ;Trigger the plane forces to move to the region behind the rearm deck
+  ;Wait untill they get there to give them to the players.
+  DefineCondState()
+  {
+    TriggerSpecialForces( 10 11142 )
+    TriggerSpecialForces( 11 11142 )
+    ;The plane's special forces and where they go.
+    DefineCondition( 14 0 0 0 FileName  )
+    {
+      CritTimer( 500 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; ++++++++++++++State 14++++++++++++++++++
+  ; Players get their planes
+  ; Message displayed telling them of this
+  ; Wait for next order
+  DefineCondState()
+  {
+    GiveSpecialForces( 10 0 )
+    GiveSpecialForces( 11 1 )
+    ;Give the plane forces to the players
+    TriggerMessage( ping  )
+    TriggerMessage( aircraftrdy  )
+    DefineCondition( 15 0 0 0 FileName  )
+    {
+      CritTimer( 1000 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; ++++++++++++++++State 15+++++++++++++++++++++
+  ;Message that enemy arrays need to be destroyed displayed
+  ;Wait for some time to pass, or the arrays to be destroyed!
+  DefineCondState()
+  {
+    TriggerMessage( ping  )
+    TriggerMessage( killarraya  )
+    TriggerMessage( killarrayb  )
+    TriggerMessage( killarrayc  )
+    ; Sorry no countdown clock possible at this point :( 
+    DefineCondition( 16 0 0 0 FileName  )
+    {
+      CritTimer( 4000 )
+      ;; Criteria
+    }
+    DefineCondition( 20 0 0 0 FileName  )
+    ;Note that state 20 is general winning state =)
+    {
+      CritDestroyBuilding()
+      {
+        11258 
+        11259 
+        ;Arrays to be killed!
+        ;; Building_ID
+      }
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; +++++++++++++++++State 16++++++++++++++++++++
+  ;Inform players that arrays have charged up some, and that they have to hurry it up!
+  ;Wait for some more time to pass...
+  DefineCondState()
+  {
+    TriggerMessage( damn  )
+    TriggerMessage( arrayfinisha  )
+    TriggerMessage( arrayfinishb  )
+    DefineCondition( 17 0 0 0 FileName  )
+    {
+      CritTimer( 3000 )
+      ;; Criteria
+    }
+    DefineCondition( 20 0 0 0 FileName  )
+    ;Remember, general winning state!!
+    {
+      CritDestroyBuilding()
+      {
+        11258 
+        11259 
+        ;Same as in last state, destroy arrays to goto winning state!
+        ;; Building_ID
+      }
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; +++++++++++++++++++State 17++++++++++++++++++++ 
+  ;Some more time has passed, and the players are running out of time!!
+  ;Wait, of course, for Arrays to die or more time to pass.
+  DefineCondState()
+  {
+    TriggerMessage( damn  )
+    TriggerMessage( arraytimea  )
+    DefineCondition( 18 0 0 0 FileName  )
+    {
+      CritTimer( 2000 )
+      ;; Criteria
+    }
+    DefineCondition( 20 0 0 0 FileName  )
+    ;Yeah yeah, we know! General winning state!
+    {
+      CritDestroyBuilding()
+      {
+        11258 
+        11259 
+   	;Ditto from last state!
+        ;; Building_ID
+      }
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; ++++++++++++++++++State 18+++++++++++++++++++++++
+  ;Times almost up, Players better destroy those arrays now!!
+  DefineCondState()
+  {
+    TriggerMessage( damn  )
+    TriggerMessage( arraytimeb  )
+    DefineCondition( 19 0 0 0 FileName  )
+    {
+      CritTimer( 1000 )
+      ;; Criteria
+    }
+    DefineCondition( 20 0 0 0 FileName  )
+    ;As always, winning state!
+    {
+      CritDestroyBuilding()
+      {
+        11258 
+        11259 
+        ;Destroy these =P
+        ;; Building_ID
+      }
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; +++++++++++++++State 19++++++++++++++++++++++++ 
+  ;You lose, winning state can't be reached!!
+  ;Release all hell on the poor losers
+  ;If Players manage to kill everything on the map thats an enemy then they can still win =/
+  ;Of course, the Rearm deck can't die though =)
+  DefineCondState()
+  {
+    TriggerSpecialForces( 30 16749 )
+    TriggerSpecialForces( 31 16750 )
+    TriggerSpecialForces( 32 16751 )
+    TriggerSpecialForces( 21 16921 )
+    TriggerSpecialForces( 33 27372 )
+    TriggerSpecialForces( 34 27373 )
+    ReleaseSpecialForces( 22 )
+    ReleaseSpecialForces( 23 )
+    ReleaseSpecialForces( 24 )
+    ReleaseSpecialForces( 25 )
+    ReleaseSpecialForces( 26 )
+    ReleaseSpecialForces( 27 )
+    ReleaseSpecialForces( 28 )
+    TriggerMessage( damn  )
+    TriggerMessage( failurec  )
+    TriggerMessage( failured  )
+    DefineCondition( 0 0 0 0 FileName  )
+    {
+      CritKillAll()
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; ++++++++++++++++State 20+++++++++++++++++++++ 
+  ;WINNING STATE!!!
+  ;Print concluding message, and wait some time before actually giving the victory
+  DefineCondState()
+  {
+    TriggerMessage( ping  )
+    TriggerMessage( missionwina  )
+    TriggerMessage( missionwinb  )
+    TriggerMessage( missionwinc  )
+    DefineCondition( 21 0 0 0 FileName  )
+    {
+      CritTimer( 300 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; ++++++++++++++++State 21+++++++++++++++++++++ 
+  ;ACTUAL WINNING STATE!!! ;)
+  ;Print credits and end!
+  DefineCondState()
+  {
+    TriggerMessage( ping  )
+    TriggerMessage( credits  )
+    TriggerMessage( thanks  )
+    DefineCondition( 0 0 0 0 FileName  )
+    ;State 0 is the victory state!
+    {
+      CritTimer( 250 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+  ;; State
+}
+
+
+
+
+ 
+

@@ -1,0 +1,10 @@
+DefineAICondTree()
+{
+  DefineCondState()
+  {
+   SetAlliance(0 0 0 0 2 2 2 1)
+    ;; State_Actions
+  }
+
+  ;; State
+}

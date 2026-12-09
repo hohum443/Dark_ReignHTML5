@@ -1,0 +1,242 @@
+; SCENARIO .\dark\scenario\MISSION\Freezone\Freezone.scn
+; Built at 10:11:14, on Jun 29 1998;
+SetVersion(2)
+;
+;
+; *** The Terrain type
+;
+SetDefaultTerrain(Barren)
+;
+; *** Tech-level
+;
+SetTechLevel(100)
+;
+;Team information for team 0
+;
+SetTeam(0)
+{
+  SetTeamSide(0)    ; (0=FreedomGuard, 1=Imperium, 2=Togran)
+  SetGroup(0)
+  SetCredit(0)
+  SetCPULoad(0)
+  SetStartLocation(179 362)
+  SetAlliance(2 0 0 0 0 0 0 0)
+}
+
+;
+;Team information for team 1
+;
+SetTeam(1)
+{
+  SetTeamSide(1)    ; (0=FreedomGuard, 1=Imperium, 2=Togran)
+  SetGroup(0)
+  SetCredit(0)
+  SetCPULoad(0)
+  SetStartLocation(592 354)
+  SetAlliance(0 2 0 0 0 0 0 0)
+}
+
+;
+;Team information for team 2
+;
+SetTeam(2)
+{
+  SetTeamSide(0)    ; (0=FreedomGuard, 1=Imperium, 2=Togran)
+  SetGroup(0)
+  SetCredit(0)
+  SetCPULoad(0)
+  SetStartLocation(971 373)
+  SetAlliance(0 0 2 0 0 0 0 0)
+}
+
+;
+;Team information for team 3
+;
+SetTeam(3)
+{
+  SetTeamSide(0)    ; (0=FreedomGuard, 1=Imperium, 2=Togran)
+  SetGroup(1)
+  SetCredit(0)
+  SetCPULoad(0)
+  SetStartLocation(228 2517)
+  SetAlliance(0 0 0 2 0 0 0 0)
+}
+
+;
+;Team information for team 4
+;
+SetTeam(4)
+{
+  SetTeamSide(1)    ; (0=FreedomGuard, 1=Imperium, 2=Togran)
+  SetGroup(1)
+  SetCredit(0)
+  SetCPULoad(0)
+  SetStartLocation(617 2496)
+  SetAlliance(0 0 0 0 2 0 0 0)
+}
+
+;
+;Team information for team 5
+;
+SetTeam(5)
+{
+  SetTeamSide(0)    ; (0=FreedomGuard, 1=Imperium, 2=Togran)
+  SetGroup(1)
+  SetCredit(0)
+  SetCPULoad(0)
+  SetStartLocation(1005 2523)
+  SetAlliance(0 0 0 0 0 2 0 0)
+}
+
+;
+;Team information for team 6
+;
+SetTeam(6)
+{
+  SetTeamSide(0)    ; (0=FreedomGuard, 1=Imperium, 2=Togran)
+  SetGroup(0)
+  SetCredit(15000)
+  SetCPULoad(0)
+  SetAlliance(0 0 0 0 0 0 2 0)
+}
+
+;
+;Team information for team 7
+;
+SetTeam(7)
+{
+  SetTeamSide(0)    ; (0=FreedomGuard, 1=Imperium, 2=Togran)
+  SetGroup(7)
+  SetCredit(15000)
+  SetCPULoad(0)
+  SetAlliance(0 0 0 0 0 0 0 2)
+}
+
+;
+;Team information for team 8
+;
+SetTeam(8)
+{
+  SetTeamSide(2)    ; (0=FreedomGuard, 1=Imperium, 2=Togran)
+  SetGroup(8)
+  SetCredit(15000)
+  SetCPULoad(0)
+  SetAlliance(1 1 1 1 1 1 1 1)
+}
+
+;
+; *** Unit Declarations
+;
+;
+; Units for Team 0
+;
+SetDefaultTeam(0)
+;
+; Units for Team 1
+;
+SetDefaultTeam(1)
+;
+; Units for Team 2
+;
+SetDefaultTeam(2)
+;
+; Units for Team 3
+;
+SetDefaultTeam(3)
+;
+; Units for Team 4
+;
+SetDefaultTeam(4)
+;
+; Units for Team 5
+;
+SetDefaultTeam(5)
+;
+; Units for Team 6
+;
+SetDefaultTeam(6)
+;
+; Units for Team 7
+;
+SetDefaultTeam(7)
+;
+; Units for Team 8
+;
+SetDefaultTeam(8)
+;
+; *** Building Declarations
+;
+;
+; Buildings for Team 0
+;
+SetDefaultTeam(0)
+
+AddBuildingAt(0 fh3 1 1 dummy_msc)
+AddBuildingAt(1 fgpp 6 1 dummy_msc)
+AddBuildingAt(11 fgpp 10 1 dummy_msc)
+AddBuildingAt(14 fc2 1 9 dummy_msc)
+AddBuildingAt(15 fc2 1 16 dummy_msc)
+AddBuildingAt(16 fc2 9 9 dummy_msc)
+;
+; Buildings for Team 1
+;
+SetDefaultTeam(1)
+
+AddBuildingAt(76 imppp 18 1 dummy_msc)
+AddBuildingAt(75 imppp 27 1 dummy_msc)
+AddBuildingAt(23 ic2 26 9 dummy_msc)
+AddBuildingAt(24 ic2 19 9 dummy_msc)
+AddBuildingAt(25 ic2 15 16 dummy_msc)
+AddBuildingAt(26 ic2 31 16 dummy_msc)
+AddBuildingAt(27 ih3 22 1 dummy_msc)
+;
+; Buildings for Team 2
+;
+SetDefaultTeam(2)
+
+AddBuildingAt(4 fh3 44 1 dummy_msc)
+AddBuildingAt(5 fgpp 40 1 dummy_msc)
+AddBuildingAt(8 fgpp 36 1 dummy_msc)
+AddBuildingAt(28 fc2 43 9 dummy_msc)
+AddBuildingAt(29 fc2 35 9 dummy_msc)
+AddBuildingAt(30 fc2 43 16 dummy_msc)
+;
+; Buildings for Team 3
+;
+SetDefaultTeam(3)
+
+AddBuildingAt(31 fgpp 1 114 dummy_msc)
+AddBuildingAt(34 fgpp 5 114 dummy_msc)
+AddBuildingAt(44 fh3 9 113 dummy_msc)
+AddBuildingAt(69 fc2 2 107 dummy_msc)
+AddBuildingAt(70 fc2 10 107 dummy_msc)
+AddBuildingAt(71 fc2 2 100 dummy_msc)
+;
+; Buildings for Team 4
+;
+SetDefaultTeam(4)
+
+AddBuildingAt(51 ih3 24 113 dummy_msc)
+AddBuildingAt(52 imppp 29 114 dummy_msc)
+AddBuildingAt(55 imppp 20 114 dummy_msc)
+AddBuildingAt(62 ic2 31 100 dummy_msc)
+AddBuildingAt(63 ic2 15 100 dummy_msc)
+AddBuildingAt(64 ic2 20 107 dummy_msc)
+AddBuildingAt(65 ic2 28 107 dummy_msc)
+;
+; Buildings for Team 5
+;
+SetDefaultTeam(5)
+
+AddBuildingAt(37 fgpp 45 114 dummy_msc)
+AddBuildingAt(40 fgpp 41 114 dummy_msc)
+AddBuildingAt(43 fh3 36 113 dummy_msc)
+AddBuildingAt(72 fc2 43 107 dummy_msc)
+AddBuildingAt(73 fc2 43 100 dummy_msc)
+AddBuildingAt(74 fc2 35 107 dummy_msc)
+;
+; *** Thing (overlay) Declarations
+;
+;
+; Overlays
+;

@@ -1,0 +1,8 @@
+; SH2
+
+
+CreateMsg("MSG_GOD")
+{
+  GetMLString(0)
+}
+

@@ -1,0 +1,80 @@
+DefineEndCondTree( Time_Limit )
+{
+  DefineCondState()
+  {
+    DefineCondition( 4 0 0 0 FileName )
+    {
+      CritHaveCredits( 200000 )
+      ;; Criteria
+    }
+    DefineCondition( 2 0 0 0 FileName )
+    {
+      CritDestroyBuilding()
+      {
+        3361 
+        ;; Building_ID
+      }
+      ;; Criteria
+    }
+    SetAlliance( 2 2 1 0 0 0 0 0 )
+    ;; State_Actions
+  }
+
+  DefineCondState()
+  {
+    DefineCondition( 4 0 0 0 FileName )
+    {
+      CritHaveCredits( 250000 )
+      ;; Criteria
+    }
+    TriggerSpecialForces( 1 12009 )
+    TriggerSpecialForces( 2 12009 )
+    TriggerSpecialForces( 3 12010 )
+    TriggerMessage( four )
+    TriggerMessage( five )
+    DefineCondition( 3 0 0 0 FileName )
+    {
+      CritMoveUnitsToRegion( 12009 1 )
+      {
+        4562 
+        ;; Unit_ID
+      }
+      ;; Criteria
+    }
+    DefineCondition( 2 0 0 0 FileName )
+    {
+      CritTimer( 500 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  DefineCondState()
+  {
+    GiveSpecialForces( 1 0 )
+    GiveSpecialForces( 2 1 )
+    GiveSpecialForces( 3 1 )
+    SetAlliance( 2 2 2 0 0 0 0 0 )
+    DefineCondition( 4 0 0 0 FileName )
+    {
+      CritHaveCredits( 250000 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  DefineCondState()
+  {
+    DefineCondition( 0 0 0 0 FileName )
+    {
+      CritTimer( 600 )
+      ;; Criteria
+    }
+    TriggerMessage( six )
+    TriggerMessage( seven )
+    BonusCredits( 0 -250000 )
+    ;; State_Actions
+  }
+
+  ;; State
+}

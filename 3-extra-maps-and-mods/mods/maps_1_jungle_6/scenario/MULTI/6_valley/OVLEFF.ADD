@@ -1,0 +1,15 @@
+; PÙW‚'s Overleaf File
+
+DefineOvlEffect(nitgt1l0.spr 3 2) {
+  3 0 3 0 3 0
+  3 0 2 0 3 0
+}
+
+; Rendezvous Point
+
+DefineOvlEffect(norvp1l0.spr 3 3) {
+  3 0 3 0 3 0
+  3 0 2 0 3 0
+  3 0 2 0 3 0
+}
+

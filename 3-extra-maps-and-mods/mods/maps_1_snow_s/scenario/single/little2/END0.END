@@ -1,0 +1,188 @@
+DefineEndCondTree( Time_Limit )
+{
+  ; State 1 
+  DefineCondState()
+  {
+    DefineCondition( 3 0 0 0 FileName  )
+    {
+      CritMoveUnitsToRegion( 1189 1 )
+      {
+        0 
+        ;; Unit_ID
+      }
+      ;; Criteria
+    }
+    TriggerMessage( S1  )
+    ;; State_Actions
+  }
+
+  ; State 2 
+  DefineCondState()
+  {
+    DefineCondition( 3 0 0 0 FileName  )
+    {
+      CritDestroyUnit()
+      {
+        942 
+        ;; Unit_ID
+      }
+      ;; Criteria
+    }
+    TriggerMessage( S2  )
+    ;; State_Actions
+  }
+
+  ; State 3 
+  DefineCondState()
+  {
+    DefineCondition( 4 0 0 0 FileName  )
+    {
+      CritMoveUnitsToRegion( 1190 1 )
+      {
+        0 
+        ;; Unit_ID
+      }
+      ;; Criteria
+    }
+    TriggerMessage( S3a  )
+    TriggerMessage( S3b )
+    ;; State_Actions
+  }
+
+  ; State 4 
+  DefineCondState()
+  {
+    DefineCondition( 5 0 0 0 FileName  )
+    {
+      CritMoveUnitsToRegion( 3008 1 )
+      {
+        41 
+        ;; Unit_ID
+      }
+      ;; Criteria
+    }
+    GiveSpecialForces( 3002 0 )
+    TriggerMessage( S4  )
+    GiveSpecialForces( 3010 0 )
+    ;; State_Actions
+  }
+
+  ; State 5 
+  DefineCondState()
+  {
+    DefineCondition( 6 0 0 0 FileName  )
+    {
+      CritMoveUnitsToRegion( 1192 1 )
+      {
+        41 
+        ;; Unit_ID
+      }
+      ;; Criteria
+    }
+    TriggerMessage( S5  )
+    TriggerSpecialForces( 3002 1192 )
+    ;; State_Actions
+  }
+
+  ; State 6 
+  DefineCondState()
+  {
+    DefineCondition( 8 0 0 0 FileName  )
+    {
+      CritDestroyUnit()
+      {
+        1052 
+        1054 
+        1056 
+        1058 
+        1060 
+        1064 
+        ;; Unit_ID
+      }
+    }
+    TriggerMessage( S6  )
+    ;; State_Actions
+  }
+
+  ; State 7 
+  DefineCondState()
+  {
+    DefineCondition( 8 0 0 0 FileName  )
+    {
+      CritDestroyUnit()
+      {
+        1052 
+        1054 
+        1056 
+        1058 
+        1060 
+        1064 
+        ;; Unit_ID
+      }
+      ;; Criteria
+    }
+  }
+
+  ; State 8 
+  DefineCondState()
+  {
+    DefineCondition( 9 0 0 0 FileName  )
+    {
+      CritMoveUnitsToRegion( 1193 2 )
+      {
+        0 
+        2417 
+        ;; Unit_ID
+      }
+      ;; Criteria
+    }
+    GiveSpecialForces( 3003 0 )
+    TriggerMessage( S8a  )
+    TriggerMessage( S8b  )
+    ;; State_Actions
+  }
+
+  ; State 9 
+  DefineCondState()
+  {
+    DefineCondition( 10 0 0 0 FileName  )
+    {
+      CritMoveUnitsToRegion( 2416 1 )
+      {
+        2417 
+        ;; Unit_ID
+      }
+      ;; Criteria
+    }
+    TriggerMessage( S9  )
+    ;; State_Actions
+  }
+
+  ; State 10 
+  DefineCondState()
+  {
+    DefineCondition( 0 0 0 0 FileName  )
+    {
+      CritAND()
+      {
+        CritMoveUnitsToRegion( 1194 1 )
+        {
+          2417 
+          ;; Unit_ID
+        }
+        CritDestroyUnit()
+        {
+          0 
+          ;; Unit_ID
+        }
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    GiveSpecialForces( 3001 0 )
+    TriggerMessage( S10  )
+    ;; State_Actions
+  }
+  
+    
+}

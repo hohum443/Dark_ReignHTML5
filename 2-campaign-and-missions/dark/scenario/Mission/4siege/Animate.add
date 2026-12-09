@@ -1,0 +1,56 @@
+DefineExplosionType(Bignuke_explosion)
+{
+  PlayAnimation(0 3 3 eoblalg1_animation opaque)
+  PlayAnimation(0 3 3 lite3_animation light)
+  PlayAnimation(2 2 2 eoblalg0_animation opaque)
+  PlayAnimation(2 2 2 lite3_animation light)
+  PlayAnimation(4 1 1 eoblamd0_animation opaque)
+  PlayAnimation(4 1 1 lite3_animation light)
+  PlayAnimation(2 1 3 eobpfsm2_animation opaque)
+  PlayAnimation(0 3 3 lite3_animation light)
+  PlayAnimation(0 1 1 lite3_animation light)
+  PlayAnimation(0 3 3 EMPWave_animation translucentB0)
+  PlayAnimation(7 3 3 eoiarex5_animation translucenta1)
+  PlayAnimation(7 3 3 eoiarex1_animation translucenta1)
+  PlayAnimation(7 3 3 lite3_animation light)
+
+}
+
+DefineExplosionType(Roc_explosion)
+{
+  PlayAnimation(0 3 3 eosktex0_animation opaque)
+  PlayAnimation(0 3 3 lite3_animation light)
+}
+
+DefineExplosionType(Plasart_explosion)
+{
+  PlayAnimation(0 3 3 eofarex1_animation opaque)
+  PlayAnimation(0 3 3 eoplsex4_animation opaque)
+  PlayAnimation(0 3 3 eoplsex2_animation opaque)
+}
+
+DefineExplosionType(Doom_explosion)
+{
+  PlayAnimation(0 50 50 eorfgex0_animation opaque)
+  PlayAnimation(0 0 50 eorfgex0_animation opaque)
+  PlayAnimation(0 50 0 eorfgex0_animation opaque)
+  PlayAnimation(0 100 50 eorfgex0_animation opaque)
+  PlayAnimation(0 50 100 eorfgex0_animation opaque)
+  PlayAnimation(25 9 24 eorfgex1_animation opaque)
+  PlayAnimation(50 6 9 eorfgex1_animation opaque)
+  PlayAnimation(75 0 12 eorfgex1_animation translucentA0)
+  PlayAnimation(100 30 3 eorfgex1_animation translucentA0)
+  PlayAnimation(125 9 9 eorfgex1_animation translucentA0)
+  PlayAnimation(150 24 18 eorfgex1_animation translucentA1)
+  PlayAnimation(175 6 12 eorfgex1_animation translucentA1)
+  PlayAnimation(200 3 15 eorfgex1_animation translucentA1)
+  PlayAnimation(225 27 0 eorfgex1_animation translucentB0)
+  PlayAnimation(250 21 18 eorfgex1_animation translucentB0)
+  PlayAnimation(275 5 4 eorfgex1_animation translucentB0)
+  PlayAnimation(300 26 15 eorfgex1_animation translucentB0)
+  PlayAnimation(325 13 30 eorfgex1_animation translucentB0)
+  PlayAnimation(350 7 7 eorfgex1_animation translucentB0)
+  PlayAnimation(375 3 3 eorfgex1_animation translucentB0)
+  PlayAnimation(400 9 7 eorfgex1_animation translucentB0)
+  PlayAnimation(425 3 3 eorfgex1_animation translucentB0)
+}

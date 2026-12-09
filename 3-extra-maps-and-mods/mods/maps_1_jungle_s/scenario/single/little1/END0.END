@@ -1,0 +1,205 @@
+DefineEndCondTree( Time_Limit )
+{
+  ; State 1 
+  DefineCondState()
+  {
+    DefineCondition( 2 0 0 0 FileName  )
+    {
+      CritMoveUnitsToRegion( 555 1 )
+      {
+        686 
+        688 
+        690 
+        692 
+        694 
+        696 
+        698 
+        684 
+        ;; Unit_ID
+      }
+      ;; Criteria
+    }
+    TriggerMessage(begin)
+    ;; State_Actions
+  }
+
+  ; State 2 
+  ; Units near the observation tower 
+  DefineCondState()
+  {
+    DefineCondition( 3 0 0 0 FileName  )
+    {
+      CritDestroyUnit()
+      {
+        942 
+        944 
+        948 
+        950 
+        952 
+        954 
+        956 
+        958 
+        ;; Unit_ID
+      }
+      ;; Criteria
+    }
+    TriggerMessage(trans1a)
+    ;; State_Actions
+  }
+
+  ; State 3 
+  ; Guards killed 
+  DefineCondState()
+  {
+    DefineCondition( 4 0 0 0 FileName  )
+    {
+      CritMoveUnitsToRegion( 552 9 )
+      {
+        605 
+        607 
+        609 
+        611 
+        613 
+        615 
+        617 
+        619 
+        621 
+        ;; Unit_ID
+      }
+      ;; Criteria
+    }
+    TriggerMessage(trans2a)
+    TriggerMessage(trans2b)
+    TriggerMessage(trans2c)
+    GiveSpecialForces( 13007 0 )
+    ;; State_Actions
+  }
+
+  ; State 4 
+  ; Units near the observation tower 
+  DefineCondState()
+  {
+    DefineCondition( 5 0 0 0 FileName  )
+    {
+      CritDestroyBuilding()
+      {
+        51 
+        ;; Building_ID
+      }
+      ;; Criteria
+    }
+    TriggerMessage(trans3a)
+    TriggerMessage(trans3b)
+    GiveSpecialForces( 13002 0 )
+    ;; State_Actions
+  }
+
+  ; State 5 
+  ; Turret destroyed 
+  DefineCondState()
+  {
+    DefineCondition( 6 0 0 0 FileName  )
+    {
+      CritDestroyBuilding()
+      {
+        0 
+        ;; Building_ID
+      }
+      ;; Criteria
+    }
+    TriggerMessage(trans4a)
+    TriggerMessage(trans4b)
+    ;; State_Actions
+  }
+
+  ; State 6 
+  ; Matrix destroyed 
+  DefineCondState()
+  {
+    DefineCondition( 7 0 0 0 FileName  )
+    {
+      CritMoveUnitsToRegion( 679 5 )
+      {
+        639 
+        641 
+        643 
+        645 
+        647 
+        649 
+        651 
+        653 
+        655 
+        657 
+        ;; Unit_ID
+      }
+      ;; Criteria
+    }
+    TriggerMessage(trans5a)
+    TriggerMessage(trans5b)
+    ;; State_Actions
+  }
+
+  ; State 7 
+  ; Units near the transports 
+  DefineCondState()
+  {
+    DefineCondition( 8 0 0 0 FileName  )
+    {
+      CritMoveUnitsToRegion( 551 1 )
+      {
+        686 
+        688 
+        690 
+        692 
+        694 
+        696 
+        698 
+        684 
+        ;; Unit_ID
+      }
+      ;; Criteria
+    }
+    TriggerMessage(trans6a)
+    TriggerMessage(trans6b)
+    TriggerMessage(trans6c)
+    GiveSpecialForces( 13000 0 )
+    ;; State_Actions
+  }
+
+  ; State 8 
+  ; Units near the old F.G. base 
+  DefineCondState()
+  {
+    DefineCondition( 9 0 0 0 FileName  )
+    {
+      CritMoveUnitsToRegion( 550 1 )
+      {
+        771
+        890
+        892
+        896
+        898
+        ;; Unit_ID
+      }
+      ;; Criteria
+    }
+    TriggerMessage(trans7a)
+    ;; State_Actions
+  }
+
+  ; State 9 
+  ; Togran units in the old F.G. base 
+  DefineCondState()
+  {
+    DefineCondition( 0 0 0 0 FileName  )
+    {
+      CritDestroyEnemyBuildings(100)
+      ;; Criteria
+    }
+    TriggerMessage(trans8a)
+    GiveSpecialForces( 13003 0 )
+    ;; State_Actions
+  }
+
+  ;; State
+}

@@ -1,0 +1,297 @@
+; SCENARIO .\dark\scenario\MULTI\8Fanbra4\8Fanbra4.scn
+; Built at 10:11:14, on Jun 29 1998;
+SetVersion(2)
+;
+;
+; *** The Terrain type
+;
+SetDefaultTerrain(Barren)
+;
+; *** Tech-level
+;
+SetTechLevel(100)
+;
+;Team information for team 0
+;
+SetTeam(0)
+{
+  SetTeamSide(0)    ; (0=FreedomGuard, 1=Imperium, 2=Togran)
+  SetGroup(0)
+  SetCredit(15000)
+  SetCPULoad(0)
+  SetStartLocation(180 166)
+  SetAlliance(2 0 0 0 0 0 0 0)
+}
+
+;
+;Team information for team 1
+;
+SetTeam(1)
+{
+  SetTeamSide(0)    ; (0=FreedomGuard, 1=Imperium, 2=Togran)
+  SetGroup(1)
+  SetCredit(15000)
+  SetCPULoad(0)
+  SetStartLocation(209 607)
+  SetAlliance(0 2 0 0 0 0 0 0)
+}
+
+;
+;Team information for team 2
+;
+SetTeam(2)
+{
+  SetTeamSide(0)    ; (0=FreedomGuard, 1=Imperium, 2=Togran)
+  SetGroup(2)
+  SetCredit(15000)
+  SetCPULoad(0)
+  SetStartLocation(196 963)
+  SetAlliance(0 0 2 0 0 0 0 0)
+}
+
+;
+;Team information for team 3
+;
+SetTeam(3)
+{
+  SetTeamSide(0)    ; (0=FreedomGuard, 1=Imperium, 2=Togran)
+  SetGroup(3)
+  SetCredit(15000)
+  SetCPULoad(0)
+  SetStartLocation(242 1201)
+  SetAlliance(0 0 0 2 0 0 0 0)
+}
+
+;
+;Team information for team 4
+;
+SetTeam(4)
+{
+  SetTeamSide(0)    ; (0=FreedomGuard, 1=Imperium, 2=Togran)
+  SetGroup(4)
+  SetCredit(15000)
+  SetCPULoad(0)
+  SetStartLocation(980 1259)
+  SetAlliance(0 0 0 0 2 0 0 0)
+}
+
+;
+;Team information for team 5
+;
+SetTeam(5)
+{
+  SetTeamSide(0)    ; (0=FreedomGuard, 1=Imperium, 2=Togran)
+  SetGroup(5)
+  SetCredit(15000)
+  SetCPULoad(0)
+  SetStartLocation(977 893)
+  SetAlliance(0 0 0 0 0 2 0 0)
+}
+
+;
+;Team information for team 6
+;
+SetTeam(6)
+{
+  SetTeamSide(0)    ; (0=FreedomGuard, 1=Imperium, 2=Togran)
+  SetGroup(6)
+  SetCredit(15000)
+  SetCPULoad(0)
+  SetStartLocation(998 468)
+  SetAlliance(0 0 0 0 0 0 2 0)
+}
+
+;
+;Team information for team 7
+;
+SetTeam(7)
+{
+  SetTeamSide(0)    ; (0=FreedomGuard, 1=Imperium, 2=Togran)
+  SetGroup(7)
+  SetCredit(15000)
+  SetCPULoad(0)
+  SetStartLocation(1000 192)
+  SetAlliance(0 0 0 0 0 0 0 2)
+}
+
+;
+;Team information for team 8
+;
+SetTeam(8)
+{
+  SetTeamSide(2)    ; (0=FreedomGuard, 1=Imperium, 2=Togran)
+  SetGroup(8)
+  SetCredit(15000)
+  SetCPULoad(0)
+  SetAlliance(1 1 1 1 1 1 1 1)
+}
+
+;
+; *** Unit Declarations
+;
+;
+; Units for Team 0
+;
+SetDefaultTeam(0)
+PutUnitAt(83 FGConstructionCrew 7 5)
+PutUnitAt(85 FGConstructionCrew 5 9)
+PutUnitAt(87 FGConstructionCrew 9 9)
+;
+; Units for Team 1
+;
+SetDefaultTeam(1)
+PutUnitAt(89 FGConstructionCrew 9 18)
+PutUnitAt(91 FGConstructionCrew 6 22)
+PutUnitAt(93 FGConstructionCrew 12 23)
+;
+; Units for Team 2
+;
+SetDefaultTeam(2)
+PutUnitAt(95 FGConstructionCrew 7 36)
+PutUnitAt(97 FGConstructionCrew 6 42)
+PutUnitAt(99 FGConstructionCrew 12 42)
+;
+; Units for Team 3
+;
+SetDefaultTeam(3)
+PutUnitAt(101 FGConstructionCrew 8 48)
+PutUnitAt(103 FGConstructionCrew 7 52)
+PutUnitAt(105 FGConstructionCrew 12 53)
+;
+; Units for Team 4
+;
+SetDefaultTeam(4)
+PutUnitAt(107 FGConstructionCrew 42 50)
+PutUnitAt(109 FGConstructionCrew 38 53)
+PutUnitAt(111 FGConstructionCrew 43 53)
+;
+; Units for Team 5
+;
+SetDefaultTeam(5)
+PutUnitAt(113 FGConstructionCrew 40 35)
+PutUnitAt(115 FGConstructionCrew 38 38)
+PutUnitAt(117 FGConstructionCrew 42 39)
+;
+; Units for Team 6
+;
+SetDefaultTeam(6)
+PutUnitAt(119 FGConstructionCrew 41 22)
+PutUnitAt(121 FGConstructionCrew 39 24)
+PutUnitAt(123 FGConstructionCrew 43 25)
+;
+; Units for Team 7
+;
+SetDefaultTeam(7)
+PutUnitAt(125 FGConstructionCrew 41 5)
+PutUnitAt(127 FGConstructionCrew 39 8)
+PutUnitAt(129 FGConstructionCrew 44 8)
+;
+; Units for Team 8
+;
+SetDefaultTeam(8)
+;
+; *** Building Declarations
+;
+;
+; Buildings for Team 8
+;
+SetDefaultTeam(8)
+
+AddBuildingAt(59 impww 1 1 dummy_msc)
+AddBuildingAt(60 impww 5 1 dummy_msc)
+AddBuildingAt(61 impww 1 5 dummy_msc)
+AddBuildingAt(62 impww 46 1 dummy_msc)
+AddBuildingAt(63 impww 42 1 dummy_msc)
+AddBuildingAt(64 impww 46 5 dummy_msc)
+AddBuildingAt(65 impww 46 15 dummy_msc)
+AddBuildingAt(66 impww 46 19 dummy_msc)
+AddBuildingAt(67 impww 46 23 dummy_msc)
+AddBuildingAt(68 impww 46 35 dummy_msc)
+AddBuildingAt(69 impww 46 39 dummy_msc)
+AddBuildingAt(70 impww 46 42 dummy_msc)
+AddBuildingAt(71 impww 46 56 dummy_msc)
+AddBuildingAt(72 impww 46 52 dummy_msc)
+AddBuildingAt(73 impww 42 56 dummy_msc)
+AddBuildingAt(74 impww 1 35 dummy_msc)
+AddBuildingAt(75 impww 1 39 dummy_msc)
+AddBuildingAt(76 impww 1 42 dummy_msc)
+AddBuildingAt(77 impww 1 15 dummy_msc)
+AddBuildingAt(78 impww 1 19 dummy_msc)
+AddBuildingAt(79 impww 1 23 dummy_msc)
+AddBuildingAt(80 impww 1 52 dummy_msc)
+AddBuildingAt(81 impww 1 56 dummy_msc)
+AddBuildingAt(82 impww 5 56 dummy_msc)
+AddBuildingAt(131 impmn 35 1 dummy_msc)
+AddBuildingAt(132 impmn 46 10 dummy_msc)
+AddBuildingAt(133 impmn 46 29 dummy_msc)
+AddBuildingAt(134 impmn 46 47 dummy_msc)
+AddBuildingAt(135 impmn 37 56 dummy_msc)
+AddBuildingAt(137 impmn 2 47 dummy_msc)
+AddBuildingAt(138 impmn 2 28 dummy_msc)
+AddBuildingAt(139 impmn 1 10 dummy_msc)
+AddBuildingAt(140 impmn 10 2 dummy_msc)
+;
+; *** Thing (overlay) Declarations
+;
+;
+; Overlays
+;
+AddThingAt(0 plnt3 18 2)
+AddThingAt(1 plnt3 20 2)
+AddThingAt(2 plnt3 20 16)
+AddThingAt(3 plnt3 18 16)
+AddThingAt(4 plnt3 18 4)
+AddThingAt(5 plnt3 20 4)
+AddThingAt(6 plnt3 20 14)
+AddThingAt(7 plnt3 18 14)
+AddThingAt(8 plnt3 29 2)
+AddThingAt(9 plnt3 29 4)
+AddThingAt(10 plnt3 31 4)
+AddThingAt(11 plnt3 31 2)
+AddThingAt(12 plnt3 29 14)
+AddThingAt(13 plnt3 31 14)
+AddThingAt(14 plnt3 29 16)
+AddThingAt(15 plnt3 31 16)
+AddThingAt(16 plnt3 31 30)
+AddThingAt(17 plnt3 29 30)
+AddThingAt(18 plnt3 20 30)
+AddThingAt(19 plnt3 18 30)
+AddThingAt(20 plnt3 29 32)
+AddThingAt(21 plnt3 31 32)
+AddThingAt(22 plnt3 31 45)
+AddThingAt(23 plnt3 29 45)
+AddThingAt(24 plnt3 18 32)
+AddThingAt(25 plnt3 20 32)
+AddThingAt(26 plnt3 20 45)
+AddThingAt(27 plnt3 18 45)
+AddThingAt(28 plnt3 18 47)
+AddThingAt(29 plnt3 20 47)
+AddThingAt(30 plnt3 20 54)
+AddThingAt(31 plnt3 18 54)
+AddThingAt(32 plnt3 31 47)
+AddThingAt(33 plnt3 29 47)
+AddThingAt(34 plnt3 29 54)
+AddThingAt(35 plnt3 31 54)
+AddThingAt(36 plnt3 31 57)
+AddThingAt(37 plnt3 29 57)
+AddThingAt(38 plnt3 20 57)
+AddThingAt(39 plnt3 18 57)
+AddThingAt(40 clif3 23 4)
+AddThingAt(41 clif3 26 9)
+AddThingAt(42 clif3 23 13)
+AddThingAt(43 clif3 26 18)
+AddThingAt(44 clif3 23 22)
+AddThingAt(45 clif3 26 25)
+AddThingAt(46 clif3 26 34)
+AddThingAt(47 clif3 22 35)
+AddThingAt(48 clif3 26 41)
+AddThingAt(49 clif3 23 44)
+AddThingAt(50 clif3 26 50)
+AddThingAt(51 clif3 22 53)
+AddThingAt(52 clif3 26 58)
+AddThingAt(53 clif3 23 28)
+AddThingAt(54 clif4 23 8)
+AddThingAt(55 clif4 23 17)
+AddThingAt(56 clif4 23 39)
+AddThingAt(57 clif4 23 48)
+AddThingAt(58 clif4 23 57)

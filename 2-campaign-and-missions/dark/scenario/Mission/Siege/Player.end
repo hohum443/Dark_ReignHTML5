@@ -1,0 +1,19 @@
+DefineEndCondTree( 97200 )
+{
+  DefineCondState()
+  {
+    DefineCondition( 0 0 0 0 FileName )
+    {
+      CritDestroyBuilding()
+      {
+        2661 
+        2662 
+        ;; Building_ID
+      }
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ;; State
+}

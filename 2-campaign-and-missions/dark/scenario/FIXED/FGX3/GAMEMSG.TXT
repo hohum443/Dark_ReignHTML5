@@ -1,0 +1,47 @@
+; FGX3
+
+CreateMsg("MSG_DETECTOR")
+{
+  GetMLString(0)
+}
+CreateMsg("MSG_ELDERSCIRCLE")
+{
+  GetMLString(0)
+}
+CreateMsg("MSG_ALLIEDFORCES")
+{
+  GetMLString(0)
+}
+CreateMsg("MSG_ELDERSMESSAGE")
+{
+  GetMLString(0)
+}
+CreateMsg("MSG_SECONDHALF")
+{
+  GetMLString(0)
+}
+CreateMsg("MSG_CONTROL")
+{
+  GetMLString(0)
+}
+CreateMsg("MSG_VILLAGE")
+{
+  GetMLString(0)
+}
+CreateMsg("GXCRDOC0.WAV")
+{
+  SetSound("GXCRDOC0.WAV")
+  QueueSound()
+}
+CreateMsg("MSG_WARRIORS")
+{
+  GetMLString(0)
+}
+CreateMsg("MSG_LYNX")
+{
+  GetMLString(0)
+}
+CreateMsg("MSG_FIRST2")
+{
+  GetMLString(0)
+}

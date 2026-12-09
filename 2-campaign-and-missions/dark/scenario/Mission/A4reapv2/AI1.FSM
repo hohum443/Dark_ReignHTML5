@@ -1,0 +1,93 @@
+DefineAICondTree()
+{
+  DefineCondState()
+  {
+    SetAIPFile( ai2.aip )
+    ; AI MOVES TO ATTACK MODE TRIGGERS FROM THESE 
+    DefineCondition( 2 0 0 0 attack  )
+    {
+      CritAND()
+      {
+        CritMoreUnitsThanEnemy( 20 )
+        CritTimer( 10000 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    ; AI PUSHES FRONT TRIGGERS FROM THESE 
+    DefineCondition( 3 0 0 0 pushfront  )
+    {
+      CritOR()
+      {
+        CritLessUnitsThanEnemy( 20 )
+        CritEnemyInRegion( 2183 )
+        CritEnemyInRegion( 2185 )
+        CritEnemyInRegion( 2184 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    ; TOP AI ZONE 
+    AdjustRegionPri( 2181 100 100 200 )
+    ; MID AI ZONE 
+    AdjustRegionPri( 2182 100 100 200 )
+    ; BOTTOM AI ZONE 
+    AdjustRegionPri( 2180 100 100 200 )
+    ; TOP FRONT ZONE 
+    AdjustRegionPri( 2183 50 50 100 )
+    ; MID FRONT ZONE 
+    AdjustRegionPri( 2184 50 50 100 )
+    ; BOTTOM FRONT ZONE 
+    AdjustRegionPri( 2185 50 50 100 )
+    ; TOP PLAYER START 
+    AdjustRegionPri( 2187 0 0 0 )
+    ; MIDDLE PLAYER START 
+    AdjustRegionPri( 2189 0 0 0 )
+    ; BOTTOM PLAYER START 
+    AdjustRegionPri( 2186 0 0 0 )
+    ; BOTTOM FRONT PLAYER 
+    AdjustRegionPri( 2190 10 10 20 )
+    ; MIDDLE FRONT PLAYER 
+    AdjustRegionPri( 2188 10 10 20 )
+    ; TOP FRONT PLAYER 
+    AdjustRegionPri( 2191 10 10 20 )
+    ;; State_Actions
+  }
+
+  DefineCondState()
+  {
+    ; MOVES TO FIRST STATE WHICH RESETS THE FRONT REGIONS TO 0. 
+    DefineCondition( 1 0 0 0 reset  )
+    {
+      CritOR()
+      {
+        CritLessUnitsThanEnemy( 10 )
+        CritTimer( 5000 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    AdjustRegionPri( 2187 100 100 200 )
+    AdjustRegionPri( 2186 100 100 200 )
+    ;; State_Actions
+  }
+
+  DefineCondState()
+  {
+    ; MOVES TO FIRST STATE WHICH RESETS THE FRONT REGIONS TO 0. 
+    DefineCondition( 1 0 0 0 reset  )
+    {
+      CritHarassRegion( 2189 5 0 )
+      ;; Criteria
+    }
+    AdjustRegionPri( 2187 20 10 20 )
+    AdjustRegionPri( 2189 20 10 20 )
+    AdjustRegionPri( 2186 20 10 20 )
+    AdjustRegionPri( 2191 100 50 100 )
+    AdjustRegionPri( 2188 100 50 100 )
+    AdjustRegionPri( 2190 100 50 100 )
+    ;; State_Actions
+  }
+
+  ;; State
+}

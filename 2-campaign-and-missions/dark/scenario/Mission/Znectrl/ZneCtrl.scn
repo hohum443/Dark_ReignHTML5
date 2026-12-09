@@ -1,0 +1,330 @@
+; SCENARIO .\dark\scenario\MISSION\Znectrl\Znectrl.scn
+; Built at 10:11:14, on Jun 29 1998;
+SetVersion(2)
+;
+;
+; *** The Terrain type
+;
+SetDefaultTerrain(Barren)
+;
+; *** Tech-level
+;
+SetTechLevel(85)
+;
+;Team information for team 0
+;
+SetTeam(0)
+{
+  SetTeamSide(3)    ; (0=FreedomGuard, 1=Imperium, 2=Togran)
+  SetGroup(0)
+  SetCredit(10000)
+  SetCPULoad(0)
+  SetStartLocation(716 233)
+  SetEnd(1.end)
+  SetAlliance(2 0 0 0 0 0 0 0)
+}
+
+;
+;Team information for team 1
+;
+SetTeam(1)
+{
+  SetTeamSide(3)    ; (0=FreedomGuard, 1=Imperium, 2=Togran)
+  SetGroup(0)
+  SetCredit(10000)
+  SetCPULoad(0)
+  SetStartLocation(238 715)
+  SetEnd(2.end)
+  SetAlliance(0 2 0 0 0 0 0 0)
+}
+
+;
+;Team information for team 2
+;
+SetTeam(2)
+{
+  SetTeamSide(3)    ; (0=FreedomGuard, 1=Imperium, 2=Togran)
+  SetGroup(1)
+  SetCredit(10000)
+  SetCPULoad(0)
+  SetStartLocation(2159 232)
+  SetEnd(3.end)
+  SetAlliance(0 0 2 0 0 0 0 0)
+}
+
+;
+;Team information for team 3
+;
+SetTeam(3)
+{
+  SetTeamSide(3)    ; (0=FreedomGuard, 1=Imperium, 2=Togran)
+  SetGroup(1)
+  SetCredit(10000)
+  SetCPULoad(0)
+  SetStartLocation(2639 710)
+  SetEnd(4.end)
+  SetAlliance(0 0 0 2 0 0 0 0)
+}
+
+;
+;Team information for team 4
+;
+SetTeam(4)
+{
+  SetTeamSide(3)    ; (0=FreedomGuard, 1=Imperium, 2=Togran)
+  SetGroup(2)
+  SetCredit(10000)
+  SetCPULoad(0)
+  SetStartLocation(240 2154)
+  SetEnd(5.end)
+  SetAlliance(0 0 0 0 2 0 0 0)
+}
+
+;
+;Team information for team 5
+;
+SetTeam(5)
+{
+  SetTeamSide(3)    ; (0=FreedomGuard, 1=Imperium, 2=Togran)
+  SetGroup(2)
+  SetCredit(10000)
+  SetCPULoad(0)
+  SetStartLocation(720 2634)
+  SetEnd(6.end)
+  SetAlliance(0 0 0 0 0 2 0 0)
+}
+
+;
+;Team information for team 6
+;
+SetTeam(6)
+{
+  SetTeamSide(3)    ; (0=FreedomGuard, 1=Imperium, 2=Togran)
+  SetGroup(3)
+  SetCredit(10000)
+  SetCPULoad(0)
+  SetStartLocation(2160 2646)
+  SetEnd(7.end)
+  SetAlliance(0 0 0 0 0 0 2 0)
+}
+
+;
+;Team information for team 7
+;
+SetTeam(7)
+{
+  SetTeamSide(3)    ; (0=FreedomGuard, 1=Imperium, 2=Togran)
+  SetGroup(3)
+  SetCredit(10000)
+  SetCPULoad(0)
+  SetStartLocation(2640 2158)
+  SetEnd(8.end)
+  SetAlliance(0 0 0 0 0 0 0 2)
+}
+
+;
+;Team information for team 8
+;
+SetTeam(8)
+{
+  SetTeamSide(2)    ; (0=FreedomGuard, 1=Imperium, 2=Togran)
+  SetGroup(8)
+  SetCredit(15000)
+  SetCPULoad(0)
+  SetAlliance(1 1 1 1 1 1 1 1)
+}
+
+;
+; *** Unit Declarations
+;
+;
+; Units for Team 0
+;
+SetDefaultTeam(0)
+;
+; Units for Team 1
+;
+SetDefaultTeam(1)
+;
+; Units for Team 2
+;
+SetDefaultTeam(2)
+;
+; Units for Team 3
+;
+SetDefaultTeam(3)
+;
+; Units for Team 4
+;
+SetDefaultTeam(4)
+;
+; Units for Team 5
+;
+SetDefaultTeam(5)
+;
+; Units for Team 6
+;
+SetDefaultTeam(6)
+;
+; Units for Team 7
+;
+SetDefaultTeam(7)
+;
+; Units for Team 8
+;
+SetDefaultTeam(8)
+;
+; *** Building Declarations
+;
+;
+; Buildings for Team 0
+;
+SetDefaultTeam(0)
+
+AddBuildingAt(156 tfg 4 10 dummy_msc)
+AddBuildingAt(149 tis 1 10 dummy_msc)
+AddBuildingAt(146 tia 6 10 dummy_msc)
+AddBuildingAt(130 tfgpp 5 5 dummy_msc)
+AddBuildingAt(124 tfgpp 1 1 dummy_msc)
+AddBuildingAt(84 tih3 28 7 dummy_msc)
+;
+; Buildings for Team 1
+;
+SetDefaultTeam(1)
+
+AddBuildingAt(172 tis 9 7 dummy_msc)
+AddBuildingAt(169 tfg 9 5 dummy_msc)
+AddBuildingAt(136 tia 9 2 dummy_msc)
+AddBuildingAt(133 tfgpp 1 5 dummy_msc)
+AddBuildingAt(127 tfgpp 5 1 dummy_msc)
+AddBuildingAt(85 tih3 8 27 dummy_msc)
+;
+; Buildings for Team 2
+;
+SetDefaultTeam(2)
+
+AddBuildingAt(223 tis 116 10 dummy_msc)
+AddBuildingAt(220 tfg 114 10 dummy_msc)
+AddBuildingAt(217 tia 111 10 dummy_msc)
+AddBuildingAt(188 tfgpp 111 5 dummy_msc)
+AddBuildingAt(179 tfgpp 115 1 dummy_msc)
+AddBuildingAt(86 tih3 88 7 dummy_msc)
+;
+; Buildings for Team 3
+;
+SetDefaultTeam(3)
+
+AddBuildingAt(200 tfg 109 5 dummy_msc)
+AddBuildingAt(197 tia 108 2 dummy_msc)
+AddBuildingAt(185 tfgpp 115 5 dummy_msc)
+AddBuildingAt(182 tfgpp 111 1 dummy_msc)
+AddBuildingAt(87 tih3 108 27 dummy_msc)
+;
+; Buildings for Team 4
+;
+SetDefaultTeam(4)
+
+AddBuildingAt(293 tis 6 108 dummy_msc)
+AddBuildingAt(290 tfg 4 109 dummy_msc)
+AddBuildingAt(287 tia 1 108 dummy_msc)
+AddBuildingAt(284 tfgpp 5 110 dummy_msc)
+AddBuildingAt(275 tfgpp 1 114 dummy_msc)
+AddBuildingAt(88 tih3 8 87 dummy_msc)
+;
+; Buildings for Team 5
+;
+SetDefaultTeam(5)
+
+AddBuildingAt(306 tis 9 116 dummy_msc)
+AddBuildingAt(303 tfg 9 114 dummy_msc)
+AddBuildingAt(300 tia 9 111 dummy_msc)
+AddBuildingAt(281 tfgpp 1 110 dummy_msc)
+AddBuildingAt(278 tfgpp 5 114 dummy_msc)
+AddBuildingAt(89 tih3 28 107 dummy_msc)
+;
+; Buildings for Team 6
+;
+SetDefaultTeam(6)
+
+AddBuildingAt(248 tis 108 111 dummy_msc)
+AddBuildingAt(245 tfg 109 114 dummy_msc)
+AddBuildingAt(242 tia 108 116 dummy_msc)
+AddBuildingAt(239 tfgpp 111 110 dummy_msc)
+AddBuildingAt(230 tfgpp 115 114 dummy_msc)
+AddBuildingAt(90 tih3 88 107 dummy_msc)
+;
+; Buildings for Team 7
+;
+SetDefaultTeam(7)
+
+AddBuildingAt(268 tis 108 7 dummy_msc)
+AddBuildingAt(261 tis 116 108 dummy_msc)
+AddBuildingAt(258 tfg 114 109 dummy_msc)
+AddBuildingAt(255 tia 111 108 dummy_msc)
+AddBuildingAt(236 tfgpp 115 110 dummy_msc)
+AddBuildingAt(233 tfgpp 111 114 dummy_msc)
+AddBuildingAt(91 tih3 108 87 dummy_msc)
+;
+; *** Thing (overlay) Declarations
+;
+;
+; Overlays
+;
+AddThingAt(1 plnt3 20 20)
+AddThingAt(2 plnt3 20 40)
+AddThingAt(3 plnt3 20 60)
+AddThingAt(4 plnt3 20 80)
+AddThingAt(5 plnt3 20 100)
+AddThingAt(6 plnt3 40 20)
+AddThingAt(7 plnt3 60 20)
+AddThingAt(8 plnt3 80 20)
+AddThingAt(9 plnt3 100 20)
+AddThingAt(10 plnt3 40 40)
+AddThingAt(11 plnt3 60 40)
+AddThingAt(12 plnt3 80 40)
+AddThingAt(13 plnt3 100 40)
+AddThingAt(14 plnt3 40 60)
+AddThingAt(15 plnt3 60 60)
+AddThingAt(16 plnt3 80 60)
+AddThingAt(17 plnt3 100 60)
+AddThingAt(18 plnt3 40 80)
+AddThingAt(19 plnt3 60 80)
+AddThingAt(20 plnt3 80 80)
+AddThingAt(21 plnt3 100 80)
+AddThingAt(22 plnt3 40 100)
+AddThingAt(23 plnt3 60 100)
+AddThingAt(24 plnt3 80 100)
+AddThingAt(25 plnt3 100 100)
+DefineRegion(50 r 610 126 828 348)
+DefineRegion(51 r 1084 131 1307 348)
+DefineRegion(52 r 1551 121 1797 353)
+DefineRegion(53 r 2047 125 2274 355)
+DefineRegion(54 r 131 606 349 819)
+DefineRegion(55 r 613 611 828 825)
+DefineRegion(56 r 1090 607 1310 827)
+DefineRegion(57 r 0 0 1 1)
+DefineRegion(58 r 1565 605 1792 832)
+DefineRegion(59 r 2042 605 2273 827)
+DefineRegion(60 r 2522 599 2752 828)
+DefineRegion(61 r 2527 1091 2751 1316)
+DefineRegion(62 r 2041 1085 2273 1315)
+DefineRegion(63 r 1572 1088 1787 1307)
+DefineRegion(64 r 1088 1089 1303 1307)
+DefineRegion(65 r 615 1092 823 1302)
+DefineRegion(66 r 127 1092 352 1308)
+DefineRegion(67 r 124 1569 356 1794)
+DefineRegion(68 r 603 1569 829 1789)
+DefineRegion(69 r 1095 1577 1305 1782)
+DefineRegion(70 r 1563 1572 1780 1785)
+DefineRegion(71 r 2046 1572 2268 1779)
+DefineRegion(72 r 2534 1567 2738 1782)
+DefineRegion(73 r 2527 2043 2740 2268)
+DefineRegion(74 r 2034 2039 2283 2280)
+DefineRegion(75 r 1559 2041 1797 2276)
+DefineRegion(76 r 1082 2046 1309 2268)
+DefineRegion(77 r 611 2043 826 2269)
+DefineRegion(78 r 132 2047 345 2264)
+DefineRegion(79 r 605 2532 829 2743)
+DefineRegion(81 r 1087 2532 1296 2748)
+DefineRegion(82 r 1568 2533 1783 2743)
+DefineRegion(83 r 2049 2525 2270 2742)

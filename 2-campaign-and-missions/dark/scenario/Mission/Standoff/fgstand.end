@@ -1,0 +1,21 @@
+DefineEndCondTree( 0 )
+{
+  ; State 1 - freedom guard player wins if all three Imp/Sh halls are destroye 
+  DefineCondState()
+  {
+    DefineCondition( 0 0 0 0 FileName  )
+    {
+      CritDestroyBuilding()
+      {
+        59 
+        60 
+        61 
+        ;; Building_ID
+      }
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ;; State
+}

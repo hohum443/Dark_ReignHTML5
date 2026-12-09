@@ -1,0 +1,85 @@
+DefineAICondTree()
+{
+  DefineCondState()
+  {
+    AdjustRegionPri( 1827 5000 20 40 )
+    SetAIPFile( Rescue.aip )
+    DefineCondition( 3 0 0 0 FileName )
+    {
+      CritONCE()
+      {
+        CritEnemyInRegion( 1825 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    DefineCondition( 4 0 0 0 FileName )
+    {
+      CritONCE()
+      {
+        CritEnemyInRegion( 1824 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    DefineCondition( 5 0 0 0 FileName )
+    {
+      CritONCE()
+      {
+        CritEnemyInRegion( 1826 )
+        ;; Criteria
+      }
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 2 Excapeing 
+  DefineCondState()
+  {
+    AdjustRegionPri( 1827 0 0 0 )
+    AdjustRegionPri( 1825 0 0 0 )
+    AdjustRegionPri( 1826 0 0 0 )
+    AdjustRegionPri( 1824 0 0 0 )
+    AdjustRegionPri( 1823 400 10 15 )
+    ;; State_Actions
+  }
+
+  ; State 3 WW Defense 
+  DefineCondState()
+  {
+    AdjustRegionPri( 1825 5000 20 270 )
+    DefineCondition( 1 0 0 0 FileName )
+    {
+      CritTimer( 10 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 4 ww defense 
+  DefineCondState()
+  {
+    AdjustRegionPri( 1824 5000 20 270 )
+    DefineCondition( 1 0 0 0 FileName )
+    {
+      CritTimer( 10 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ; State 5 
+  DefineCondState()
+  {
+    AdjustRegionPri( 1826 5000 20 270 )
+    DefineCondition( 1 0 0 0 FileName )
+    {
+      CritTimer( 10 )
+      ;; Criteria
+    }
+    ;; State_Actions
+  }
+
+  ;; State
+}

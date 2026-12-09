@@ -1,0 +1,171 @@
+;
+; AI Conditional FSM for freedom guard teams
+;
+DefineAICondTree()
+{
+  ;
+  ; Conditional State #1
+  ;
+  DefineCondState()
+  {
+    DefineCondition(2 0 0 50 "youwin1.txt")
+    {      
+      CritBuildBuilding(ic2 0 1)
+    }
+    DefineCondition( 4 0 0 0 "bogus.txt" )
+    {
+      CritAND()
+      {      
+	 CritNOT()
+       {
+        CritHaveCredits(10000)
+       }
+	 CritNOT()
+       {
+        CritBuildBuilding(implp 0 1)                              
+       }
+      }
+    }
+    DefineCondition( 4 0 0 0 "bogus.txt" )
+    {
+      CritAND()
+      {      
+	 CritNOT()
+       {
+        CritHaveCredits(4500)
+       }
+	 CritTimer(1000)
+      }
+    }
+
+    SetAIPFile(IDHar1.aip)
+    BonusCredits( 999 10000 )
+  }
+
+  ;
+  ; Conditional State #2
+  ;
+  DefineCondState()
+  {
+
+    DefineCondition( 5 0 0 0 "bogus.txt" )
+    {
+      CritAND()
+      {      
+	 CritNOT()
+       {
+        CritHaveCredits(10000)
+       }
+	 CritNOT()
+       {
+        CritBuildBuilding(implp 0 1)                              
+       }
+      }
+    }
+    DefineCondition(3 0 0 50 "youwin1.txt")
+    {
+      CritBuildBuilding(impar 0 1)
+    }
+    DefineCondition(1 0 0 50 "youwin1.txt")
+    {
+     CritNOT()
+      {
+      CritBuildBuilding(ic2 0 1)
+      }
+    }
+    DefineCondition( 5 0 0 0 "bogus.txt" )
+    {
+      CritAND()
+      {      
+	 CritNOT()
+       {
+        CritHaveCredits(4500)
+       }
+	 CritTimer(1000)
+      }
+    }
+
+    SetAIPFile(IDHar2.aip)
+    BonusCredits( 999 10000 )
+  }
+
+  ;
+  ; Conditional State #3
+  ;
+  DefineCondState()
+  {
+    DefineCondition( 6 0 0 0 "bogus.txt" )
+    {
+      CritAND()
+      {      
+	 CritNOT()
+       {
+        CritHaveCredits(10000)
+       }
+	 CritNOT()
+       {
+        CritBuildBuilding(implp 0 1)                              
+       }
+      }
+    }
+    DefineCondition( 6 0 0 0 "bogus.txt" )
+    {
+      CritAND()
+      {      
+	 CritNOT()
+       {
+        CritHaveCredits(4500)
+       }
+	 CritTimer(1000)
+      }
+    }
+
+
+    DefineCondition(1 0 0 50 "youwin1.txt")
+    {
+     CritNOT()
+      {
+      CritBuildBuilding(ic2 0 1)
+      }
+    }
+    DefineCondition(2 0 0 50 "youwin1.txt")
+    { 
+      CritNOT()
+       {
+        CritBuildBuilding(impar 0 1)
+       }
+    }
+    SetAIPFile(IDHar3.aip)
+    BonusCredits( 999 10000 )
+  }
+  ;
+  ; Conditional State #4
+  ;
+  DefineCondState()
+  {
+    DefineCondition( 1 0 0 0 "bogus.txt" )
+    {
+      CritTimer( 2 )
+    }
+  }
+  ;
+  ; Conditional State #5
+  ;
+  DefineCondState()
+  {
+    DefineCondition( 2 0 0 0 "bogus.txt" )
+    {
+      CritTimer( 2 )
+    }
+  }
+  ;
+  ; Conditional State #6
+  ;
+  DefineCondState()
+  {
+    DefineCondition( 3 0 0 0 "bogus.txt" )
+    {
+      CritTimer( 2 )
+    }
+  }
+}

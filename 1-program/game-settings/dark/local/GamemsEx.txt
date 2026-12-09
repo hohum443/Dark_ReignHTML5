@@ -1,0 +1,103 @@
+; Tactics Engine - Game Message Config File
+;
+
+
+; notify of change in game speed
+CreateMsg("MSG_CHANGESPEED")
+{
+  GetMLString(0)
+  SetSound("gxnegoc0.wav")
+}
+
+; notify player of presence of a map flag
+; this is an (x, y) based message.
+; accepts %s as player name of flag placer.
+; All allied players of the placer will see this message
+CreateMsg("MSG_FLAGMAP")
+{
+  GetMLString(0)
+  CreateBlip(CIRCLE)
+  {
+    CircleRGB(31 20 0)
+    CircleLife(150)
+    CircleSpeed(200)
+  }
+}
+
+; Plays immediately an emp pulse is detonated.  Heard by all players
+; This message is (x, y) based
+CreateMsg("MSG_EMPDETECTED")
+{
+  SetSound("gvcomrl5.wav")
+  QueueSound()
+  CreateBlip(CIRCLE)
+  {
+    CircleRGB(10 0 31)
+    CircleLife(150)
+    CircleSpeed(200)
+    CircleRepeats(2)
+  }
+}
+
+; Plays 2nd when an emp pulse is detonated.  Heard only by the launching player.
+; Plays ONLY if SOME team is disabled (includes ally or your own team).
+CreateMsg("MSG_EMPENEMYCOMMSDISRUPTED")
+{
+  SetSound("gvcomrl7.wav")
+  QueueSound()
+}
+
+; played to victim of an emp pulse when the victim loses control
+CreateMsg("MSG_EMPCOMMSDISABLED")
+{
+  SetSound("gvcomrl4.wav")
+  QueueSound()
+}
+
+; played to victim of an emp pulse when they regain control
+CreateMsg("MSG_EMPCOMMSRESTORED")
+{
+  SetSound("gvcomrl6.wav")
+  QueueSound()
+}
+
+; This is an (x, y) message
+; this is heard by all players.  It plays when a power spike attack is initiated.
+; No buildings are powered down yet!
+CreateMsg("MSG_PSDETECTED")
+{
+  SetSound("gvcomrl3.wav")
+  QueueSound()
+  CreateBlip(CIRCLE)
+  {
+    CircleRGB(10 0 31)
+    CircleLife(150)
+    CircleSpeed(200)
+    CircleRepeats(2)
+  }
+}
+
+; heard by attacking team when a powerspike attack is completed
+CreateMsg("MSG_PSENEMYPOWERDISABLED")
+{
+  SetSound("gvcomrl8.wav")
+  QueueSound()
+}
+
+; sound effect / message to play when all buildings on this players team power down.
+; message plays once, regardless of number of buildings.
+; heard only by player whose building is powered down
+; NOTE the SFXPOWERDOWN sound effect DOES NOT PLAY as the result of a powerspike!
+CreateMsg("MSG_PSPOWERDOWN")
+{
+  SetSound("gxpwdoc0.wav")
+  QueueSound()
+}
+
+; plays AFTER msg_pspowerdown.  Plays once.  Heard by victim of powerspike only
+CreateMsg("MSG_PSPOWERSYSTEMSOFFLINE")
+{
+  SetSound("gvcomrl0.wav")
+  QueueSound()
+}
+

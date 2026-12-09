@@ -1,0 +1,112 @@
+DefineWeapon(Buzz)
+{
+  SetMovement(Linear)
+  SetAnimation(eorgnpr5_animation)
+  SetAttributes(0 9 0 1 2000)
+  SetSpeed(50.0  0.0  1000.0 1)
+  SetOffense(E1 35 8)
+  SetHitExplosion(eorgnex2_explosion)
+  CanShootGround()
+  CanShootGroundUnit()
+  SetFireSound(gxmrcwc0.wav 127)
+  CanShootBuilding()
+  IsSmartCollateral()
+}
+
+;This weapon is used by the Imperium Tachyon Tank
+; IMPTachyonTank itct
+DefineWeapon(Vaporizer)
+{
+  SetMovement(Linear)
+  SetAnimation(eotacpr0_animation)
+  SetAttributes(1 14 0 8 2000)
+  SetSpeed(35.0 0.0 1000.0 1)
+  SetOffense(E4 30 20)
+  SetHitExplosion(eotacex0_explosion)
+  CanShootGround()
+  CanShootGroundUnit()
+  SetFireSound(gxtctwc0.wav 80)
+  CanShootBuilding()
+  IsSmartCollateral()
+}
+
+DefineWeapon(DreadBlast)
+{
+  SetMovement(Linear)
+  SetAnimation(eoncnpr0_animation)
+  SetAttributes(0 6 0 10 2000)    ; range, maxammo, firedelay, energypershot
+  SetSpeed(35.0  0.0  1000.0 1)
+  SetOffense(E3 180 12)
+  SetHitExplosion(eoncnex0_explosion)
+  CanShootGround()
+  CanShootGroundUnit()
+  SetFireSound(gxneuwc0.wav 127)
+  CanShootBuilding()
+  IsSmartCollateral()
+}
+
+;This weapon is used by the Imperium Tachyon Tank
+; IMPTachyonTank itct
+DefineWeapon(Tachrap)
+{
+  SetMovement(Linear)
+  SetAnimation(eotacpr0_animation)
+  SetAttributes(1 8 0 20 2000)
+  SetSpeed(35.0 0.0 1000.0 1)
+  SetOffense(E4 30 10)
+  SetHitExplosion(eotacex0_explosion)
+  CanShootGround()
+  CanShootGroundUnit()
+  SetFireSound(gxtctwc0.wav 80)
+  CanShootBuilding()
+  IsSmartCollateral()
+}
+
+; This weapon is used by the Freedom Guard Triple Rail Hover Tank,
+; FGTripleRailHoverTank ftrt
+
+DefineWeapon(Triprap)
+{
+  SetMovement(Linear)
+  SetAnimation(eorgnpr2_animation)
+  SetAttributes(1 8 0 20 2000)    ; range, maxammo, firedelay, energypershot
+  SetSpeed(20.0  0.0  1000.0 1)
+  SetOffense(E1 24 10)
+  SetHitExplosion(eorgnex0_explosion)
+  CanShootGround()
+  CanShootGroundUnit()
+  SetFireSound(gxtrtwc0.wav 127)
+  CanShootBuilding()
+  IsSmartCollateral()
+}
+
+DefineWeapon(SeismicWa)
+{
+  SetMovement(Wave)
+  SetAttributes(0 26 1 0 2000)
+  SetSpeed(2 25 10 0.0)
+  SetOffense(W1 17 5)
+  CanShootGround()
+  CanShootGroundUnit()
+  CanShootIndirect()
+  CanShootBuilding()
+}
+
+;This weapon is used by the Freedom Guard Martyr
+; FGMartyr fmtr
+DefineWeapon(BlowJoe)
+{
+  SetMovement(Linear)
+  SetAnimation(eolaspr0_animation)
+  SetAttributes(0 3 0 20 2000)
+  SetSpeed(1000.0 0.0 1000.0 1)
+  SetOffense(E3 180 100)
+  SetHitExplosion(ecexpsp1_explosion)
+  CanShootGround()
+  SetFireSound(gxmtrwc0.wav 80)
+  CanShootGroundUnit()
+  CanShootBuilding()
+}
+
+
+

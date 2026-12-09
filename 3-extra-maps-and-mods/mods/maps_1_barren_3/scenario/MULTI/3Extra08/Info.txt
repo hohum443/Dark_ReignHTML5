@@ -1,0 +1,14 @@
+
+Name          : Extr08
+Author        : Extract
+EMail         : extract@owl-online.de
+Größe         : 60:70
+Terrain       : Desert
+MaxComputer   : 3
+Map-Art       : Multiplayer Map 
+Wasserquellen : 9
+TaelonQuellen : 3
+Datum         : 10.04.1998
+
+
+ 

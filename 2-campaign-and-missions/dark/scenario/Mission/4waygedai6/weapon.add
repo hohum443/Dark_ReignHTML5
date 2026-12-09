@@ -1,0 +1,12 @@
+; This Weapon is used by the Freedom Guard Shockwave (Computer)
+; FGShockWave fswv
+DefineWeapon(SeismicWave2)
+{
+  SetMovement(Wave)
+  SetAttributes(0 24 0 0 2000)
+  SetSpeed(2 25 10 0.0)
+  SetOffense(W1 17 5)
+  CanShootBuilding()
+  CanShootIndirect()
+  CanShootGround()
+}
